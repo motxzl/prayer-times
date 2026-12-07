@@ -141,9 +141,26 @@
     direction: rtl;
 }
 
-/* Dark mode transitions */
-* {
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+/* Focused theme transitions — avoid animating every node */
+body,
+button,
+a,
+input,
+select,
+textarea,
+.prayer-card,
+.glass,
+#next-prayer-card,
+#location-settings,
+#bottom-nav-shell,
+.nav-tab {
+    transition:
+        background-color 220ms ease,
+        color 180ms ease,
+        border-color 220ms ease,
+        box-shadow 240ms ease,
+        opacity 220ms ease,
+        transform 240ms cubic-bezier(.2,.75,.25,1);
 }
 
 /* Custom scrollbar */
@@ -549,4 +566,149 @@ body:not(.dark) .nav-tab[aria-current="page"] {
 
 body:not(.dark) .install-cta {
     box-shadow: 0 18px 42px rgba(5, 150, 105, 0.18) !important;
+}
+
+
+/* ─────────────────────────────────────────────
+   Motion system — subtle, purposeful and mobile-safe
+   ───────────────────────────────────────────── */
+:root {
+    --motion-ease: cubic-bezier(.2, .75, .25, 1);
+    --motion-fast: 160ms;
+    --motion-base: 240ms;
+    --motion-slow: 420ms;
+}
+
+/* Stagger the main content into view without shifting layout */
+@keyframes content-enter {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+#main-content > header,
+#main-content > div,
+#main-content > section {
+    animation: content-enter 560ms var(--motion-ease) both;
+}
+
+#main-content > header { animation-delay: 40ms; }
+#main-content > div:nth-of-type(1) { animation-delay: 100ms; }
+#main-content > div:nth-of-type(2) { animation-delay: 150ms; }
+#main-content > div:nth-of-type(3) { animation-delay: 200ms; }
+
+/* Prayer cards: restrained lift on pointer devices, clean press feedback on touch */
+.prayer-card {
+    transition:
+        transform var(--motion-base) var(--motion-ease),
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 260ms ease;
+    will-change: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .prayer-card:hover {
+        transform: translate3d(0, -3px, 0);
+    }
+
+    button:not(:disabled):hover,
+    .nav-tab:hover {
+        transform: translateY(-1px);
+    }
+}
+
+button,
+[role="button"],
+.nav-tab {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:not(:disabled):active,
+[role="button"]:active,
+.nav-tab:active {
+    transform: scale(.975);
+    transition-duration: 90ms;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+}
+
+/* Clear keyboard focus without adding a permanent outline */
+:focus-visible {
+    outline: 2px solid rgba(52, 211, 153, .9);
+    outline-offset: 3px;
+}
+
+/* Make the next-prayer panel feel responsive without a constant pulse */
+#countdown-section {
+    transition:
+        background 320ms ease,
+        border-color 260ms ease,
+        box-shadow 320ms ease,
+        transform 320ms var(--motion-ease);
+}
+
+#countdown {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+/* Location and suggestion surfaces */
+#location-settings,
+#city-suggestion-list {
+    transform-origin: top center;
+}
+
+#city-suggestion-list li {
+    transition: background-color var(--motion-fast) ease, padding-inline 180ms ease;
+}
+
+#city-suggestion-list li:hover {
+    padding-inline-start: 1rem;
+}
+
+/* Bottom navigation: crisp state changes */
+#bottom-nav-shell {
+    transition: background-color 220ms ease, border-color 220ms ease, box-shadow 260ms ease;
+}
+
+.nav-tab {
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--motion-ease);
+}
+
+/* Respect system accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Avoid hover movement on touch screens and keep content stable */
+@media (hover: none), (pointer: coarse) {
+    .prayer-card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 640px) {
+    #main-content {
+        padding-top: max(1.25rem, env(safe-area-inset-top));
+    }
+
+    #countdown-section {
+        padding: 1.5rem 1.1rem;
+        border-radius: 1.5rem;
+    }
+
+    .prayer-card {
+        border-radius: 1.35rem;
+    }
 }
