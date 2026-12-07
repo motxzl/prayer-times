@@ -46,6 +46,11 @@
     <div class="container mx-auto max-w-4xl px-4 py-8 opacity-0 transition-opacity duration-500" id="main-content">
         <!-- Header -->
         <header id="home-section" class="scroll-mt-24 text-center mb-8 animate-fade-in">
+            <div class="flex justify-start mb-5">
+                <button type="button" id="side-menu-open" class="side-menu-trigger inline-flex items-center gap-2 rounded-2xl border border-emerald-400/20 bg-slate-900/65 px-4 py-3 text-sm font-semibold text-emerald-100 shadow-lg backdrop-blur-xl" aria-label="Open navigation menu" aria-controls="side-menu" aria-expanded="false">
+                    <i class="fas fa-bars text-emerald-300"></i><span>Menu</span>
+                </button>
+            </div>
             <div class="hero-brand flex flex-col items-center justify-center gap-4 mb-6 sm:flex-row sm:gap-0">
                 <div class="logo-mark relative flex h-20 w-20 items-center justify-center rounded-[28px] border border-emerald-400/20 bg-white/5 shadow-2xl shadow-emerald-950/20 backdrop-blur-xl">
                     <img src="icons/app-icon.svg" alt="PrayerTimes logo" class="app-logo-image h-12 w-12 object-contain">
@@ -228,7 +233,7 @@
         </div>
 
         <!-- Prayer Times Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div id="prayer-times-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             <!-- Fajr -->
             <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Fajr">
                 <div class="flex items-center justify-between mb-4">
@@ -529,6 +534,27 @@
     </div>
     </div>
 
+    <!-- Side Navigation Drawer -->
+    <div id="side-menu-backdrop" class="side-menu-backdrop" hidden></div>
+    <aside id="side-menu" class="side-menu-panel" aria-label="Main menu" aria-hidden="true">
+        <div class="side-menu-heading">
+            <div class="side-menu-brand">
+                <span class="side-menu-brand-icon"><i class="fas fa-mosque"></i></span>
+                <span><strong>PrayerTimes</strong><small>Your daily companion</small></span>
+            </div>
+            <button type="button" id="side-menu-close" class="side-menu-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        </div>
+        <p class="side-menu-label">NAVIGATION</p>
+        <div class="side-menu-links">
+            <button type="button" class="side-menu-link" data-menu-page="home"><i class="fas fa-house"></i><span>Home</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="countdown"><i class="fas fa-clock"></i><span>Countdown</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="prayerTimes"><i class="fas fa-kaaba"></i><span>Prayer Times</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="notifications"><i class="fas fa-bell"></i><span>Alerts</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="settings"><i class="fas fa-gear"></i><span>Settings</span></button>
+        </div>
+        <div class="side-menu-location"><i class="fas fa-location-dot"></i><span id="side-menu-location-label">Current location</span></div>
+    </aside>
+
     <!-- Install App Button -->
     <button id="install-button" class="install-cta fixed right-4 top-4 z-50 hidden items-center gap-3 rounded-2xl border border-islamic-green/50 bg-gradient-to-r from-islamic-green to-emerald-600 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur-xl transition-all duration-300 sm:right-6 sm:top-6 sm:px-6 sm:text-base">
         <i class="fas fa-mobile-alt text-xl"></i>
@@ -591,6 +617,7 @@
         const navSections = {
             home: 'home-section',
             countdown: 'countdown-section',
+            prayerTimes: 'prayer-times-grid',
             notifications: 'notifications-section',
             settings: 'settings-section'
         };
@@ -687,6 +714,48 @@
 
         function setupBottomNav() {
             const navTabs = document.querySelectorAll('.nav-tab');
+            const menu = document.getElementById('side-menu');
+            const backdrop = document.getElementById('side-menu-backdrop');
+            const menuOpen = document.getElementById('side-menu-open');
+            const menuClose = document.getElementById('side-menu-close');
+
+            function closeSideMenu() {
+                menu?.classList.remove('is-open');
+                backdrop?.classList.remove('is-visible');
+                if (backdrop) backdrop.hidden = true;
+                menu?.setAttribute('aria-hidden', 'true');
+                menuOpen?.setAttribute('aria-expanded', 'false');
+            }
+            function openSideMenu() {
+                if (backdrop) backdrop.hidden = false;
+                requestAnimationFrame(() => {
+                    menu?.classList.add('is-open');
+                    backdrop?.classList.add('is-visible');
+                });
+                menu?.setAttribute('aria-hidden', 'false');
+                menuOpen?.setAttribute('aria-expanded', 'true');
+            }
+            menuOpen?.addEventListener('click', openSideMenu);
+            menuClose?.addEventListener('click', closeSideMenu);
+            backdrop?.addEventListener('click', closeSideMenu);
+            menu?.querySelectorAll('[data-menu-page]').forEach((item) => {
+                item.addEventListener('click', () => {
+                    const page = item.dataset.menuPage;
+                    showPage(page);
+                    menu.querySelectorAll('[data-menu-page]').forEach((link) => link.classList.toggle('is-active', link === item));
+                    closeSideMenu();
+                });
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') closeSideMenu();
+            });
+            const locationLabel = document.getElementById('side-menu-location-label');
+            const currentLocation = document.getElementById('current-location');
+            if (locationLabel && currentLocation) {
+                const observer = new MutationObserver(() => { locationLabel.textContent = currentLocation.textContent || 'Current location'; });
+                observer.observe(currentLocation, { childList: true, characterData: true, subtree: true });
+                locationLabel.textContent = currentLocation.textContent || 'Current location';
+            }
 
             navTabs.forEach((tab) => {
                 tab.addEventListener('click', () => showPage(tab.dataset.page));
