@@ -84,3 +84,15 @@ body:not(.dark) .prayer-card.current,body:not(.dark) .prayer-card.active{backgro
 .side-menu-location i{color:#5ee0ad}
 body.side-menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.side-menu-panel,.side-menu-backdrop,.side-menu-link,.side-menu-trigger{transition-duration:.01ms!important}}
+
+
+/* Side menu icon consistency and compact ellipsis trigger */
+.side-menu-trigger{width:46px;height:46px;padding:0!important;justify-content:center;border-radius:15px!important}
+.side-menu-trigger-icon{width:23px;height:23px;color:#6ee7b7}
+.side-menu-brand-icon{overflow:hidden}
+.side-menu-app-logo{display:block;width:29px;height:29px;object-fit:contain}
+.side-menu-close{display:grid;place-items:center;flex:0 0 38px}
+.side-menu-close svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.side-menu-link svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#82a898;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side-menu-link:hover svg,.side-menu-link.is-active svg{stroke:#6ee7b7}
+.side-menu-location svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#5ee0ad;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
