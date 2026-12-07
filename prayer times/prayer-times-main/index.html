@@ -373,6 +373,10 @@
 
         <!-- Alerts -->
         <section id="settings-section" class="scroll-mt-6 space-y-6 mb-8">
+            <div class="px-1">
+                <h2 class="text-2xl font-bold text-white font-arabic">Settings - الإعدادات</h2>
+                <p class="mt-1 text-sm text-slate-400">Manage notifications and app preferences.</p>
+            </div>
 <div id="notifications-section" class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl animate-fade-in">
             <div class="flex items-start justify-between gap-4">
                 <div>
@@ -450,7 +454,7 @@
         <div id="settings-preferences" class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl animate-fade-in">
             <h3 class="text-xl font-semibold mb-6 flex items-center font-arabic">
                 <i class="fas fa-cog text-islamic-green mr-3 text-2xl"></i>
-                Settings - الإعدادات
+                General Settings - الإعدادات العامة
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Time Format -->
@@ -692,7 +696,6 @@
                 locationLabel.textContent = currentLocation.textContent || 'Current location';
             }
 
-            updateAlertsBadge();
             updateAlertsBadge();
             syncActiveTabFromScroll();
 
