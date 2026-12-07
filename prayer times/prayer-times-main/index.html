@@ -48,7 +48,7 @@
         <header id="home-section" class="scroll-mt-24 text-center mb-8 animate-fade-in">
             <div class="flex justify-start mb-5">
                 <button type="button" id="side-menu-open" class="side-menu-trigger inline-flex items-center gap-2 rounded-2xl border border-emerald-400/20 bg-slate-900/65 px-4 py-3 text-sm font-semibold text-emerald-100 shadow-lg backdrop-blur-xl" aria-label="Open navigation menu" aria-controls="side-menu" aria-expanded="false">
-                    <i class="fas fa-bars text-emerald-300"></i><span>Menu</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="side-menu-trigger-icon"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>
                 </button>
             </div>
             <div class="hero-brand flex flex-col items-center justify-center gap-4 mb-6 sm:flex-row sm:gap-0">
@@ -539,20 +539,20 @@
     <aside id="side-menu" class="side-menu-panel" aria-label="Main menu" aria-hidden="true">
         <div class="side-menu-heading">
             <div class="side-menu-brand">
-                <span class="side-menu-brand-icon"><i class="fas fa-mosque"></i></span>
+                <span class="side-menu-brand-icon"><img src="icons/app-icon.svg" alt="" class="side-menu-app-logo"></span>
                 <span><strong>PrayerTimes</strong><small>Your daily companion</small></span>
             </div>
-            <button type="button" id="side-menu-close" class="side-menu-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+            <button type="button" id="side-menu-close" class="side-menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
         <p class="side-menu-label">NAVIGATION</p>
         <div class="side-menu-links">
-            <button type="button" class="side-menu-link" data-menu-page="home"><i class="fas fa-house"></i><span>Home</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="countdown"><i class="fas fa-clock"></i><span>Countdown</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="prayerTimes"><i class="fas fa-kaaba"></i><span>Prayer Times</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="notifications"><i class="fas fa-bell"></i><span>Alerts</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="settings"><i class="fas fa-gear"></i><span>Settings</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g></svg><span>Home</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></g></svg><span>Countdown</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></g></svg><span>Prayer Times</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></g></svg><span>Alerts</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4L7.7 15a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8H14l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.8Z"/></g></svg><span>Settings</span></button>
         </div>
-        <div class="side-menu-location"><i class="fas fa-location-dot"></i><span id="side-menu-location-label">Current location</span></div>
+        <div class="side-menu-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="side-menu-location-label">Current location</span></div>
     </aside>
 
     <!-- Install App Button -->
