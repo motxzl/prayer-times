@@ -573,21 +573,8 @@
             settings: 'settings-section'
         };
 
-        function setActiveNav(pageName) {
-            document.querySelectorAll('.nav-tab').forEach((tab) => {
-                const isActive = tab.dataset.page === pageName;
-                const underline = tab.children[0];
-                const glow = tab.children[1];
-
-                tab.classList.toggle('text-emerald-300', isActive);
-                tab.classList.toggle('text-slate-400', !isActive);
-                tab.setAttribute('aria-current', isActive ? 'page' : 'false');
-
-                if (underline) underline.classList.toggle('opacity-100', isActive);
-                if (underline) underline.classList.toggle('opacity-0', !isActive);
-                if (glow) glow.classList.toggle('opacity-100', isActive);
-                if (glow) glow.classList.toggle('opacity-0', !isActive);
-            });
+        function setActiveNav() {
+            // Bottom navigation is intentionally removed in this preview.
         }
 
         function updateAlertsBadge() {
@@ -625,10 +612,8 @@
         }
 
         function getScrollTargetTop(section) {
-            const nav = document.querySelector('nav[aria-label="Bottom navigation"]');
-            const navHeight = nav ? nav.offsetHeight : 72;
             const extraOffset = 20;
-            return Math.max(0, window.scrollY + section.getBoundingClientRect().top - navHeight - extraOffset);
+            return Math.max(0, window.scrollY + section.getBoundingClientRect().top - extraOffset);
         }
 
         function scrollToSection(section) {
@@ -663,8 +648,7 @@
             if (pageName === 'settings') updateAlertsBadge();
         }
 
-        function setupBottomNav() {
-            const navTabs = document.querySelectorAll('.nav-tab');
+        function setupSideMenu() {
             const menu = document.getElementById('side-menu');
             const backdrop = document.getElementById('side-menu-backdrop');
             const menuOpen = document.getElementById('side-menu-open');
@@ -708,17 +692,7 @@
                 locationLabel.textContent = currentLocation.textContent || 'Current location';
             }
 
-            navTabs.forEach((tab) => {
-                tab.addEventListener('click', () => showPage(tab.dataset.page));
-                tab.addEventListener('keydown', (event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        showPage(tab.dataset.page);
-                    }
-                });
-            });
-
-            setActiveNav('home');
+            updateAlertsBadge();
             updateAlertsBadge();
             syncActiveTabFromScroll();
 
@@ -747,7 +721,7 @@
 
         window.showPage = showPage;
         window.updateAlertsBadge = updateAlertsBadge;
-        window.addEventListener('DOMContentLoaded', setupBottomNav);
+        window.addEventListener('DOMContentLoaded', setupSideMenu);
     </script>
 
     <!-- JavaScript -->
