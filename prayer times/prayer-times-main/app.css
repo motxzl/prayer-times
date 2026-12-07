@@ -96,3 +96,26 @@ body.side-menu-open{overflow:hidden}
 .side-menu-link svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#82a898;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .side-menu-link:hover svg,.side-menu-link.is-active svg{stroke:#6ee7b7}
 .side-menu-location svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#5ee0ad;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* Independent app pages */
+.app-page[hidden]{display:none!important}
+.app-page{min-height:1px;animation:pt-page-enter .34s cubic-bezier(.22,.75,.25,1) both}
+@keyframes pt-page-enter{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+#app-page-countdown{padding-top:0}
+#app-page-countdown #countdown-section{margin-top:0}
+#app-page-notifications #notifications-section,
+#app-page-settings #settings-section{margin-bottom:1.5rem}
+#settings-section{border-color:rgba(52,211,153,.16)!important;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important}
+#settings-section>h3{font-size:1.35rem;letter-spacing:-.025em}
+.settings-group-label{grid-column:1/-1;margin:.15rem 0 -.45rem;padding-left:.2rem;color:#7fa795;font-size:.68rem;font-weight:800;letter-spacing:.16em}
+.settings-appearance-label{margin-top:.5rem}
+#settings-section .grid{grid-template-columns:minmax(0,1fr)!important;gap:.85rem!important}
+#settings-section .grid>div:not(.settings-group-label){border:1px solid rgba(148,163,184,.14)!important;border-radius:1.15rem;background:rgba(10,29,24,.52)!important;padding:1.1rem!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+#settings-section label{font-weight:600;color:#c3d5cb!important}
+#settings-section select,#settings-section #theme-toggle{min-height:48px;border-radius:.9rem!important;background:rgba(15,35,30,.8)!important;border-color:rgba(148,163,184,.2)!important}
+#settings-section #theme-toggle{justify-content:center;border-color:rgba(52,211,153,.25)!important;color:#d1fae5!important}
+body:not(.dark) #settings-section .grid>div:not(.settings-group-label){background:rgba(255,255,255,.72)!important;border-color:rgba(5,150,105,.15)!important}
+body:not(.dark) #settings-section label{color:#334b40!important}
+body:not(.dark) #settings-section select,body:not(.dark) #settings-section #theme-toggle{background:rgba(255,255,255,.9)!important;color:#123d2d!important}
+@media(prefers-reduced-motion:reduce){.app-page{animation:none!important}}
