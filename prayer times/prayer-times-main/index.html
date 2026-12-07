@@ -547,7 +547,6 @@
         <p class="side-menu-label">NAVIGATION</p>
         <div class="side-menu-links">
             <button type="button" class="side-menu-link" data-menu-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g></svg><span>Home</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></g></svg><span>Countdown</span></button>
 
             <button type="button" class="side-menu-link" data-menu-page="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></g></svg><span>Notifications</span></button>
             <button type="button" class="side-menu-link" data-menu-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4L7.7 15a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8H14l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.8Z"/></g></svg><span>Settings</span></button>
@@ -572,18 +571,6 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 9 8.25-6 8.25 6v9.75a1.5 1.5 0 0 1-1.5 1.5h-3.75v-6h-6v6H5.25a1.5 1.5 0 0 1-1.5-1.5V9Z"></path>
                     </svg>
                     <span class="text-[11px] font-medium leading-none">Home</span>
-                </span>
-            </button>
-
-            <button type="button" class="nav-tab group relative flex h-12 min-w-0 flex-1 select-none touch-manipulation items-center justify-center rounded-2xl px-1 text-slate-400 transition-all duration-150 hover:text-white active:scale-95" data-page="countdown" data-target="app-page-countdown" aria-label="Go to Countdown section">
-                <span class="pointer-events-none absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-emerald-400 opacity-0 transition-all duration-150"></span>
-                <span class="pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl bg-emerald-400/12 opacity-0 blur-md transition-all duration-150"></span>
-                <span class="relative flex flex-col items-center justify-center gap-0.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <circle cx="12" cy="13" r="7.25"></circle>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 13V9.5m0 3.5 2.5 2.5M9 3.75h6"></path>
-                    </svg>
-                    <span class="text-[11px] font-medium leading-none">Countdown</span>
                 </span>
             </button>
 
@@ -618,11 +605,9 @@
             const root = document.getElementById('main-content');
             if (!root || root.dataset.pagesReady === 'true') return;
             const originalChildren = Array.from(root.children);
-            const countdown = document.getElementById('countdown-section');
             const notifications = document.getElementById('notifications-section');
             const settings = document.getElementById('settings-section');
-            if (!countdown || !notifications || !settings) return;
-            countdown.remove();
+            if (!notifications || !settings) return;
 
             const makePage = (name) => {
                 const page = document.createElement('section');
@@ -630,12 +615,11 @@
                 page.id = 'app-page-' + name;
                 page.dataset.appPage = name;
                 page.hidden = name !== 'home';
-                page.setAttribute('aria-label', name === 'home' ? 'Home' : name === 'countdown' ? 'Countdown' : name === 'notifications' ? 'Notifications' : 'Settings');
+                page.setAttribute('aria-label', name === 'home' ? 'Home' : name === 'notifications' ? 'Notifications' : 'Settings');
                 return page;
             };
             const pages = {
                 home: makePage('home'),
-                countdown: makePage('countdown'),
                 notifications: makePage('notifications'),
                 settings: makePage('settings')
             };
@@ -644,8 +628,7 @@
                 else if (node === settings) pages.settings.appendChild(node);
                 else pages.home.appendChild(node);
             });
-            pages.countdown.appendChild(countdown);
-            root.replaceChildren(pages.home, pages.countdown, pages.notifications, pages.settings);
+            root.replaceChildren(pages.home, pages.notifications, pages.settings);
             root.dataset.pagesReady = 'true';
 
             const settingsGrid = settings.querySelector('.grid');
@@ -663,7 +646,6 @@
         buildAppPages();
         const navSections = {
             home: 'app-page-home',
-            countdown: 'app-page-countdown',
             notifications: 'app-page-notifications',
             settings: 'app-page-settings'
         };
