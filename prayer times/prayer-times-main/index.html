@@ -569,7 +569,6 @@
         <p class="side-menu-label">NAVIGATION</p>
         <div class="side-menu-links">
             <button type="button" class="side-menu-link" data-menu-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g></svg><span>Home</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></g></svg><span>Countdown</span></button>
             <button type="button" class="side-menu-link" data-menu-page="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></g></svg><span>Prayer Times</span></button>
             <button type="button" class="side-menu-link" data-menu-page="events"><svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></g></svg><span>المناسبات</span></button>
             <button type="button" class="side-menu-link" data-menu-page="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></g></svg><span>Alerts</span></button>
@@ -638,13 +637,93 @@
 
     <script>
         const navSections = {
-            home: 'home-section',
-            countdown: 'countdown-section',
-            prayerTimes: 'prayer-times-grid',
-            events: 'events-section',
-            notifications: 'notifications-section',
-            settings: 'settings-section'
+            home: 'app-page-home',
+            prayerTimes: 'app-page-prayerTimes',
+            events: 'app-page-events',
+            notifications: 'app-page-notifications',
+            settings: 'app-page-settings'
         };
+
+        function buildIndependentPages() {
+            const main = document.getElementById('main-content');
+            if (!main || main.dataset.pagesBuilt === 'true') return;
+            main.dataset.pagesBuilt = 'true';
+
+            const originalChildren = Array.from(main.children);
+            const pageSpecs = [
+                { key: 'home', title: 'Home', ids: ['home-section'], selectors: ['#gregorian-date'], footer: true },
+                { key: 'prayerTimes', title: 'Prayer Times', ids: ['prayer-times-grid'], selectors: ['#location-toggle', '#imsak-time'] },
+                { key: 'events', title: 'المناسبات', ids: ['events-section'] },
+                { key: 'notifications', title: 'Alerts', ids: ['notifications-section'] },
+                { key: 'settings', title: 'Settings', ids: ['settings-section'] }
+            ];
+            const pages = {};
+            pageSpecs.forEach(spec => {
+                const page = document.createElement('section');
+                page.id = 'app-page-' + spec.key;
+                page.className = 'app-page animate-fade-in';
+                page.dataset.appPage = spec.key;
+                page.setAttribute('aria-label', spec.title);
+                pages[spec.key] = page;
+            });
+
+            function directChildFor(element) {
+                let node = element;
+                while (node && node.parentElement !== main) node = node.parentElement;
+                return node && node.parentElement === main ? node : null;
+            }
+            function addToPage(key, node) {
+                if (node && !node.dataset.appPageAssigned) {
+                    pages[key].appendChild(node);
+                    node.dataset.appPageAssigned = 'true';
+                }
+            }
+
+            // Home keeps the original header and Next Prayer countdown card together.
+            originalChildren.forEach(node => {
+                if (node.id === 'home-section' || node.querySelector?.('#gregorian-date')) addToPage('home', node);
+            });
+            // Prayer times page groups location controls, prayer grid and additional prayer times.
+            originalChildren.forEach(node => {
+                if (node.id === 'prayer-times-grid' || node.querySelector?.('#location-toggle') || node.querySelector?.('#imsak-time')) addToPage('prayerTimes', node);
+            });
+            originalChildren.forEach(node => {
+                if (node.id === 'events-section') addToPage('events', node);
+                else if (node.id === 'notifications-section') addToPage('notifications', node);
+                else if (node.id === 'settings-section') addToPage('settings', node);
+                else if (node.tagName === 'FOOTER') addToPage('home', node);
+            });
+
+            // Any remaining structural content stays on Home rather than disappearing.
+            originalChildren.forEach(node => {
+                if (!node.dataset.appPageAssigned) addToPage('home', node);
+                delete node.dataset.appPageAssigned;
+            });
+
+            const fragment = document.createDocumentFragment();
+            pageSpecs.forEach(spec => {
+                const page = pages[spec.key];
+                if (spec.key !== 'home') {
+                    const bar = document.createElement('div');
+                    bar.className = 'app-page-heading';
+                    bar.innerHTML = '<button type="button" class="page-menu-open" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button><div><p>PrayerTimes</p><h1>' + spec.title + '</h1></div>';
+                    page.insertBefore(bar, page.firstChild);
+                }
+                fragment.appendChild(page);
+            });
+            main.replaceChildren(fragment);
+            document.body.classList.remove('pb-24');
+            const bottomNav = document.getElementById('bottom-nav-shell');
+            if (bottomNav) bottomNav.remove();
+
+            // Use the same exact SVG asset and consistent sizing for both brand marks.
+            document.querySelectorAll('.app-logo-image, .side-menu-app-logo').forEach(img => {
+                img.setAttribute('src', 'icons/app-icon.svg');
+                img.style.width = '32px';
+                img.style.height = '32px';
+                img.style.objectFit = 'contain';
+            });
+        }
 
         function setActiveNav(pageName) {
             document.querySelectorAll('.nav-tab').forEach((tab) => {
@@ -697,46 +776,30 @@
             }
         }
 
-        function getScrollTargetTop(section) {
-            const nav = document.querySelector('nav[aria-label="Bottom navigation"]');
-            const navHeight = nav ? nav.offsetHeight : 72;
-            const extraOffset = 20;
-            return Math.max(0, window.scrollY + section.getBoundingClientRect().top - navHeight - extraOffset);
-        }
-
-        function scrollToSection(section) {
-            const top = getScrollTargetTop(section);
-            try {
-                window.scrollTo({ top, behavior: 'smooth' });
-            } catch (_) {
-                window.scrollTo(0, top);
-            }
-        }
-
         function syncActiveTabFromScroll() {
-            const scrollPosition = window.scrollY + (window.innerHeight * 0.28);
-            let activePage = 'home';
-
-            Object.entries(navSections).forEach(([pageName, id]) => {
-                const section = document.getElementById(id);
-                if (!section) return;
-                if (scrollPosition >= section.offsetTop) activePage = pageName;
-            });
-
-            setActiveNav(activePage);
+            const active = document.querySelector('.app-page:not([hidden])');
+            setActiveNav(active?.dataset.appPage || 'home');
         }
 
         function showPage(pageName) {
             const targetId = navSections[pageName];
-            const section = targetId ? document.getElementById(targetId) : null;
-            if (!section) return;
-
+            const target = targetId ? document.getElementById(targetId) : null;
+            if (!target) return;
+            document.querySelectorAll('.app-page').forEach(page => {
+                const active = page === target;
+                page.hidden = !active;
+                page.setAttribute('aria-hidden', active ? 'false' : 'true');
+            });
             setActiveNav(pageName);
-            scrollToSection(section);
+            document.querySelectorAll('[data-menu-page]').forEach(link => {
+                link.classList.toggle('is-active', link.dataset.menuPage === pageName);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             if (pageName === 'notifications') updateAlertsBadge();
         }
 
         function setupBottomNav() {
+            buildIndependentPages();
             const navTabs = document.querySelectorAll('.nav-tab');
             const menu = document.getElementById('side-menu');
             const backdrop = document.getElementById('side-menu-backdrop');
@@ -760,6 +823,7 @@
                 menuOpen?.setAttribute('aria-expanded', 'true');
             }
             menuOpen?.addEventListener('click', openSideMenu);
+            document.querySelectorAll('.page-menu-open').forEach(button => button.addEventListener('click', openSideMenu));
             menuClose?.addEventListener('click', closeSideMenu);
             backdrop?.addEventListener('click', closeSideMenu);
             menu?.querySelectorAll('[data-menu-page]').forEach((item) => {
@@ -792,8 +856,8 @@
             });
 
             setActiveNav('home');
+            showPage('home');
             updateAlertsBadge();
-            syncActiveTabFromScroll();
 
             document.getElementById('notif-row')?.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -802,17 +866,7 @@
                 }
             });
 
-            let scrollTicking = false;
-            window.addEventListener('scroll', () => {
-                if (scrollTicking) return;
-                scrollTicking = true;
-                requestAnimationFrame(() => {
-                    syncActiveTabFromScroll();
-                    scrollTicking = false;
-                });
-            }, { passive: true });
-
-            window.addEventListener('resize', syncActiveTabFromScroll);
+            // Independent pages do not use scroll-position navigation.
             window.addEventListener('storage', (event) => {
                 if (event.key === 'it_notifs') updateAlertsBadge();
             });
