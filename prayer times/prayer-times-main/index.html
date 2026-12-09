@@ -478,45 +478,67 @@
             </div>
         </div>
 
-        <!-- Navigating Pages - Islamic Events Countdowns -->
-        <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 mb-8 border border-white/10 shadow-2xl animate-fade-in">
-            <h3 class="text-xl font-semibold mb-6 flex items-center font-arabic">
-                <i class="fas fa-route text-islamic-green mr-3 text-2xl"></i>
-                Navigating Pages - التنقل بين المناسبات
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-gradient-to-br from-emerald-500/15 to-teal-500/10 border border-emerald-400/30 rounded-2xl p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-lg font-bold text-emerald-300 font-arabic">Ramadan</h4>
-                        <i class="fas fa-moon text-emerald-300 text-xl"></i>
+        <!-- Islamic Events -->
+        <section id="events-section" class="scroll-mt-24 mb-8 animate-fade-in" aria-labelledby="events-title">
+            <div class="relative overflow-hidden rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-emerald-950/35 p-5 shadow-2xl sm:p-7">
+                <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl"></div>
+                <div class="relative mb-7 flex items-center gap-4">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-400/10 text-emerald-300">
+                        <i class="fas fa-calendar-star text-xl"></i>
                     </div>
-                    <p class="text-sm text-slate-300 mb-1">Start Date</p>
-                    <p class="text-sm text-slate-100 mb-3" id="ramadan-date">Calculating...</p>
-                    <p class="text-xs text-slate-400 mb-1">Countdown</p>
-                    <p class="text-2xl font-bold text-white font-mono" id="ramadan-countdown">--</p>
-                </div>
-                <div class="bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/30 rounded-2xl p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-lg font-bold text-amber-300 font-arabic">Eid Al-Fitr</h4>
-                        <i class="fas fa-star-and-crescent text-amber-300 text-xl"></i>
+                    <div>
+                        <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/75">Islamic Calendar</p>
+                        <h3 id="events-title" class="text-2xl font-bold text-white font-arabic">المناسبات الإسلامية</h3>
+                        <p class="mt-1 text-sm text-slate-400">المواعيد القادمة والوقت المتبقي لكل مناسبة</p>
                     </div>
-                    <p class="text-sm text-slate-300 mb-1">Date</p>
-                    <p class="text-sm text-slate-100 mb-3" id="eid-fitr-date">Calculating...</p>
-                    <p class="text-xs text-slate-400 mb-1">Countdown</p>
-                    <p class="text-2xl font-bold text-white font-mono" id="eid-fitr-countdown">--</p>
                 </div>
-                <div class="bg-gradient-to-br from-rose-500/15 to-red-500/10 border border-rose-400/30 rounded-2xl p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-lg font-bold text-rose-300 font-arabic">Eid Al-Adha</h4>
-                        <i class="fas fa-kaaba text-rose-300 text-xl"></i>
-                    </div>
-                    <p class="text-sm text-slate-300 mb-1">Date</p>
-                    <p class="text-sm text-slate-100 mb-3" id="eid-adha-date">Calculating...</p>
-                    <p class="text-xs text-slate-400 mb-1">Countdown</p>
-                    <p class="text-2xl font-bold text-white font-mono" id="eid-adha-countdown">--</p>
+                <div class="relative grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <article class="group rounded-2xl border border-emerald-300/20 bg-gradient-to-br from-emerald-500/15 to-teal-500/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-lg hover:shadow-emerald-950/20">
+                        <div class="mb-5 flex items-center justify-between">
+                            <span class="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-medium text-emerald-200">01 · Ramadan</span>
+                            <i class="fas fa-moon text-2xl text-emerald-300"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white font-arabic">رمضان</h4>
+                        <p class="mt-1 text-sm text-slate-400">بداية الشهر المبارك</p>
+                        <div class="mt-5 border-t border-emerald-200/10 pt-4">
+                            <p class="text-xs text-slate-400">Start date · التاريخ</p>
+                            <p class="mt-1 text-sm font-medium text-slate-100" id="ramadan-date">Calculating...</p>
+                            <p class="mt-4 text-xs text-slate-400">Time remaining · المتبقي</p>
+                            <p class="mt-1 text-3xl font-bold tracking-tight text-emerald-200 font-mono" id="ramadan-countdown">--</p>
+                        </div>
+                    </article>
+                    <article class="group rounded-2xl border border-amber-300/20 bg-gradient-to-br from-amber-500/15 to-orange-500/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/40 hover:shadow-lg hover:shadow-amber-950/20">
+                        <div class="mb-5 flex items-center justify-between">
+                            <span class="rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-xs font-medium text-amber-200">02 · Eid Al-Fitr</span>
+                            <i class="fas fa-star-and-crescent text-2xl text-amber-300"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white font-arabic">عيد الفطر</h4>
+                        <p class="mt-1 text-sm text-slate-400">فرحة إتمام شهر رمضان</p>
+                        <div class="mt-5 border-t border-amber-200/10 pt-4">
+                            <p class="text-xs text-slate-400">Date · التاريخ</p>
+                            <p class="mt-1 text-sm font-medium text-slate-100" id="eid-fitr-date">Calculating...</p>
+                            <p class="mt-4 text-xs text-slate-400">Time remaining · المتبقي</p>
+                            <p class="mt-1 text-3xl font-bold tracking-tight text-amber-200 font-mono" id="eid-fitr-countdown">--</p>
+                        </div>
+                    </article>
+                    <article class="group rounded-2xl border border-rose-300/20 bg-gradient-to-br from-rose-500/15 to-pink-500/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-300/40 hover:shadow-lg hover:shadow-rose-950/20">
+                        <div class="mb-5 flex items-center justify-between">
+                            <span class="rounded-full border border-rose-300/20 bg-rose-300/10 px-3 py-1 text-xs font-medium text-rose-200">03 · Eid Al-Adha</span>
+                            <i class="fas fa-kaaba text-2xl text-rose-300"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white font-arabic">عيد الأضحى</h4>
+                        <p class="mt-1 text-sm text-slate-400">عيد الأضحى المبارك</p>
+                        <div class="mt-5 border-t border-rose-200/10 pt-4">
+                            <p class="text-xs text-slate-400">Date · التاريخ</p>
+                            <p class="mt-1 text-sm font-medium text-slate-100" id="eid-adha-date">Calculating...</p>
+                            <p class="mt-4 text-xs text-slate-400">Time remaining · المتبقي</p>
+                            <p class="mt-1 text-3xl font-bold tracking-tight text-rose-200 font-mono" id="eid-adha-countdown">--</p>
+                        </div>
+                    </article>
                 </div>
+                <p class="relative mt-5 text-xs leading-6 text-slate-500">ملاحظة: التواريخ الهجرية تقديرية وقد تختلف حسب رؤية الهلال والإعلان الرسمي.</p>
             </div>
-        </div>
+        </section>
 
         <!-- Footer -->
         <footer class="text-center text-slate-400 text-sm animate-fade-in">
@@ -549,6 +571,7 @@
             <button type="button" class="side-menu-link" data-menu-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g></svg><span>Home</span></button>
             <button type="button" class="side-menu-link" data-menu-page="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></g></svg><span>Countdown</span></button>
             <button type="button" class="side-menu-link" data-menu-page="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></g></svg><span>Prayer Times</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="events"><svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></g></svg><span>المناسبات</span></button>
             <button type="button" class="side-menu-link" data-menu-page="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></g></svg><span>Alerts</span></button>
             <button type="button" class="side-menu-link" data-menu-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4L7.7 15a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8H14l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.8Z"/></g></svg><span>Settings</span></button>
         </div>
@@ -618,6 +641,7 @@
             home: 'home-section',
             countdown: 'countdown-section',
             prayerTimes: 'prayer-times-grid',
+            events: 'events-section',
             notifications: 'notifications-section',
             settings: 'settings-section'
         };
