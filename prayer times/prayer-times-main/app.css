@@ -132,3 +132,16 @@ body.side-menu-open{overflow:hidden}
  .home-date-layout>div:last-child p#current-time{font-size:1.05rem!important}
 }
 @media(max-width:340px){.home-date-layout{grid-template-columns:1fr}.home-date-layout>div:last-child{flex-direction:row;gap:.5rem}}
+
+
+/* Compact professional brand bar on Home */
+.home-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:58px;margin:0 0 1.15rem}
+.home-brand-identity{display:flex;align-items:center;gap:.8rem;min-width:0}
+.home-logo-mark{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;border:1px solid rgba(52,211,153,.2);background:rgba(255,255,255,.045);box-shadow:0 8px 24px rgba(2,44,34,.2)}
+.home-logo-mark .app-logo-image{width:30px;height:30px}
+.home-brand-copy{min-width:0;text-align:left}
+.home-brand-title{margin:0;background:linear-gradient(100deg,#d1fae5 0%,#34d399 55%,#5eead4 100%);background-clip:text;-webkit-background-clip:text;color:transparent;font-size:clamp(1.65rem,6vw,2.25rem);font-weight:800;line-height:1.05;letter-spacing:-.045em;white-space:nowrap}
+.home-brand-subtitle{margin:.22rem 0 0;color:#9ca3af;font-size:.78rem;line-height:1.2}
+.home-menu-trigger{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border-radius:14px}
+.home-menu-trigger .side-menu-trigger-icon{width:23px;height:23px}
+@media(min-width:640px){.home-brand-bar{margin-bottom:1.35rem}.home-brand-title{font-size:2.35rem}.home-logo-mark{width:50px;height:50px;flex-basis:50px}}
