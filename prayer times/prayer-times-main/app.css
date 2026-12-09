@@ -147,25 +147,21 @@ body.side-menu-open{overflow:hidden}
 @media(min-width:640px){.home-brand-bar{margin-bottom:1.35rem}.home-brand-title{font-size:2.35rem}.home-logo-mark{width:50px;height:50px;flex-basis:50px}}
 
 
-/* Refined typography: Manrope for English UI, Cairo for Arabic */
+/* Distinctive premium typography: Sora Latin + Alexandria Arabic */
 html, body, button, input, select, textarea {
-  font-family: "Manrope", Inter, system-ui, sans-serif;
+  font-family: "Sora", "Alexandria", system-ui, sans-serif;
   font-feature-settings: "kern" 1, "liga" 1;
 }
-.font-sans {
-  font-family: "Manrope", Inter, system-ui, sans-serif !important;
-}
-.font-arabic,
-[lang="ar"],
-[dir="rtl"] {
-  font-family: "Cairo", "Noto Sans Arabic", sans-serif !important;
+.font-sans { font-family: "Sora", "Alexandria", system-ui, sans-serif !important; }
+[lang="ar"], [dir="rtl"], .font-arabic {
+  font-family: "Alexandria", "Sora", sans-serif !important;
 }
 .home-brand-title {
-  font-family: "Manrope", Inter, sans-serif;
+  font-family: "Sora", "Alexandria", sans-serif;
   font-weight: 800;
-  letter-spacing: -.055em;
+  letter-spacing: -.06em;
 }
 .home-brand-subtitle {
-  font-family: "Cairo", sans-serif;
+  font-family: "Alexandria", sans-serif;
   font-weight: 500;
 }
