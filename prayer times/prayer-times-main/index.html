@@ -719,9 +719,7 @@
             // Use the same exact SVG asset and consistent sizing for both brand marks.
             document.querySelectorAll('.app-logo-image, .side-menu-app-logo').forEach(img => {
                 img.setAttribute('src', 'icons/app-icon.svg');
-                img.style.width = '32px';
-                img.style.height = '32px';
-                img.style.objectFit = 'contain';
+                img.removeAttribute('style');
             });
         }
 
