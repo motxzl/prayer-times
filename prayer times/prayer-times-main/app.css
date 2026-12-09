@@ -96,3 +96,16 @@ body.side-menu-open{overflow:hidden}
 .side-menu-link svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#82a898;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .side-menu-link:hover svg,.side-menu-link.is-active svg{stroke:#6ee7b7}
 .side-menu-location svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#5ee0ad;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* Independent menu pages */
+.app-page[hidden]{display:none!important}
+.app-page{width:100%;min-height:55vh;animation:appPageEnter .28s ease both}
+.app-page-heading{display:flex;align-items:center;gap:1rem;margin:0 0 1.5rem;padding:.25rem 0 1rem;border-bottom:1px solid rgba(110,231,183,.12)}
+.app-page-heading>div p{margin:0 0 .2rem;color:#8eaa9e;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.app-page-heading h1{margin:0;color:#ecfdf5;font-size:1.45rem;font-weight:750;letter-spacing:-.025em}
+.page-menu-open{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;border:1px solid rgba(52,211,153,.25);background:rgba(15,23,42,.72);color:#a7f3d0;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.page-menu-open svg{width:23px;height:23px}
+.page-menu-open:active{transform:scale(.96)}
+@keyframes appPageEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.app-page{animation:none}}
