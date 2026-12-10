@@ -840,3 +840,11 @@ body:not(.dark) .side-menu-close{background:rgba(255,255,255,.65)!important;colo
 .pt-reveal{transition:opacity 420ms ease,transform 420ms ease!important;transition-delay:0ms!important}
 @media(max-width:760px){.pt-cinematic-scene{transform:none!important}.pt-scene-light{opacity:.35!important}#countdown-section.pt-cinematic-hero{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.home-brand-bar{margin-bottom:22px!important}}
 @media(prefers-reduced-motion:reduce){.pt-cloud,.pt-star,.pt-scene-light{animation:none!important}}
+
+/* Brand header must never be hidden by scroll-reveal timing */
+.home-brand-bar.pt-reveal,.home-brand-bar.pt-reveal:not(.pt-in-view){
+  opacity:1!important;transform:none!important;visibility:visible!important;
+}
+.home-brand-bar .hero-brand-copy,.home-brand-bar .home-brand-title,.home-brand-bar .home-brand-subtitle{
+  opacity:1!important;visibility:visible!important;clip-path:none!important;
+}
