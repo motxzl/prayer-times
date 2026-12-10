@@ -442,3 +442,149 @@ nav[aria-label="Bottom navigation"]{display:none!important}
 @keyframes pt-piece-arrive{0%{opacity:.25;transform:translateY(18px) scale(.985);filter:blur(2px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(max-width:700px){#countdown-section.pt-cinematic-hero{min-height:410px}.pt-scene-vignette{background:linear-gradient(90deg,rgba(4,10,19,.57),rgba(4,10,19,.12)),linear-gradient(0deg,rgba(4,10,19,.5),transparent 50%)}#countdown-section.pt-cinematic-hero .pt-scene-label{right:18px;bottom:18px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.pt-cinematic-scene,.pt-scene-grain,.pt-scene-light,.pt-star,.pt-cloud,.pt-architecture{animation:none!important;transform:none!important}.pt-piece-enter,#app-page-home .prayer-card.pt-in-view{animation:none!important}#countdown-section.pt-cinematic-hero .pt-celestial-disc{transition:none!important}}
+
+/* HOME ART DIRECTION V2 — stronger hierarchy, quieter surfaces, fewer outlines */
+#app-page-home{max-width:100%!important}
+#app-page-home #home-section{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  margin-bottom:28px!important;
+}
+#app-page-home .home-brand-bar{order:0!important;margin:0 0 26px!important;min-height:64px!important}
+#app-page-home #countdown-section{order:1!important;margin:0 0 18px!important}
+#app-page-home .home-date-panel{order:2!important;margin:0 0 8px!important}
+#main-content{max-width:1080px!important;padding:30px 38px 76px!important}
+
+/* Brand: remove the little framed-app-icon look; keep the mark crisp */
+#app-page-home .home-logo-mark{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  width:58px!important;height:58px!important;flex-basis:58px!important;border-radius:0!important;
+}
+#app-page-home .home-logo-mark .app-logo-image{width:48px!important;height:48px!important}
+#app-page-home .home-menu-trigger{
+  border:0!important;background:rgba(184,204,222,.075)!important;
+  border-radius:50%!important;width:50px!important;height:50px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.14)!important;
+}
+#app-page-home .home-menu-trigger:hover{background:rgba(184,204,222,.16)!important;transform:rotate(8deg)}
+
+/* Date + clock become one editorial information band, not three outlined cards */
+#app-page-home .home-date-panel{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#app-page-home .home-date-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(190px,.82fr)!important;
+  align-items:center!important;gap:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+}
+#app-page-home .home-date-grid{display:contents!important}
+#app-page-home .home-date-tile{
+  min-width:0!important;min-height:70px!important;padding:7px 20px 7px 0!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:5px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+#app-page-home .home-date-tile+.home-date-tile{padding-left:22px!important;border-left:1px solid rgba(177,198,218,.12)!important}
+#app-page-home .home-date-tile p:first-child,
+#app-page-home .home-date-layout>div:last-child p:first-child{
+  font:600 9px "Sora",sans-serif!important;letter-spacing:.2em!important;color:#8295a9!important;
+}
+#app-page-home .home-date-tile #gregorian-date,
+#app-page-home .home-date-tile #hijri-date{
+  font:600 13px "Alexandria",sans-serif!important;color:#e4ebf2!important;line-height:1.6!important;
+}
+#app-page-home .home-date-layout>div:last-child{
+  min-width:0!important;padding:7px 0 7px 24px!important;
+  border:0!important;border-left:1px solid rgba(177,198,218,.12)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#app-page-home .home-date-layout>div:last-child p#current-time{
+  font:500 clamp(20px,2.4vw,27px) "IBM Plex Mono",monospace!important;
+  letter-spacing:-.065em!important;color:#f2f5f8!important;
+}
+#app-page-home .home-date-layout>div:last-child .fa-clock{color:#9fb9d2!important}
+
+/* Countdown becomes a full cinematic feature panel, with no thin UI outline */
+#app-page-home #countdown-section{
+  min-height:370px!important;padding:46px 48px!important;
+  border:0!important;border-radius:27px!important;
+  box-shadow:0 32px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.055)!important;
+}
+#app-page-home #countdown-section .pt-cinematic-scene{border-radius:inherit}
+#app-page-home #countdown-section>.text-center{max-width:62%!important}
+#app-page-home #countdown-section h3{font-size:10px!important;letter-spacing:.27em!important}
+#app-page-home #next-prayer-name{font-size:clamp(2.4rem,5vw,3.8rem)!important;letter-spacing:-.055em!important}
+#app-page-home #countdown{font-size:clamp(3.8rem,8.5vw,6.1rem)!important;letter-spacing:-.09em!important}
+#app-page-home #next-prayer-time{font-size:14px!important}
+#app-page-home #countdown-section .pt-scene-label{right:32px!important;bottom:27px!important}
+
+/* Prayer schedule: clean floating surfaces, no repeated outlines */
+#app-page-home #prayer-times-grid{
+  gap:12px!important;margin:0 0 30px!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+#app-page-home .prayer-card{
+  position:relative!important;overflow:hidden!important;
+  min-height:142px!important;padding:20px 19px!important;
+  border:0!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(190,208,225,.095),rgba(190,208,225,.025))!important;
+  box-shadow:inset 0 1px rgba(235,243,250,.045),0 12px 30px rgba(0,0,0,.09)!important;
+}
+#app-page-home .prayer-card:after{
+  content:"";position:absolute;inset:auto 18px 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(180,204,226,.18),transparent);
+}
+#app-page-home .prayer-card.current,#app-page-home .prayer-card.active{
+  border:0!important;
+  background:linear-gradient(125deg,rgba(142,174,204,.2),rgba(190,208,225,.055))!important;
+  box-shadow:inset 3px 0 #b8cadd,0 18px 42px rgba(0,0,0,.16)!important;
+}
+#app-page-home .prayer-card .w-12{
+  border:0!important;border-radius:14px!important;
+  background:rgba(173,197,219,.12)!important;
+}
+#app-page-home .prayer-card:hover{border:0!important;transform:translateY(-5px)!important}
+
+/* Location is a utility, not another large bordered dashboard card */
+#app-page-home>#location-section,
+#app-page-home>div:has(#location-toggle){
+  border:0!important;border-radius:20px!important;
+  background:linear-gradient(110deg,rgba(153,179,204,.075),rgba(153,179,204,.025))!important;
+  box-shadow:none!important;padding:22px 25px!important;
+}
+#app-page-home #location-toggle,#app-page-home #detect-location,#app-page-home #manual-location{
+  border:0!important;border-radius:999px!important;background:rgba(159,185,210,.13)!important;
+  box-shadow:none!important;
+}
+#app-page-home input,#app-page-home select{border-color:rgba(177,198,218,.14)!important;box-shadow:none!important}
+#app-page-home input:focus,#app-page-home select:focus{outline:2px solid rgba(159,185,210,.32)!important;outline-offset:2px}
+
+/* Light theme mirrors the same quieter, editorial composition */
+body:not(.dark) #app-page-home .home-date-tile+.home-date-tile,
+body:not(.dark) #app-page-home .home-date-layout>div:last-child{border-color:rgba(56,79,103,.16)!important}
+body:not(.dark) #app-page-home .home-date-tile #gregorian-date,
+body:not(.dark) #app-page-home .home-date-tile #hijri-date,
+body:not(.dark) #app-page-home .home-date-layout>div:last-child p#current-time{color:#23384d!important}
+body:not(.dark) #app-page-home .prayer-card{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.38))!important;box-shadow:0 12px 32px rgba(35,55,76,.07)!important}
+body:not(.dark) #app-page-home .prayer-card.current,
+body:not(.dark) #app-page-home .prayer-card.active{background:linear-gradient(125deg,rgba(129,158,187,.24),rgba(255,255,255,.55))!important}
+body:not(.dark) #app-page-home>#location-section,
+body:not(.dark) #app-page-home>div:has(#location-toggle){background:rgba(255,255,255,.46)!important}
+
+@media(max-width:760px){
+ #main-content{padding:22px 17px 54px!important}
+ #app-page-home .home-brand-bar{margin-bottom:20px!important}
+ #app-page-home .home-logo-mark{width:46px!important;height:46px!important;flex-basis:46px!important}
+ #app-page-home .home-logo-mark .app-logo-image{width:42px!important;height:42px!important}
+ #app-page-home #countdown-section{min-height:350px!important;padding:31px 25px!important;border-radius:23px!important}
+ #app-page-home #countdown-section>.text-center{max-width:100%!important}
+ #app-page-home #countdown{font-size:clamp(3rem,11vw,4.4rem)!important}
+ #app-page-home .home-date-layout{grid-template-columns:1fr 1fr!important;row-gap:12px!important}
+ #app-page-home .home-date-tile{padding:7px 10px 7px 0!important;min-height:60px!important}
+ #app-page-home .home-date-tile+.home-date-tile{padding-left:13px!important}
+ #app-page-home .home-date-layout>div:last-child{grid-column:1/-1!important;border-left:0!important;border-top:1px solid rgba(177,198,218,.12)!important;padding:13px 0 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+ #app-page-home #prayer-times-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #app-page-home .prayer-card{min-height:132px!important;padding:15px!important;border-radius:16px!important}
+}
+@media(max-width:390px){
+ #main-content{padding-inline:13px!important}
+ #app-page-home #countdown-section{padding:27px 20px!important}
+ #app-page-home .prayer-card{padding:13px!important}
+}
