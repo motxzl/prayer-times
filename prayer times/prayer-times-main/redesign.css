@@ -313,3 +313,18 @@ body:not(.dark) .side-menu-close{background:rgba(255,255,255,.6)!important;color
 body:not(.dark) .side-menu-location{color:#60758b!important;border-color:rgba(71,95,120,.16)!important}
 body:not(.dark) #install-button,body:not(.dark) .install-cta{background:#253b52!important;color:#f0f4f7!important}
 @media(prefers-reduced-motion:reduce){.pt-reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Loading screen — carry the midnight/silver identity through first paint */
+#loading{
+  background:radial-gradient(ellipse at 50% 42%,rgba(112,143,173,.13),transparent 42%),#080e19!important;
+}
+#loading .animate-spin{
+  border-color:rgba(199,212,226,.13)!important;
+  border-top-color:#c7d4e2!important;
+}
+#loading .animate-pulse-slow{
+  border-top-color:rgba(159,185,210,.72)!important;
+}
+#loading .text-islamic-green{color:#c7d4e2!important}
+#loading .fa-mosque{color:#9fb9d2!important}
+#loading .text-slate-400{color:#91a2b4!important}
