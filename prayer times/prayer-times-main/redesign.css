@@ -906,3 +906,70 @@ body:not(.dark) #app-page-events #events-section article h4,
 body:not(.dark) #app-page-events #events-section article [id$="-countdown"]{color:#263e56!important}
 body:not(.dark) #app-page-events #events-section article p{color:#637b91!important}
 body:not(.dark) #app-page-events #events-section article span{background:rgba(112,151,187,.13)!important;color:#496681!important}
+
+
+/* MENU REFINEMENT — clear brand lockup and deliberate navigation rhythm */
+.side-menu-panel{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(111,153,190,.17),transparent 42%),
+    linear-gradient(160deg,#14253a 0%,#0e1b2d 54%,#091422 100%)!important;
+  border-right:1px solid rgba(174,199,221,.2)!important;
+  box-shadow:18px 0 54px rgba(0,0,0,.38)!important;
+}
+.side-menu-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(2,8,16,.66)!important}
+.side-menu-heading{padding:0 0 23px!important;border-bottom:1px solid rgba(190,211,230,.16)!important}
+.side-menu-brand{align-items:center!important;gap:14px!important;min-width:0!important}
+.side-menu-brand-icon{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  display:grid!important;place-items:center!important;padding:5px!important;
+  border:1px solid rgba(176,204,228,.24)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(165,197,222,.17),rgba(56,83,111,.12))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.side-menu-app-logo{width:48px!important;height:48px!important;max-width:none!important;object-fit:contain!important;filter:none!important}
+.side-menu-brand>span:last-child{display:flex!important;flex-direction:column!important;gap:4px!important}
+.side-menu-brand strong{font:700 18px "Sora",sans-serif!important;letter-spacing:-.045em!important;color:#f0f5fa!important}
+.side-menu-brand small{font:500 10px "Alexandria",sans-serif!important;letter-spacing:.06em!important;color:#a4b7ca!important}
+.side-menu-close{width:44px!important;height:44px!important;background:rgba(185,207,227,.1)!important;border:1px solid rgba(185,207,227,.1)!important}
+.side-menu-close svg{width:21px!important;height:21px!important;stroke:#d6e4f0!important;stroke-width:1.8!important}
+.side-menu-label{margin:36px 0 17px!important;color:#8299af!important;font:700 10px "Sora",sans-serif!important;letter-spacing:.24em!important}
+.side-menu-links{gap:9px!important}
+.side-menu-link{
+  min-height:64px!important;padding:0 18px!important;gap:17px!important;border-radius:16px!important;
+  color:#c1cfdd!important;font:600 15px "Alexandria",sans-serif!important;
+  transition:background .2s ease,color .2s ease,border-color .2s ease!important;
+}
+.side-menu-link svg{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  display:block!important;fill:none!important;stroke:#a9c0d5!important;stroke-width:1.75!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;
+}
+.side-menu-link.is-active{
+  background:linear-gradient(105deg,rgba(153,185,213,.2),rgba(95,129,161,.09))!important;
+  color:#f0f5fa!important;box-shadow:inset 3px 0 #b7cde0!important;
+}
+.side-menu-link.is-active svg{stroke:#d9e8f5!important}
+.side-menu-link:hover{transform:none!important;background:rgba(153,185,213,.1)!important}
+.side-menu-location{
+  min-height:56px!important;margin-top:35px!important;padding:0 15px!important;
+  display:flex!important;align-items:center!important;gap:13px!important;
+  border:1px solid rgba(157,188,214,.13)!important;border-radius:16px!important;
+  background:rgba(39,91,103,.17)!important;color:#a9bdcf!important;
+}
+.side-menu-location svg{width:22px!important;height:22px!important;stroke:#a9c6da!important;stroke-width:1.8!important}
+@media(max-width:760px){
+ .side-menu-panel{width:min(88vw,430px)!important;max-width:430px!important}
+ .side-menu-brand-icon{width:56px!important;height:56px!important;flex-basis:56px!important}
+ .side-menu-app-logo{width:47px!important;height:47px!important}
+ .side-menu-label{margin-top:34px!important}
+ .side-menu-link{min-height:62px!important}
+}
+/* Performance: avoid costly live filters and large-area compositing on phones */
+@media(max-width:760px){
+ .pt-cinematic-scene,.pt-scene-svg,.pt-scene-light{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .pt-scene-light{display:none!important}
+ .pt-cloud{animation:none!important}
+ .pt-star{animation:none!important}
+ .pt-reveal{transition:opacity .24s ease!important;transform:none!important}
+ #app-page-events article,#app-page-notifications article,#app-page-settings article{box-shadow:0 8px 20px rgba(0,0,0,.12)!important}
+}
