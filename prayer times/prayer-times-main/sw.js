@@ -3,8 +3,8 @@
  * Network-first for the app shell so a new deploy is never pinned behind an old cache.
  * The cache is only an offline fallback. API calls are never cached here.
  */
-const CACHE = 'islamtimes-v5';
-const SHELL = ['./', './index.html', './style.css', './script.js', './manifest.json',
+const CACHE = 'islamtimes-v6';
+const SHELL = ['./', './index.html', './style.css', './redesign.css', './script.js', './motion.js', './manifest.json',
     './icons/app-icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
