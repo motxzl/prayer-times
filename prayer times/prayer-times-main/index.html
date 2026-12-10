@@ -830,8 +830,103 @@
             if (pageName === 'notifications') updateAlertsBadge();
         }
 
+        function setupPremiumExperience() {
+            const settings = document.getElementById('settings-section');
+            if (settings && !document.getElementById('appearance-controls')) {
+                const panel = document.createElement('section');
+                panel.id = 'appearance-controls';
+                panel.className = 'appearance-panel';
+                panel.innerHTML = `
+                    <div class="appearance-heading">
+                        <div><p class="appearance-eyebrow">MAKE IT YOURS</p><h3>Appearance & Experience</h3><p>Preview your personal style instantly. Nothing changes until you save.</p></div>
+                        <span class="appearance-sparkle" aria-hidden="true">✦</span>
+                    </div>
+                    <div class="appearance-group">
+                        <span class="appearance-label">Accent palette</span>
+                        <div class="appearance-swatches" role="group" aria-label="Choose accent color">
+                            <button type="button" class="appearance-swatch" data-accent-choice="emerald" aria-label="Emerald" title="Emerald"><span></span><small>Emerald</small></button>
+                            <button type="button" class="appearance-swatch" data-accent-choice="blue" aria-label="Sapphire" title="Sapphire"><span></span><small>Sapphire</small></button>
+                            <button type="button" class="appearance-swatch" data-accent-choice="violet" aria-label="Violet" title="Violet"><span></span><small>Violet</small></button>
+                            <button type="button" class="appearance-swatch" data-accent-choice="rose" aria-label="Rose" title="Rose"><span></span><small>Rose</small></button>
+                        </div>
+                    </div>
+                    <div class="appearance-group appearance-options">
+                        <label class="appearance-toggle"><span><strong>Motion effects</strong><small>Reveal elements as you scroll and add subtle touch feedback.</small></span><input id="motion-preference" type="checkbox" checked><i aria-hidden="true"></i></label>
+                        <label class="appearance-toggle"><span><strong>Soft glass surfaces</strong><small>More depth, gentle borders and layered surfaces.</small></span><input id="glass-preference" type="checkbox" checked><i aria-hidden="true"></i></label>
+                    </div>
+                    <div class="appearance-actions"><button type="button" id="appearance-reset" class="appearance-reset">Reset</button><button type="button" id="appearance-save" class="appearance-save">Save appearance <span aria-hidden="true">↗</span></button></div>
+                    <p id="appearance-feedback" class="appearance-feedback" aria-live="polite">Live preview · changes are not saved yet</p>
+                `;
+                settings.appendChild(panel);
+            }
+
+            const saved = (() => { try { return JSON.parse(localStorage.getItem('pt_appearance') || '{}'); } catch (_) { return {}; } })();
+            let draft = { accent: saved.accent || 'emerald', motion: saved.motion !== false, glass: saved.glass !== false };
+            const apply = () => {
+                document.body.dataset.accent = draft.accent;
+                document.body.classList.toggle('motion-off', !draft.motion);
+                document.body.classList.toggle('glass-off', !draft.glass);
+                document.querySelectorAll('[data-accent-choice]').forEach(button => {
+                    button.classList.toggle('is-selected', button.dataset.accentChoice === draft.accent);
+                    button.setAttribute('aria-pressed', button.dataset.accentChoice === draft.accent ? 'true' : 'false');
+                });
+                const motion = document.getElementById('motion-preference');
+                const glass = document.getElementById('glass-preference');
+                if (motion) motion.checked = draft.motion;
+                if (glass) glass.checked = draft.glass;
+            };
+            const feedback = document.getElementById('appearance-feedback');
+            document.querySelectorAll('[data-accent-choice]').forEach(button => button.addEventListener('click', () => {
+                draft.accent = button.dataset.accentChoice; apply();
+                if (feedback) feedback.textContent = 'Live preview · save to keep this look';
+            }));
+            document.getElementById('motion-preference')?.addEventListener('change', event => {
+                draft.motion = event.target.checked; apply();
+                if (feedback) feedback.textContent = 'Live preview · save to keep this look';
+            });
+            document.getElementById('glass-preference')?.addEventListener('change', event => {
+                draft.glass = event.target.checked; apply();
+                if (feedback) feedback.textContent = 'Live preview · save to keep this look';
+            });
+            document.getElementById('appearance-save')?.addEventListener('click', () => {
+                try { localStorage.setItem('pt_appearance', JSON.stringify(draft)); } catch (_) {}
+                apply(); if (feedback) feedback.textContent = 'Saved on this device';
+            });
+            document.getElementById('appearance-reset')?.addEventListener('click', () => {
+                draft = { accent: 'emerald', motion: true, glass: true };
+                try { localStorage.removeItem('pt_appearance'); } catch (_) {}
+                apply(); if (feedback) feedback.textContent = 'Default appearance restored';
+            });
+            apply();
+
+            const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) { draft.motion = false; apply(); }
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                }), { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+                document.querySelectorAll('.app-page:not([hidden]) .prayer-card, .app-page:not([hidden]) > footer, .app-page:not([hidden]) > #home-section, .app-page:not([hidden]) > #events-section, .app-page:not([hidden]) > #notifications-section, .app-page:not([hidden]) > #settings-section, .app-page:not([hidden]) .home-date-panel, .app-page:not([hidden]) #prayer-times-grid').forEach(el => {
+                    el.classList.add('reveal-on-scroll'); revealObserver.observe(el);
+                });
+                window.__ptRevealObserver = revealObserver;
+            }
+            document.addEventListener('pointerdown', event => {
+                if (!draft.motion) return;
+                const target = event.target.closest('button, .prayer-card, .side-menu-link, .home-date-tile');
+                if (!target || target.disabled) return;
+                target.classList.remove('tap-feedback');
+                void target.offsetWidth;
+                target.classList.add('tap-feedback');
+                window.setTimeout(() => target.classList.remove('tap-feedback'), 420);
+            }, { passive: true });
+        }
+
         function setupBottomNav() {
             buildIndependentPages();
+            setupPremiumExperience();
             const navTabs = document.querySelectorAll('.nav-tab');
             const menu = document.getElementById('side-menu');
             const backdrop = document.getElementById('side-menu-backdrop');
