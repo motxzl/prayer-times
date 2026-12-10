@@ -54,3 +54,20 @@ footer{padding-top:34px!important;border-top:1px solid var(--line);color:#778496
 @media(max-width:680px){#main-content{padding:22px 17px 50px!important}header.text-center{padding:10px 0 24px!important;margin-bottom:22px!important}header.text-center:after{position:static;margin-top:24px;font-size:9px}header>div:nth-of-type(2)>.flex{gap:20px}#current-time{font-size:34px!important}#next-prayer-card{padding:30px 24px!important;min-height:290px}#next-prayer-card:before{right:-240px;top:-100px}#next-prayer-card:after{right:54px;top:52px}#countdown{font-size:clamp(42px,12vw,64px)!important}#main-content .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.prayer-card{padding:17px!important;min-height:140px}.prayer-card .flex.items-center.justify-between{align-items:flex-start!important;gap:10px}.prayer-card .w-12{margin-right:10px!important;flex-shrink:0}.prayer-card [id$="-time"]{font-size:14px!important}}
 @media(max-width:390px){#main-content .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+#loading{background:linear-gradient(145deg,#080e1a,#111c2c 60%,#080f1d)!important}
+#loading .border-t-islamic-green,#loading .text-islamic-green{border-top-color:#e6b66c!important;color:#e6b66c!important}
+#loading .fa-mosque{color:#e6b66c!important}
+body:not(.dark){--line:rgba(24,34,51,.14);background:#f1eee6!important;color:#182235!important}
+body:not(.dark):before{background:radial-gradient(ellipse at 82% 8%,rgba(193,161,111,.22),transparent 35%),linear-gradient(145deg,#f5f1e8,#e8e4da)!important}
+body:not(.dark):after{opacity:.06}
+body:not(.dark) header h1,body:not(.dark) #current-time{color:#172235!important}
+body:not(.dark) #gregorian-date{color:#9b6e32!important}
+body:not(.dark) #hijri-date{color:#4d5968!important}
+body:not(.dark) #next-prayer-card{background:linear-gradient(110deg,#e3ded2,#d8d0c2 58%,#cbb99f)!important;border-color:rgba(120,91,53,.25)!important}
+body:not(.dark) #next-prayer-name,body:not(.dark) #countdown{color:#172235!important}
+body:not(.dark) #next-prayer-time,body:not(.dark) #next-prayer-card h3{color:#505968!important}
+body:not(.dark) .prayer-card,body:not(.dark) #main-content>.bg-white\\/5{background:rgba(255,255,255,.48)!important;border-color:rgba(24,34,51,.12)!important}
+body:not(.dark) .prayer-card .text-xl,body:not(.dark) .prayer-card [id$="-time"],body:not(.dark) #main-content>.bg-white\\/5 h3{color:#172235!important}
+body:not(.dark) .prayer-card .text-xs,body:not(.dark) .prayer-card .text-sm{color:#687180!important}
+body:not(.dark) #main-content select,body:not(.dark) #main-content input{background:#fff!important;color:#172235!important}
