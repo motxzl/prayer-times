@@ -1,7 +1,7 @@
 // PrayerTimes service worker — scope-safe, resilient asset caching.
-const CACHE_NAME = 'prayertimes-v2';
+const CACHE_NAME = 'prayertimes-v3';
 const APP_ROOT = new URL('./', self.registration.scope);
-const CORE_ASSETS = ['index.html', 'style.css', 'script.js', 'manifest.json']
+const CORE_ASSETS = ['index.html', 'style.css', 'redesign.css', 'motion.js', 'script.js', 'manifest.json']
     .map(path => new URL(path, APP_ROOT).href);
 
 self.addEventListener('install', event => {
