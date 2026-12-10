@@ -71,3 +71,17 @@ body:not(.dark) .prayer-card,body:not(.dark) #main-content>.bg-white\\/5{backgro
 body:not(.dark) .prayer-card .text-xl,body:not(.dark) .prayer-card [id$="-time"],body:not(.dark) #main-content>.bg-white\\/5 h3{color:#172235!important}
 body:not(.dark) .prayer-card .text-xs,body:not(.dark) .prayer-card .text-sm{color:#687180!important}
 body:not(.dark) #main-content select,body:not(.dark) #main-content input{background:#fff!important;color:#172235!important}
+
+/* Exact source-markup overrides */
+header .relative > .fa-mosque{display:none!important}
+header .relative{display:none!important}
+header .flex.items-center.justify-center{gap:0!important}
+header .flex.items-center.justify-center .ml-4{margin-left:0!important}
+header .flex.items-center.justify-center h1{background-image:none!important;background-color:transparent!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#f5f0e6!important;color:#f5f0e6!important}
+header .flex.items-center.justify-center h1:after{content:"."!important;color:#e6b66c!important}
+header .bg-white\\/5.backdrop-blur-xl.rounded-3xl{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#next-prayer-card.bg-gradient-to-r{background:linear-gradient(110deg,#132032 0%,#1a293b 58%,#514333 100%)!important}
+#next-prayer-card .text-islamic-green{color:#f4d7a2!important}
+#next-prayer-card .text-2xl{color:#d5dbe1!important}
+.prayer-card.bg-white\\/5{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important}
+.prayer-card .text-islamic-green,.prayer-card .text-emerald-300{color:#e6b66c!important}
