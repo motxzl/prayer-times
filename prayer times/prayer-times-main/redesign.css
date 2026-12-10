@@ -243,3 +243,73 @@ body:after{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Scroll reveal */
+.pt-reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity 720ms var(--pt-ease),transform 720ms var(--pt-ease);transition-delay:var(--pt-reveal-delay,0ms)}
+.pt-reveal.pt-in-view{opacity:1;transform:translate3d(0,0,0)}
+#countdown-section[data-day-phase="first-light"]{background:linear-gradient(112deg,#1a2b40,#34495d 60%,#6a7888)!important}
+#countdown-section[data-day-phase="midday"]{background:linear-gradient(112deg,#17263a,#31475a 60%,#607286)!important}
+
+/* Light appearance stays intentional rather than inheriting the old green palette */
+body:not(.dark){background:#e8edf2!important;color:#1b2938!important}
+body:not(.dark):before{background:radial-gradient(ellipse at 82% 4%,rgba(126,155,184,.22),transparent 34%),linear-gradient(145deg,#f2f5f8,#e5ebf1 58%,#dce4ec)!important}
+body:not(.dark):after{opacity:.045}
+body:not(.dark) .home-brand-title{color:#172638!important;-webkit-text-fill-color:#172638!important}
+body:not(.dark) .home-brand-subtitle{color:#60758b!important}
+body:not(.dark) .home-logo-mark{background:rgba(255,255,255,.48)!important;border-color:rgba(71,95,120,.2)!important}
+body:not(.dark) .home-menu-trigger{background:rgba(255,255,255,.62)!important;color:#33495e!important;border-color:rgba(71,95,120,.2)!important}
+body:not(.dark) .home-date-tile,body:not(.dark) .home-date-layout>div:last-child{
+  background:rgba(255,255,255,.64)!important;border-color:rgba(71,95,120,.16)!important;box-shadow:0 8px 24px rgba(33,51,71,.045)!important
+}
+body:not(.dark) .home-date-tile #gregorian-date,body:not(.dark) .home-date-tile #hijri-date,
+body:not(.dark) .home-date-layout>div:last-child p#current-time{color:#203348!important}
+body:not(.dark) .home-date-tile p:first-child,body:not(.dark) .home-date-layout>div:last-child p:first-child{color:#6b7e91!important}
+body:not(.dark) #countdown-section{
+  background:linear-gradient(112deg,#d8e2eb,#c8d5e1 60%,#b7c8d8)!important;
+  border-color:rgba(71,95,120,.2)!important;box-shadow:0 25px 65px rgba(39,57,76,.12),inset 0 1px rgba(255,255,255,.7)!important
+}
+body:not(.dark) #countdown-section:before{border-color:rgba(53,78,103,.2);box-shadow:0 0 0 34px rgba(53,78,103,.025),0 0 0 76px rgba(53,78,103,.018),0 0 100px rgba(53,78,103,.08)}
+body:not(.dark) #countdown-section:after{background:#f8fbfd;box-shadow:0 0 25px 11px rgba(255,255,255,.45)}
+body:not(.dark) #countdown-section h3,body:not(.dark) #next-prayer-time{color:#53687d!important}
+body:not(.dark) #next-prayer-name,body:not(.dark) #countdown{color:#172a3d!important}
+body:not(.dark) #countdown-section .fa-clock,body:not(.dark) #countdown-section .fa-calendar-alt{color:#617e99!important}
+body:not(.dark) #countdown-section .pt-scene-label{color:rgba(38,59,81,.62)}
+body:not(.dark) .prayer-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.83),rgba(255,255,255,.58))!important;
+  border-color:rgba(71,95,120,.16)!important;box-shadow:0 12px 32px rgba(33,51,71,.055)!important
+}
+body:not(.dark) .prayer-card .text-xl,body:not(.dark) .prayer-card [id$="-time"]{color:#23384d!important}
+body:not(.dark) .prayer-card .text-xs,body:not(.dark) .prayer-card .text-sm{color:#687d91!important}
+body:not(.dark) .prayer-card .w-12{background:rgba(112,143,173,.12)!important;border-color:rgba(71,95,120,.17)!important}
+body:not(.dark) .prayer-card .w-12 i,body:not(.dark) .prayer-card .w-12 svg{color:#587895!important;stroke:#587895!important}
+body:not(.dark) .prayer-card.current,body:not(.dark) .prayer-card.active{background:linear-gradient(135deg,rgba(112,143,173,.2),rgba(255,255,255,.78))!important;border-color:rgba(71,105,137,.36)!important}
+body:not(.dark) #app-page-home>.bg-white\/5,body:not(.dark) #app-page-home>section.bg-white\/5,
+body:not(.dark) #app-page-home>div:has(#location-toggle),body:not(.dark) #app-page-home>div:has(#imsak-time),
+body:not(.dark) #app-page-notifications>.bg-white\/5,body:not(.dark) #app-page-settings>.bg-white\/5{
+  background:rgba(255,255,255,.65)!important;border-color:rgba(71,95,120,.16)!important;box-shadow:0 14px 38px rgba(33,51,71,.05)!important
+}
+body:not(.dark) #app-page-home h2,body:not(.dark) #app-page-home h3,
+body:not(.dark) #app-page-home #current-location{color:#23384d!important}
+body:not(.dark) #app-page-home .text-slate-400,body:not(.dark) #app-page-home .text-slate-500{color:#687d91!important}
+body:not(.dark) #app-page-home .bg-slate-800\/30{background:rgba(112,143,173,.08)!important;border-color:rgba(71,95,120,.12)!important}
+body:not(.dark) #app-page-home #location-toggle,body:not(.dark) #app-page-home #detect-location,
+body:not(.dark) #app-page-home #manual-location,body:not(.dark) #app-page-settings button{
+  background:rgba(112,143,173,.13)!important;border-color:rgba(71,95,120,.2)!important;color:#2c435a!important
+}
+body:not(.dark) #app-page-home input,body:not(.dark) #app-page-home select{background:#f9fbfd!important;color:#23384d!important;border-color:rgba(71,95,120,.22)!important}
+body:not(.dark) #app-page-events .relative.overflow-hidden.rounded-3xl{background:linear-gradient(145deg,#e2eaf1,#d2dee9 65%,#c4d3e0)!important;border-color:rgba(71,95,120,.18)!important}
+body:not(.dark) #app-page-events article{background:rgba(255,255,255,.6)!important;border-color:rgba(71,95,120,.16)!important}
+body:not(.dark) #app-page-events article h4,body:not(.dark) #app-page-events article [id$="-countdown"]{color:#24394e!important}
+body:not(.dark) #app-page-events article p{color:#62778c!important}
+body:not(.dark) .app-page-heading h1{color:#24394e!important}
+body:not(.dark) .app-page-heading>div p{color:#71859a!important}
+body:not(.dark) .page-menu-open{background:rgba(255,255,255,.65)!important;color:#38516a!important;border-color:rgba(71,95,120,.18)!important}
+body:not(.dark) .side-menu-panel{background:linear-gradient(155deg,#f2f5f8,#e1e9f0 70%,#d5e0e9)!important;border-color:rgba(71,95,120,.18)!important}
+body:not(.dark) .side-menu-brand strong{color:#203348!important}
+body:not(.dark) .side-menu-brand small,body:not(.dark) .side-menu-label{color:#71859a!important}
+body:not(.dark) .side-menu-link{color:#41586e!important}
+body:not(.dark) .side-menu-link:hover,body:not(.dark) .side-menu-link.is-active{background:rgba(112,143,173,.14)!important;color:#20384f!important}
+body:not(.dark) .side-menu-close{background:rgba(255,255,255,.6)!important;color:#38516a!important;border-color:rgba(71,95,120,.18)!important}
+body:not(.dark) .side-menu-location{color:#60758b!important;border-color:rgba(71,95,120,.16)!important}
+body:not(.dark) #install-button,body:not(.dark) .install-cta{background:#253b52!important;color:#f0f4f7!important}
+@media(prefers-reduced-motion:reduce){.pt-reveal{opacity:1!important;transform:none!important;transition:none!important}}
