@@ -1,16 +1,20 @@
 {
-    "name": "Islam Times - أوقات الصلاة",
-    "short_name": "Islam Times",
-    "description": "Free, accurate Islamic prayer times worldwide. Live Qibla compass, Hijri date, notifications. No ads.",
+    "name": "PrayerTimes — أوقات الصلاة",
+    "short_name": "PrayerTimes",
+    "description": "Prayer times, Hijri calendar, Qibla, and prayer reminders in one calm, accessible experience.",
     "id": "./",
     "start_url": "./",
     "display": "standalone",
-    "background_color": "#022c22",
-    "theme_color": "#101b2c",
+    "background_color": "#080e19",
+    "theme_color": "#101a2a",
     "orientation": "portrait-primary",
     "scope": "./",
     "lang": "en",
-    "categories": ["lifestyle", "utilities", "religion"],
+    "categories": [
+        "lifestyle",
+        "utilities",
+        "religion"
+    ],
     "icons": [
         {
             "src": "icons/app-icon.svg",
