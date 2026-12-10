@@ -908,7 +908,7 @@
                         revealObserver.unobserve(entry.target);
                     }
                 }), { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-                document.querySelectorAll('.app-page:not([hidden]) .prayer-card, .app-page:not([hidden]) > footer, .app-page:not([hidden]) > #home-section, .app-page:not([hidden]) > #events-section, .app-page:not([hidden]) > #notifications-section, .app-page:not([hidden]) > #settings-section, .app-page:not([hidden]) .home-date-panel, .app-page:not([hidden]) #prayer-times-grid').forEach(el => {
+                document.querySelectorAll('.app-page .prayer-card, .app-page > footer, .app-page > #home-section, .app-page > #events-section, .app-page > #notifications-section, .app-page > #settings-section, .app-page .home-date-panel, .app-page #prayer-times-grid, .app-page .appearance-panel').forEach(el => {
                     el.classList.add('reveal-on-scroll'); revealObserver.observe(el);
                 });
                 window.__ptRevealObserver = revealObserver;
