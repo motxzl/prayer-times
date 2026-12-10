@@ -328,3 +328,17 @@ body:not(.dark) #install-button,body:not(.dark) .install-cta{background:#253b52!
 #loading .text-islamic-green{color:#c7d4e2!important}
 #loading .fa-mosque{color:#9fb9d2!important}
 #loading .text-slate-400{color:#91a2b4!important}
+
+/* Retire the now-unused fixed bottom-nav wrapper as well as its inner bar */
+nav[aria-label="Bottom navigation"]{display:none!important}
+
+/* Replace leftover emerald utility accents with the cool silver-blue system */
+.app-page [class*="text-emerald-"],.app-page [class*="text-green-"]{color:#b8cadd!important}
+.app-page [class*="bg-emerald-"],.app-page [class*="bg-green-"]{background-color:rgba(159,185,210,.1)!important}
+.app-page [class*="border-emerald-"],.app-page [class*="border-green-"]{border-color:rgba(159,185,210,.22)!important}
+#app-page-notifications #notif-track[data-on="true"],
+#app-page-notifications #notif-sound-track[data-on="true"]{background:#7896b3!important}
+#app-page-notifications #test-notification-button{
+  color:#dbe5ee!important;background:rgba(159,185,210,.12)!important;
+  border-color:rgba(159,185,210,.28)!important;
+}
