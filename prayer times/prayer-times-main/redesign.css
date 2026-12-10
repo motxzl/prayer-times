@@ -848,3 +848,61 @@ body:not(.dark) .side-menu-close{background:rgba(255,255,255,.65)!important;colo
 .home-brand-bar .hero-brand-copy,.home-brand-bar .home-brand-title,.home-brand-bar .home-brand-subtitle{
   opacity:1!important;visibility:visible!important;clip-path:none!important;
 }
+
+
+/* EVENTS — brighter lunar celebration palette, still premium */
+#app-page-events #events-section>.relative.overflow-hidden{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(113,169,210,.22),transparent 36%),
+    radial-gradient(ellipse at 92% 18%,rgba(161,150,213,.17),transparent 35%),
+    linear-gradient(145deg,#1b3047 0%,#17283d 52%,#19283b 100%)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.18),inset 0 1px rgba(233,244,255,.12)!important;
+}
+#app-page-events #events-section>.relative.overflow-hidden>.relative.mb-7>div:first-child{
+  display:grid!important;place-items:center!important;border:1px solid rgba(173,207,233,.22)!important;
+  background:linear-gradient(145deg,rgba(120,178,218,.25),rgba(151,153,216,.17))!important;
+  color:#d5e9f8!important;box-shadow:0 10px 28px rgba(77,134,181,.12)!important;
+}
+#app-page-events .events-heading-icon{display:block!important;width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#app-page-events #events-section article{
+  background:
+    radial-gradient(circle at 100% 0%,rgba(139,184,220,.17),transparent 43%),
+    linear-gradient(145deg,rgba(66,96,125,.46),rgba(31,51,73,.88))!important;
+  box-shadow:inset 0 1px rgba(240,248,255,.12),0 16px 38px rgba(0,0,0,.12)!important;
+}
+#app-page-events #events-section article:nth-child(1){
+  background:radial-gradient(circle at 100% 0%,rgba(110,191,205,.2),transparent 45%),linear-gradient(145deg,rgba(42,100,119,.58),rgba(28,54,77,.9))!important;
+}
+#app-page-events #events-section article:nth-child(2){
+  background:radial-gradient(circle at 100% 0%,rgba(168,153,222,.22),transparent 45%),linear-gradient(145deg,rgba(81,73,121,.56),rgba(37,48,77,.92))!important;
+}
+#app-page-events #events-section article:nth-child(3){
+  background:radial-gradient(circle at 100% 0%,rgba(222,180,125,.2),transparent 45%),linear-gradient(145deg,rgba(112,85,62,.48),rgba(48,48,65,.92))!important;
+}
+#app-page-events #events-section article span{
+  background:rgba(224,239,250,.13)!important;color:#e0edf7!important;
+}
+#app-page-events #events-section article h4{color:#f2f6fa!important}
+#app-page-events #events-section article [id$="-countdown"]{color:#f4f7fb!important}
+#app-page-events #events-section article p{color:#bdcddd!important}
+#app-page-events #events-section article .border-t{border-color:rgba(219,235,248,.18)!important}
+#app-page-events #events-title{color:#f4f7fb!important}
+#app-page-events #events-section .text-slate-400{color:#b9c9d8!important}
+#app-page-events #events-section .pointer-events-none{opacity:.45!important;filter:blur(42px)!important}
+.side-menu-link[data-menu-page="settings"] svg{width:21px!important;height:21px!important;stroke:#c9dced!important;stroke-width:1.7!important}
+.side-menu-link[data-menu-page="settings"]{gap:15px!important}
+.side-menu-link[data-menu-page="settings"].is-active{background:linear-gradient(100deg,rgba(159,185,210,.2),rgba(159,185,210,.07))!important}
+body:not(.dark) #app-page-events #events-section>.relative.overflow-hidden{
+  background:radial-gradient(ellipse at 8% 4%,rgba(113,169,210,.17),transparent 36%),radial-gradient(ellipse at 92% 18%,rgba(161,150,213,.14),transparent 35%),linear-gradient(145deg,#edf4fa,#e4edf6 55%,#e9eaf5)!important;
+}
+body:not(.dark) #app-page-events #events-section article,
+body:not(.dark) #app-page-events #events-section article:nth-child(1),
+body:not(.dark) #app-page-events #events-section article:nth-child(2),
+body:not(.dark) #app-page-events #events-section article:nth-child(3){
+  background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(230,239,248,.94))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.95),0 14px 35px rgba(55,84,115,.09)!important;
+}
+body:not(.dark) #app-page-events #events-section article h4,
+body:not(.dark) #app-page-events #events-section article [id$="-countdown"]{color:#263e56!important}
+body:not(.dark) #app-page-events #events-section article p{color:#637b91!important}
+body:not(.dark) #app-page-events #events-section article span{background:rgba(112,151,187,.13)!important;color:#496681!important}
