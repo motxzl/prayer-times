@@ -588,3 +588,224 @@ body:not(.dark) #app-page-home>div:has(#location-toggle){background:rgba(255,255
  #app-page-home #countdown-section{padding:27px 20px!important}
  #app-page-home .prayer-card{padding:13px!important}
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   PAGE SYSTEM V3 — unified page rhythm, anchored menu, editorial
+   ───────────────────────────────────────────────────────────── */
+#main-content{position:relative!important}
+.app-page{position:relative!important;min-height:calc(100vh - 110px);padding-top:0!important}
+.app-page-heading{
+  position:relative!important;display:flex!important;align-items:center!important;
+  min-height:72px!important;margin:0 0 28px!important;padding:0 82px 0 0!important;
+  border:0!important;border-bottom:1px solid rgba(177,198,218,.10)!important;
+  background:transparent!important;
+}
+.app-page-heading>div{display:flex!important;flex-direction:column!important;gap:4px!important}
+.app-page-heading>div p{
+  margin:0!important;font:600 9px "Sora",sans-serif!important;
+  letter-spacing:.24em!important;text-transform:uppercase!important;color:#8295a9!important;
+}
+.app-page-heading h1{
+  margin:0!important;font:700 clamp(1.8rem,4vw,2.55rem)/1.08 "Alexandria","Sora",sans-serif!important;
+  letter-spacing:-.055em!important;color:#edf2f6!important;
+}
+#app-page-home .home-brand-bar{position:relative!important;padding-right:72px!important}
+#app-page-home .home-menu-trigger,.app-page-heading .page-menu-open{
+  position:absolute!important;top:0!important;right:0!important;z-index:8!important;
+  display:grid!important;place-items:center!important;width:50px!important;height:50px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:rgba(184,204,222,.075)!important;color:#d5e0ea!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.14)!important;
+  transition:background .3s ease,transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease!important;
+}
+#app-page-home .home-menu-trigger:hover,.app-page-heading .page-menu-open:hover{
+  background:rgba(184,204,222,.17)!important;transform:rotate(12deg) scale(1.05)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.22)!important;
+}
+#app-page-home .home-menu-trigger svg,.app-page-heading .page-menu-open svg{width:22px!important;height:22px!important}
+#app-page-home .home-brand-bar{min-height:54px!important;margin-bottom:26px!important}
+#app-page-home .home-brand-identity{align-items:center!important}
+#app-page-events,#app-page-notifications,#app-page-settings{padding-bottom:38px!important}
+
+/* Events — a single editorial calendar feature with three distinct moments */
+#app-page-events #events-section{margin:0!important}
+#app-page-events #events-section>.relative.overflow-hidden{
+  padding:clamp(24px,4vw,42px)!important;border:0!important;border-radius:28px!important;
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(139,170,199,.17),transparent 38%),
+    linear-gradient(145deg,rgba(24,39,57,.96),rgba(12,22,35,.96) 70%)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.22),inset 0 1px rgba(226,237,247,.07)!important;
+}
+#app-page-events #events-section>.relative.overflow-hidden>.relative.mb-7{align-items:flex-end!important;margin-bottom:34px!important}
+#app-page-events #events-section>.relative.overflow-hidden>.relative.mb-7>div:first-child{
+  width:54px!important;height:54px!important;border:0!important;border-radius:17px!important;
+  background:rgba(159,185,210,.13)!important;color:#c4d4e3!important;
+}
+#app-page-events #events-title{font-size:clamp(1.6rem,3vw,2.25rem)!important;letter-spacing:-.045em!important}
+#app-page-events #events-section article{
+  position:relative!important;min-height:250px!important;padding:24px!important;
+  overflow:hidden!important;border:0!important;border-radius:21px!important;
+  background:linear-gradient(155deg,rgba(194,213,231,.105),rgba(194,213,231,.035))!important;
+  box-shadow:inset 0 1px rgba(235,243,250,.07),0 16px 38px rgba(0,0,0,.13)!important;
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),background .4s ease,box-shadow .4s ease!important;
+}
+#app-page-events #events-section article:after{
+  content:"";position:absolute;right:-45px;bottom:-75px;width:170px;height:170px;border-radius:50%;
+  border:1px solid rgba(199,216,232,.13);box-shadow:0 0 0 22px rgba(199,216,232,.025),0 0 55px rgba(125,157,187,.12);
+  pointer-events:none;
+}
+#app-page-events #events-section article:hover{transform:translateY(-7px)!important;box-shadow:inset 0 1px rgba(235,243,250,.1),0 24px 50px rgba(0,0,0,.2)!important}
+#app-page-events #events-section article>div:first-child{margin-bottom:30px!important}
+#app-page-events #events-section article span{border:0!important;border-radius:999px!important;background:rgba(199,216,232,.1)!important;color:#c8d6e3!important}
+#app-page-events #events-section article h4{font-size:1.55rem!important;letter-spacing:-.04em!important}
+#app-page-events #events-section article [id$="-countdown"]{
+  position:relative!important;z-index:1;font:600 clamp(1.7rem,3.4vw,2.45rem)/1.1 "IBM Plex Mono",monospace!important;
+  letter-spacing:-.07em!important;color:#e5edf4!important;
+}
+#app-page-events #events-section article .border-t{border-color:rgba(199,216,232,.12)!important}
+
+/* Alerts — controls become calm, spacious settings rows */
+#app-page-notifications #notifications-section{
+  margin:0!important;padding:clamp(22px,3.8vw,38px)!important;
+  border:0!important;border-radius:27px!important;
+  background:linear-gradient(145deg,rgba(23,38,56,.88),rgba(12,22,35,.8))!important;
+  box-shadow:0 24px 68px rgba(0,0,0,.18),inset 0 1px rgba(235,243,250,.06)!important;
+}
+#app-page-notifications #notifications-section>div:first-child{align-items:center!important;padding-bottom:22px!important;border-bottom:1px solid rgba(199,216,232,.1)!important}
+#app-page-notifications #notifications-section h3{font:700 clamp(1.35rem,2.8vw,1.8rem) "Alexandria",sans-serif!important;letter-spacing:-.04em!important}
+#app-page-notifications #notif-row,#app-page-notifications #notif-sound-row{
+  min-height:82px!important;margin-top:18px!important;padding:18px 20px!important;
+  border:0!important;border-radius:17px!important;background:rgba(191,211,230,.065)!important;
+  box-shadow:inset 0 1px rgba(235,243,250,.045)!important;
+  transition:background .3s ease,transform .3s ease!important;
+}
+#app-page-notifications #notif-row:hover,#app-page-notifications #notif-sound-row:hover{background:rgba(191,211,230,.105)!important;transform:translateY(-2px)!important}
+#app-page-notifications #notifications-section>div.rounded-2xl:not(#notif-row):not(#notif-sound-row){
+  margin-top:16px!important;padding:19px 20px!important;border:0!important;border-radius:17px!important;
+  background:rgba(4,11,20,.22)!important;box-shadow:inset 0 1px rgba(235,243,250,.035)!important;
+}
+#app-page-notifications #notification-offset{min-height:48px!important}
+#app-page-notifications #test-notification-button{
+  min-height:49px!important;border:0!important;border-radius:13px!important;
+  background:linear-gradient(110deg,rgba(130,158,185,.25),rgba(130,158,185,.12))!important;color:#e4edf5!important;
+}
+#app-page-notifications #alerts-status-pill{border:0!important;border-radius:999px!important;padding:8px 13px!important}
+
+/* Settings — one clear control per tile, no nested box-in-box look */
+#app-page-settings #settings-section{
+  margin:0!important;padding:clamp(22px,3.8vw,38px)!important;
+  border:0!important;border-radius:27px!important;
+  background:linear-gradient(145deg,rgba(23,38,56,.88),rgba(12,22,35,.8))!important;
+  box-shadow:0 24px 68px rgba(0,0,0,.18),inset 0 1px rgba(235,243,250,.06)!important;
+}
+#app-page-settings #settings-section h3{
+  margin-bottom:28px!important;padding-bottom:21px!important;border-bottom:1px solid rgba(199,216,232,.1)!important;
+  font:700 clamp(1.35rem,2.8vw,1.8rem) "Alexandria",sans-serif!important;letter-spacing:-.04em!important;
+}
+#app-page-settings #settings-section>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#app-page-settings #settings-section>.grid>div{
+  min-width:0!important;padding:21px!important;border:0!important;border-radius:17px!important;
+  background:rgba(191,211,230,.065)!important;box-shadow:inset 0 1px rgba(235,243,250,.045)!important;
+  transition:transform .4s cubic-bezier(.2,.75,.25,1),background .3s ease!important;
+}
+#app-page-settings #settings-section>.grid>div:hover{transform:translateY(-3px)!important;background:rgba(191,211,230,.1)!important}
+#app-page-settings #settings-section label{display:block!important;margin-bottom:13px!important;color:#c0cedb!important;font:600 12px "Alexandria",sans-serif!important}
+#app-page-settings #settings-section select,#app-page-settings #settings-section button{
+  min-height:50px!important;border:0!important;border-radius:12px!important;
+  background:rgba(4,11,20,.38)!important;color:#e7edf3!important;box-shadow:none!important;
+}
+#app-page-settings #settings-section select:focus-visible,#app-page-settings #settings-section button:focus-visible,
+#app-page-notifications button:focus-visible,#side-menu button:focus-visible{
+  outline:2px solid rgba(159,185,210,.72)!important;outline-offset:3px!important;
+}
+
+/* Drawer — fixed geometry so it never shifts between routes */
+.side-menu-backdrop{position:fixed!important;inset:0!important;z-index:90!important}
+.side-menu-panel{
+  position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;
+  width:min(370px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
+  padding:30px 25px!important;z-index:100!important;overflow-y:auto!important;
+  border:0!important;border-right:1px solid rgba(199,216,232,.12)!important;border-radius:0 25px 25px 0!important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(123,155,186,.17),transparent 42%),
+    linear-gradient(160deg,#142237 0%,#0c1726 72%,#09121f 100%)!important;
+  box-shadow:24px 0 80px rgba(0,0,0,.38)!important;
+  transform:translate3d(-105%,0,0)!important;
+  transition:transform .72s cubic-bezier(.2,.85,.2,1)!important;
+}
+.side-menu-panel.is-open{transform:translate3d(0,0,0)!important}
+.side-menu-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:0 0 25px!important;border:0!important;border-bottom:1px solid rgba(199,216,232,.12)!important}
+.side-menu-brand{gap:13px!important}
+.side-menu-brand-icon{width:48px!important;height:48px!important;flex:0 0 48px!important;border:0!important;border-radius:14px!important;background:rgba(199,216,232,.08)!important}
+.side-menu-app-logo{width:40px!important;height:40px!important;object-fit:contain!important}
+.side-menu-brand strong{font:700 17px "Sora",sans-serif!important;letter-spacing:-.04em!important}
+.side-menu-brand small{font:400 10px "Alexandria",sans-serif!important;letter-spacing:.04em!important}
+.side-menu-close{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;border:0!important;border-radius:50%!important;background:rgba(199,216,232,.09)!important}
+.side-menu-close svg{width:19px!important;height:19px!important}
+.side-menu-label{margin:31px 0 13px!important;font:600 9px "Sora",sans-serif!important;letter-spacing:.23em!important}
+.side-menu-links{display:grid!important;gap:7px!important}
+.side-menu-link{
+  min-height:57px!important;padding:0 15px!important;display:flex!important;align-items:center!important;gap:15px!important;
+  border:0!important;border-radius:14px!important;background:transparent!important;
+  font:500 14px "Alexandria",sans-serif!important;transition:background .3s ease,color .3s ease,transform .3s ease!important;
+}
+.side-menu-link svg{width:20px!important;height:20px!important;flex:0 0 20px!important;stroke-width:1.65!important}
+.side-menu-link:hover{transform:translateX(4px)!important}
+.side-menu-link.is-active{background:linear-gradient(100deg,rgba(159,185,210,.17),rgba(159,185,210,.055))!important;box-shadow:inset 2px 0 #a9bfd3!important}
+.side-menu-location{margin-top:28px!important;padding:17px 0 0!important;border:0!important;border-top:1px solid rgba(199,216,232,.12)!important;font:500 11px "Alexandria",sans-serif!important}
+.side-menu-location svg{width:17px!important;height:17px!important;flex:0 0 17px!important}
+
+/* Light theme parity */
+body:not(.dark) .app-page-heading{border-bottom-color:rgba(56,79,103,.13)!important}
+body:not(.dark) .app-page-heading h1{color:#20364c!important}
+body:not(.dark) #app-page-events #events-section>.relative.overflow-hidden,
+body:not(.dark) #app-page-notifications #notifications-section,
+body:not(.dark) #app-page-settings #settings-section{
+  background:linear-gradient(145deg,rgba(239,244,248,.96),rgba(218,229,238,.92))!important;
+  box-shadow:0 22px 60px rgba(35,55,76,.09),inset 0 1px rgba(255,255,255,.8)!important;
+}
+body:not(.dark) #app-page-events #events-section article,
+body:not(.dark) #app-page-notifications #notif-row,
+body:not(.dark) #app-page-notifications #notif-sound-row,
+body:not(.dark) #app-page-settings #settings-section>.grid>div{
+  background:rgba(255,255,255,.62)!important;box-shadow:inset 0 1px rgba(255,255,255,.85),0 8px 24px rgba(35,55,76,.045)!important;
+}
+body:not(.dark) #app-page-events #events-section article h4,
+body:not(.dark) #app-page-events #events-section article [id$="-countdown"],
+body:not(.dark) #app-page-notifications #notifications-section h3,
+body:not(.dark) #app-page-settings #settings-section h3{color:#24394e!important}
+body:not(.dark) #app-page-notifications #notif-row p:first-child,
+body:not(.dark) #app-page-notifications #notif-sound-row p:first-child{color:#263d53!important}
+body:not(.dark) #app-page-settings #settings-section label{color:#405a72!important}
+body:not(.dark) #app-page-settings #settings-section select,
+body:not(.dark) #app-page-settings #settings-section button{background:rgba(255,255,255,.8)!important;color:#263d53!important}
+body:not(.dark) .side-menu-panel{
+  background:radial-gradient(ellipse at 0% 0%,rgba(123,155,186,.12),transparent 42%),linear-gradient(160deg,#f2f6f9,#dce6ee 72%,#d2dee8)!important;
+  box-shadow:24px 0 80px rgba(35,55,76,.2)!important;border-right-color:rgba(56,79,103,.14)!important;
+}
+body:not(.dark) .side-menu-heading,body:not(.dark) .side-menu-location{border-color:rgba(56,79,103,.14)!important}
+body:not(.dark) .side-menu-brand strong{color:#20364c!important}
+body:not(.dark) .side-menu-brand small,body:not(.dark) .side-menu-label,body:not(.dark) .side-menu-location{color:#60768b!important}
+body:not(.dark) .side-menu-link{color:#3d566e!important}
+body:not(.dark) .side-menu-link.is-active{background:rgba(112,143,173,.16)!important;box-shadow:inset 2px 0 #6f8eaa!important}
+body:not(.dark) .side-menu-close{background:rgba(255,255,255,.65)!important;color:#38516a!important}
+
+@media(max-width:760px){
+  #main-content{padding:22px 17px 54px!important}
+  #app-page-home .home-brand-bar{padding-right:60px!important}
+  #app-page-home .home-menu-trigger,.app-page-heading .page-menu-open{width:46px!important;height:46px!important}
+  .app-page-heading{min-height:64px!important;margin-bottom:20px!important;padding-right:60px!important}
+  .app-page-heading h1{font-size:1.75rem!important}
+  #app-page-events #events-section>.relative.overflow-hidden{padding:22px!important;border-radius:22px!important}
+  #app-page-events #events-section article{min-height:220px!important;padding:19px!important}
+  #app-page-notifications #notifications-section,#app-page-settings #settings-section{padding:21px!important;border-radius:22px!important}
+  #app-page-settings #settings-section>.grid{grid-template-columns:1fr!important;gap:11px!important}
+  .side-menu-panel{width:min(350px,88vw)!important;padding:24px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .side-menu-panel,.side-menu-link,.app-page-heading .page-menu-open,
+  #app-page-events #events-section article,#app-page-settings #settings-section>.grid>div,
+  #app-page-notifications #notif-row,#app-page-notifications #notif-sound-row{transition:none!important}
+  #app-page-events #events-section article:hover,#app-page-settings #settings-section>.grid>div:hover{transform:none!important}
+}
