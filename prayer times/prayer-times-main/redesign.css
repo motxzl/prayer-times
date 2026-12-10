@@ -809,3 +809,34 @@ body:not(.dark) .side-menu-close{background:rgba(255,255,255,.65)!important;colo
   #app-page-notifications #notif-row,#app-page-notifications #notif-sound-row{transition:none!important}
   #app-page-events #events-section article:hover,#app-page-settings #settings-section>.grid>div:hover{transform:none!important}
 }
+
+/* DEVICE POLISH — stable identity, cool-silver accents, lighter rendering */
+.home-brand-bar,.home-brand-identity,.hero-brand-copy{display:flex!important;visibility:visible!important;opacity:1!important}
+.home-brand-bar{align-items:center!important;justify-content:space-between!important;position:relative!important;min-height:76px!important}
+.home-brand-identity{align-items:center!important;flex:1 1 auto!important;min-width:0!important;gap:14px!important}
+.home-logo-mark{display:grid!important;place-items:center!important;flex:0 0 52px!important;visibility:visible!important;opacity:1!important}
+.home-logo-mark .app-logo-image{display:block!important;visibility:visible!important;opacity:1!important;width:42px!important;height:42px!important}
+.hero-brand-copy{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;min-width:0!important;overflow:visible!important}
+.home-brand-title,.home-brand-subtitle{display:block!important;visibility:visible!important;opacity:1!important;white-space:nowrap!important;overflow:visible!important}
+.home-brand-title{font-size:clamp(1.65rem,6vw,2.5rem)!important;line-height:1.12!important;letter-spacing:-.065em!important}
+.home-brand-subtitle{font-size:.72rem!important;line-height:1.4!important}
+#app-page-home .home-brand-bar .home-menu-trigger{position:relative!important;inset:auto!important;flex:0 0 48px!important;margin-left:12px!important}
+.text-islamic-green,.text-emerald-300,.text-emerald-400,#next-prayer-name,.home-date-tile #gregorian-date,.home-date-tile #hijri-date{color:#c7d4e2!important;-webkit-text-fill-color:#c7d4e2!important}
+.border-islamic-green\/20,.border-islamic-green\/30,.border-islamic-green\/50{border-color:rgba(159,185,210,.2)!important}
+#loading .border-t-islamic-green{border-top-color:#9fb9d2!important}
+#loading .border-islamic-green\/20{border-color:rgba(159,185,210,.2)!important}
+#loading .text-islamic-green,#countdown-section .text-islamic-green{color:#c7d4e2!important}
+.side-menu-link svg,.side-menu-close svg,.side-menu-location svg{display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;color:#a9bfd3!important;opacity:1!important;visibility:visible!important}
+.side-menu-brand-icon{display:grid!important;place-items:center!important;overflow:hidden!important}
+.side-menu-app-logo{display:block!important;visibility:visible!important;opacity:1!important;width:42px!important;height:42px!important}
+.side-menu-brand>span:last-child{display:flex!important;flex-direction:column!important;gap:5px!important;visibility:visible!important;opacity:1!important}
+.side-menu-brand strong,.side-menu-brand small{display:block!important;visibility:visible!important;opacity:1!important}
+.side-menu-backdrop[hidden]{display:none!important}.side-menu-backdrop.is-visible{display:block!important;opacity:1!important}
+.side-menu-panel{visibility:visible!important;will-change:auto!important}.side-menu-panel:not(.is-open){pointer-events:none!important}.side-menu-panel.is-open{pointer-events:auto!important}
+.pt-cinematic-scene{will-change:auto!important;transform:none!important}
+.pt-scene-grain{display:none!important;animation:none!important;filter:none!important}
+.pt-scene-light{mix-blend-mode:normal!important;animation:none!important;opacity:.55!important}
+.pt-star{animation:none!important;opacity:.42!important}.pt-cloud{animation-duration:95s!important}.pt-architecture{animation:none!important}
+.pt-reveal{transition:opacity 420ms ease,transform 420ms ease!important;transition-delay:0ms!important}
+@media(max-width:760px){.pt-cinematic-scene{transform:none!important}.pt-scene-light{opacity:.35!important}#countdown-section.pt-cinematic-hero{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.home-brand-bar{margin-bottom:22px!important}}
+@media(prefers-reduced-motion:reduce){.pt-cloud,.pt-star,.pt-scene-light{animation:none!important}}
