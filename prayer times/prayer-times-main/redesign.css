@@ -398,3 +398,47 @@ nav[aria-label="Bottom navigation"]{display:none!important}
   .pt-reveal,.pt-reveal.pt-in-view{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
   #prayer-times-grid .prayer-card,#app-page-events article,#app-page-notifications button,#app-page-settings button{transition:none!important}
 }
+
+/* IMMERSIVE SCROLL STORY — SVG architecture and celestial layers */
+#countdown-section.pt-cinematic-hero{position:relative!important;isolation:isolate;overflow:hidden!important;min-height:430px;background:#0a1423!important;--pt-story-progress:.25;--pt-story-y:0px;--pt-story-scale:1;--pt-pointer-x:0px;--pt-pointer-y:0px;box-shadow:0 34px 90px rgba(0,0,0,.34),inset 0 1px rgba(225,237,247,.12)!important}
+#countdown-section.pt-cinematic-hero:before,#countdown-section.pt-cinematic-hero:after{content:none!important}
+.pt-cinematic-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(130deg,#07101e,#20364f 58%,#71869a);transform:translate3d(0,var(--pt-story-y),0) scale(var(--pt-story-scale));transform-origin:50% 50%;transition:background 1.8s cubic-bezier(.2,.7,.2,1),filter 1.8s ease;will-change:transform}
+.pt-scene-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.98}
+.pt-scene-grain{position:absolute;inset:-50%;z-index:3;opacity:.13;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");animation:pt-grain-drift 8s steps(6) infinite}
+.pt-scene-vignette{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(4,10,19,.66),rgba(4,10,19,.16) 65%,rgba(4,10,19,.08)),linear-gradient(0deg,rgba(4,10,19,.48),transparent 45%,rgba(4,10,19,.08))}
+.pt-scene-light{position:absolute;z-index:1;inset:-30%;background:radial-gradient(ellipse at 77% 29%,rgba(195,214,230,.19),transparent 25%),radial-gradient(ellipse at 20% 80%,rgba(89,123,155,.22),transparent 38%);mix-blend-mode:screen;animation:pt-light-travel 18s ease-in-out infinite alternate}
+.pt-stars{opacity:.8;transition:opacity 1.8s ease}.pt-star{fill:#e3edf5;opacity:.35;animation:pt-star-twinkle 3.7s ease-in-out infinite alternate;animation-delay:var(--star-delay,0s)}
+.pt-celestial-body{transition:transform 2s ease,opacity 2s ease}.pt-celestial-disc{transform-origin:760px 115px;transition:transform 2.2s cubic-bezier(.2,.7,.2,1),fill 2s ease}
+.pt-cloud{animation:pt-cloud-drift 44s linear infinite}.pt-cloud-b{animation-duration:61s;animation-direction:reverse}.pt-architecture{transform-origin:704px 300px;animation:pt-arch-breathe 15s ease-in-out infinite alternate}
+#countdown-section.pt-cinematic-hero>.text-center,#countdown-section.pt-cinematic-hero>.flex,#countdown-section.pt-cinematic-hero>div:not(.pt-cinematic-scene){position:relative;z-index:4}
+#countdown-section.pt-cinematic-hero .pt-scene-label{position:absolute;z-index:5;right:30px;bottom:24px;color:rgba(218,231,241,.66);font:600 10px "Sora",sans-serif;letter-spacing:.24em;text-transform:uppercase;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+#countdown-section.pt-cinematic-hero[data-day-phase="first-light"] .pt-cinematic-scene,#countdown-section.pt-cinematic-hero[data-day-phase="morning"] .pt-cinematic-scene{filter:saturate(.8) brightness(1.12)}
+#countdown-section.pt-cinematic-hero[data-day-phase="midday"] .pt-cinematic-scene{filter:saturate(.65) brightness(1.2)}
+#countdown-section.pt-cinematic-hero[data-day-phase="golden-hour"] .pt-cinematic-scene{filter:sepia(.18) saturate(1.1) brightness(1.03)}
+#countdown-section.pt-cinematic-hero[data-day-phase="dusk"] .pt-cinematic-scene{filter:saturate(1.2) hue-rotate(-12deg) brightness(.88)}
+#countdown-section.pt-cinematic-hero[data-day-phase="night"] .pt-cinematic-scene{filter:saturate(.8) brightness(.76)}
+#countdown-section.pt-cinematic-hero[data-day-phase="night"] .pt-stars{opacity:1}
+#countdown-section.pt-cinematic-hero[data-day-phase="midday"] .pt-stars,#countdown-section.pt-cinematic-hero[data-day-phase="morning"] .pt-stars{opacity:.12}
+#countdown-section.pt-cinematic-hero[data-day-phase="first-light"] .pt-celestial-disc{transform:translate(-170px,90px) scale(.86);fill:#e0d4c2}
+#countdown-section.pt-cinematic-hero[data-day-phase="golden-hour"] .pt-celestial-disc{transform:translate(-95px,55px) scale(1.1);fill:#e7cba9}
+#countdown-section.pt-cinematic-hero[data-day-phase="dusk"] .pt-celestial-disc{transform:translate(-30px,80px) scale(.92);fill:#d7b8a7}
+#countdown-section.pt-cinematic-hero[data-day-phase="night"] .pt-celestial-disc{transform:translate(0,0) scale(.72);fill:#dce7f0}
+#countdown-section.pt-cinematic-hero.pt-phase-change .pt-scene-light{animation:pt-phase-flare 1.5s ease both}
+#countdown-section.pt-cinematic-hero.pt-prayer-change .pt-scene-svg{animation:pt-scene-reveal 1.15s cubic-bezier(.2,.7,.2,1) both}
+.pt-piece-enter{animation:pt-piece-arrive .85s cubic-bezier(.2,.75,.25,1) var(--pt-piece-delay,0ms) both}
+#app-page-home .prayer-card{transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s ease,border-color .45s ease!important}
+#app-page-home .prayer-card.pt-in-view{animation:pt-card-arrive .9s cubic-bezier(.2,.75,.25,1) both}
+#app-page-home .prayer-card:nth-child(2){animation-delay:90ms}#app-page-home .prayer-card:nth-child(3){animation-delay:160ms}#app-page-home .prayer-card:nth-child(4){animation-delay:230ms}#app-page-home .prayer-card:nth-child(5){animation-delay:300ms}#app-page-home .prayer-card:nth-child(6){animation-delay:370ms}
+#app-page-home .home-date-tile{transition:transform .6s cubic-bezier(.2,.75,.25,1),box-shadow .6s ease!important}
+#app-page-home .home-date-tile:hover{transform:translateY(-5px)!important;box-shadow:0 22px 48px rgba(0,0,0,.2)!important}
+@keyframes pt-star-twinkle{0%{opacity:.12;transform:scale(.7)}100%{opacity:.9;transform:scale(1.35)}}
+@keyframes pt-cloud-drift{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+@keyframes pt-light-travel{from{transform:translate3d(-3%,1%,0) rotate(-4deg)}to{transform:translate3d(4%,-2%,0) rotate(5deg)}}
+@keyframes pt-arch-breathe{from{transform:translateY(2px) scale(1)}to{transform:translateY(-5px) scale(1.012)}}
+@keyframes pt-grain-drift{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(0,0)}}
+@keyframes pt-phase-flare{0%{opacity:.25;transform:scale(.94)}45%{opacity:1;transform:scale(1.06)}100%{opacity:.75;transform:scale(1)}}
+@keyframes pt-scene-reveal{0%{transform:scale(1.08);filter:blur(3px)}100%{transform:scale(1);filter:blur(0)}}
+@keyframes pt-card-arrive{0%{opacity:.2;transform:translateY(22px) rotateX(5deg)}100%{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes pt-piece-arrive{0%{opacity:.25;transform:translateY(18px) scale(.985);filter:blur(2px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:700px){#countdown-section.pt-cinematic-hero{min-height:410px}.pt-scene-vignette{background:linear-gradient(90deg,rgba(4,10,19,.57),rgba(4,10,19,.12)),linear-gradient(0deg,rgba(4,10,19,.5),transparent 50%)}#countdown-section.pt-cinematic-hero .pt-scene-label{right:18px;bottom:18px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.pt-cinematic-scene,.pt-scene-grain,.pt-scene-light,.pt-star,.pt-cloud,.pt-architecture{animation:none!important;transform:none!important}.pt-piece-enter,#app-page-home .prayer-card.pt-in-view{animation:none!important}#countdown-section.pt-cinematic-hero .pt-celestial-disc{transition:none!important}}
