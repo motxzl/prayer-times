@@ -9,14 +9,13 @@
   ];
 
   const sceneMarkup = () => {
-    const stars = Array.from({length: 34}, (_, i) => {
+    const stars = Array.from({length: 14}, (_, i) => {
       const x = (i * 73 + 19) % 960;
       const y = (i * 47 + 13) % 390;
       const r = i % 5 === 0 ? 1.8 : .9;
       return '<circle class="pt-star" cx="' + x + '" cy="' + y + '" r="' + r + '" style="--star-delay:' + (i % 9) * .37 + 's"/>';
     }).join('');
     return '<div class="pt-cinematic-scene" aria-hidden="true">' +
-      '<div class="pt-scene-grain"></div>' +
       '<svg class="pt-scene-svg" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice">' +
       '<defs>' +
       '<linearGradient id="pt-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07101f"/><stop offset=".55" stop-color="#263b55"/><stop offset="1" stop-color="#71879a"/></linearGradient>' +
