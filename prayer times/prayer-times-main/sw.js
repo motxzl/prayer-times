@@ -1,5 +1,5 @@
 /* PrayerTimes service worker — fast static shell, fresh navigation, offline fallback. */
-const CACHE = 'islamtimes-v14';
+const CACHE = 'islamtimes-v15';
 const SHELL = [
   './','./index.html','./style.css','./app.css','./redesign.css','./features.css',
   './fonts.css','./script.js','./motion.js','./features.js','./manifest.json',
