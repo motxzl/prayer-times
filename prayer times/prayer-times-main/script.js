@@ -96,6 +96,7 @@ class IslamTimes {
 
         // State
         this.loc = null;         // { lat, lng, city, country }
+        this.locationMode = localStorage.getItem('it_location_mode') || 'auto';
         this.times = null;       // raw prayer times from API
         this.next = null;        // { name, time, diff (ms) }
         this.qibla = 0;          // bearing to Kaaba in degrees
@@ -136,13 +137,18 @@ class IslamTimes {
                 .catch(() => {});
         }
 
-        // Default: Cairo — loads prayer times immediately without waiting for GPS
-        this._setLocation({ lat: 30.0444, lng: 31.2357, city: 'Cairo', country: 'Egypt' });
+        // Restore a chosen location first; automatic GPS is only used in Auto mode.
+        let savedLocation = null;
+        try { savedLocation = JSON.parse(localStorage.getItem('it_location') || 'null'); } catch (_) {}
+        if (savedLocation && savedLocation.city && savedLocation.country) {
+            this._setLocation({ ...savedLocation, mode: this.locationMode });
+        } else {
+            this.locationMode = 'auto';
+            this._setLocation({ lat: 30.0444, lng: 31.2357, city: 'Cairo', country: 'Egypt', mode: 'auto' });
+        }
 
         window.addEventListener('online', () => this._fetchTimes());
-
-        // Then attempt GPS in background
-        this._detectGPS();
+        if (this.locationMode !== 'manual') this._detectGPS();
     }
 
     // ─────────────────────────────────────────────
@@ -150,6 +156,11 @@ class IslamTimes {
     // ─────────────────────────────────────────────
     _setLocation(loc) {
         this.loc = loc;
+        this.locationMode = loc.mode || this.locationMode || 'auto';
+        try {
+            localStorage.setItem('it_location_mode', this.locationMode);
+            localStorage.setItem('it_location', JSON.stringify({ lat: loc.lat, lng: loc.lng, city: loc.city, country: loc.country, method: loc.method }));
+        } catch (_) {}
         this._setEl('loc-label', `${loc.city}, ${loc.country}`);
         this._setEl('qibla-from', `${loc.city}, ${loc.country}`);
         this._calcQibla();
@@ -158,14 +169,15 @@ class IslamTimes {
     }
 
     async _detectGPS() {
-        if (!navigator.geolocation) return;
+        if (!navigator.geolocation || this.locationMode === 'manual') return;
         try {
             const pos = await new Promise((res, rej) =>
                 navigator.geolocation.getCurrentPosition(res, rej, { timeout: 8000, maximumAge: 300000 })
             );
             const { latitude: lat, longitude: lng } = pos.coords;
+            if (this.locationMode === 'manual') return;
             const { city, country } = await this._reverseGeocode(lat, lng);
-            this._setLocation({ lat, lng, city, country });
+            if (this.locationMode !== 'manual') this._setLocation({ lat, lng, city, country, mode: 'auto' });
         } catch (_) { /* keep default Cairo */ }
     }
 
@@ -196,11 +208,14 @@ class IslamTimes {
             const d = await r.json();
             if (d.results?.length) {
                 const g = d.results[0];
-                this._setLocation({ lat: g.latitude, lng: g.longitude, city, country });
+                this._setLocation({ lat: g.latitude, lng: g.longitude, city, country, mode: 'manual' });
             } else {
                 // Fall back to city-based API endpoint
-                this.loc = { city, country, method: 'city' };
+                this.loc = { city, country, method: 'city', mode: 'manual' };
+                this.locationMode = 'manual';
+                try { localStorage.setItem('it_location_mode', 'manual'); localStorage.setItem('it_location', JSON.stringify(this.loc)); } catch (_) {}
                 this._setEl('loc-label', `${city}, ${country}`);
+                window.dispatchEvent(new Event('prayer-times-location-updated'));
                 this._setEl('qibla-from', `${city}, ${country}`);
                 await this._fetchTimes();
             }
@@ -226,9 +241,9 @@ class IslamTimes {
             : `${base}/timingsByCity?city=${encodeURIComponent(this.loc.city)}&country=${encodeURIComponent(this.loc.country)}&method=${this.s.method}&school=${this.s.school}`;
         const cacheKey = 'it_last_times';
         let lastErr = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
+        for (let attempt = 0; attempt < 2; attempt++) {
             const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 10000);
+            const timer = setTimeout(() => ctrl.abort(), 7000);
             try {
                 const r = await fetch(url, { signal: ctrl.signal });
                 const d = await r.json();
@@ -236,8 +251,8 @@ class IslamTimes {
                 this.times = d.data.timings;
                 try {
                     localStorage.setItem(cacheKey, JSON.stringify({
-                        times: d.data.timings, date: d.data.date, method: this.s.method,
-                        city: this.loc.city, country: this.loc.country, savedAt: Date.now()
+                        times: d.data.timings, date: d.data.date, method: this.s.method, school: this.s.school,
+                        city: this.loc.city, country: this.loc.country, lat: this.loc.lat, lng: this.loc.lng, savedAt: Date.now()
                     }));
                 } catch (_) {}
                 this._updateDates(d.data.date);
@@ -248,7 +263,7 @@ class IslamTimes {
                 return;
             } catch (e) {
                 lastErr = e;
-                if (attempt < 2) await new Promise(res => setTimeout(res, 1500 * (attempt + 1)));
+                if (attempt < 1) await new Promise(res => setTimeout(res, 700));
             } finally {
                 clearTimeout(timer);
             }
@@ -257,7 +272,7 @@ class IslamTimes {
         let shown = false;
         try {
             const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-            if (c && c.times && c.method === this.s.method) {
+            if (c && c.times && c.method === this.s.method && String(c.school ?? '0') === String(this.s.school) && c.city === this.loc.city && c.country === this.loc.country && c.lat === this.loc.lat && c.lng === this.loc.lng) {
                 this.times = c.times;
                 this._updateDates(c.date);
                 this._renderTimes();
