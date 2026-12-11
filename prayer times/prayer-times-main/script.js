@@ -90,7 +90,8 @@ class IslamTimes {
             theme: localStorage.getItem('it_theme') || 'dark',
             notifs: localStorage.getItem('it_notifs') === 'true',
             notifOffset: [10, 15, 20, 25].includes(savedNotifOffset) ? savedNotifOffset : 10,
-            notifSound: localStorage.getItem('it_notif_sound') !== 'false'
+            notifSound: localStorage.getItem('it_notif_sound') !== 'false',
+            school: localStorage.getItem('it_school') || '0'
         };
 
         // State
@@ -112,6 +113,7 @@ class IslamTimes {
         this._audioCtx = null;
         this._installing = false;
 
+        window.prayerTimesApp = this;
         this.init();
     }
 
@@ -151,6 +153,7 @@ class IslamTimes {
         this._setEl('loc-label', `${loc.city}, ${loc.country}`);
         this._setEl('qibla-from', `${loc.city}, ${loc.country}`);
         this._calcQibla();
+        window.dispatchEvent(new Event('prayer-times-location-updated'));
         this._fetchTimes();
     }
 
@@ -219,8 +222,8 @@ class IslamTimes {
         const base = 'https://api.aladhan.com/v1';
         const ts = Math.floor(Date.now() / 1000);
         const url = this.loc.lat !== undefined
-            ? `${base}/timings/${ts}?latitude=${this.loc.lat}&longitude=${this.loc.lng}&method=${this.s.method}`
-            : `${base}/timingsByCity?city=${encodeURIComponent(this.loc.city)}&country=${encodeURIComponent(this.loc.country)}&method=${this.s.method}`;
+            ? `${base}/timings/${ts}?latitude=${this.loc.lat}&longitude=${this.loc.lng}&method=${this.s.method}&school=${this.s.school}`
+            : `${base}/timingsByCity?city=${encodeURIComponent(this.loc.city)}&country=${encodeURIComponent(this.loc.country)}&method=${this.s.method}&school=${this.s.school}`;
         const cacheKey = 'it_last_times';
         let lastErr = null;
         for (let attempt = 0; attempt < 3; attempt++) {
@@ -506,7 +509,6 @@ class IslamTimes {
 
         this.qibla = bearing;
         this._renderQibla();
-        this._setupDeviceOrientation();
     }
 
     _renderQibla() {
@@ -883,9 +885,11 @@ class IslamTimes {
         const methodSel = this._getEl('method-sel');
         const fmtSel = this._getEl('format-sel');
         const notifOffsetSel = this._getEl('notif-offset-sel');
+        const schoolSel = this._getEl('school-sel');
         if (methodSel) methodSel.value = this.s.method;
         if (fmtSel) fmtSel.value = this.s.timeFormat;
         if (notifOffsetSel) notifOffsetSel.value = String(this.s.notifOffset);
+        if (schoolSel) schoolSel.value = this.s.school;
 
         // Notif toggle
         this._updateNotifToggle();
@@ -1071,6 +1075,11 @@ class IslamTimes {
         });
 
         // Settings
+        this._getEl('school-sel')?.addEventListener('change', e => {
+            this.s.school = e.target.value === '1' ? '1' : '0';
+            localStorage.setItem('it_school', this.s.school);
+            this._fetchTimes();
+        });
         this._getEl('method-sel')?.addEventListener('change', e => {
             this.s.method = e.target.value;
             localStorage.setItem('it_method', this.s.method);
