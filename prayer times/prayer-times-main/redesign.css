@@ -1007,3 +1007,26 @@ body:not(.dark) #app-page-events #events-section article span{background:rgba(11
 body.light .app-page-heading{border-color:rgba(55,91,124,.15)}
 body.light .app-page-heading>div h1{color:#243b52}
 @media(max-width:760px){.side-menu-links{max-height:calc(100dvh - 290px)!important}.app-page-heading{min-height:86px;margin-bottom:18px;padding-right:66px}#install-button{min-height:44px!important;padding:9px 16px!important}}
+
+
+/* Drawer: anchor it to the same side as the three-dot trigger. */
+.side-menu-panel{
+  left:auto!important;right:0!important;
+  transform:translate3d(105%,0,0)!important;
+  border-right:0!important;
+  border-left:1px solid rgba(159,185,210,.24)!important;
+  box-shadow:-24px 0 70px rgba(0,0,0,.42)!important;
+  background:linear-gradient(155deg,rgba(22,39,60,.99),rgba(8,18,32,.99) 72%)!important;
+}
+.side-menu-panel.is-open{transform:translate3d(0,0,0)!important}
+.side-menu-brand-icon{
+  overflow:hidden!important;
+  background:linear-gradient(145deg,rgba(159,185,210,.14),rgba(21,34,54,.3))!important;
+  border:1px solid rgba(199,212,226,.2)!important;
+  color:#c7d4e2!important;
+}
+.side-menu-app-logo{display:block!important;width:36px!important;height:36px!important;object-fit:contain!important}
+.side-menu-link[data-menu-page="settings"] svg{
+  width:23px!important;height:23px!important;flex:0 0 23px!important;
+  fill:none!important;stroke:currentColor!important;
+}
