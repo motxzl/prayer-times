@@ -53,6 +53,42 @@
     const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('pt-in-view');observer.unobserve(entry.target);}});},{threshold:.08});
     targets.forEach(el=>{el.classList.add('pt-reveal');observer.observe(el);});
   }
-  function start(){installScene(document.getElementById('countdown-section'));revealMajorSections();}
+
+  function installMagneticButtons(){
+    if(reduced||!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+    document.querySelectorAll('#side-menu-open,#install-button').forEach(button=>{
+      if(button.dataset.magneticReady)return;
+      button.dataset.magneticReady='1';
+      const strength=button.id==='install-button'?10:7;
+      button.addEventListener('pointermove',event=>{
+        const rect=button.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width-.5;
+        const y=(event.clientY-rect.top)/rect.height-.5;
+        button.style.setProperty('--mag-x',(x*strength*2).toFixed(1)+'px');
+        button.style.setProperty('--mag-y',(y*strength*2).toFixed(1)+'px');
+      },{passive:true});
+      button.addEventListener('pointerleave',()=>{
+        button.style.setProperty('--mag-x','0px');
+        button.style.setProperty('--mag-y','0px');
+      },{passive:true});
+    });
+  }
+  function installTiltCard(){
+    const card=document.getElementById('countdown-section');
+    if(!card||reduced||compact||!window.matchMedia('(hover: hover) and (pointer: fine)').matches||card.dataset.tiltReady)return;
+    card.dataset.tiltReady='1';
+    card.addEventListener('pointermove',event=>{
+      const rect=card.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.setProperty('--tilt-x',(-y*3.2).toFixed(2)+'deg');
+      card.style.setProperty('--tilt-y',(x*4.2).toFixed(2)+'deg');
+    },{passive:true});
+    card.addEventListener('pointerleave',()=>{
+      card.style.setProperty('--tilt-x','0deg');
+      card.style.setProperty('--tilt-y','0deg');
+    },{passive:true});
+  }
+  function start(){installScene(document.getElementById('countdown-section'));revealMajorSections();installMagneticButtons();installTiltCard();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
