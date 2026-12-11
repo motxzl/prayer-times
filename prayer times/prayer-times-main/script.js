@@ -1212,6 +1212,7 @@ class IslamTimes {
             'loc-panel': ['location-settings'],
             'next-name': ['next-prayer-name'],
             'next-time': ['next-prayer-time'],
+            'school-sel': ['asr-school'],
             'mobile-reminder-name': ['mobile-reminder-name'],
             'mobile-reminder-detail': ['mobile-reminder-detail'],
             'mobile-reminder-countdown': ['mobile-reminder-countdown'],
