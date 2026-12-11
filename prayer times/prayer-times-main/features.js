@@ -38,7 +38,7 @@
     const start=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('permission');}window.addEventListener('deviceorientation',onOrientation,{passive:true});window.addEventListener('deviceorientationabsolute',onOrientation,{passive:true});listening=true;render()}catch{const s=$('qibla-sensor-status');if(s)s.textContent='Compass access unavailable. Use the displayed bearing and a compass.'}};
     $('qibla-enable')?.addEventListener('click',start);
     window.addEventListener('prayer-times-location-updated',render);
-    render();setInterval(render,5000);
+    render();
   }
   function init(){tracker();tasbih();qibla()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
