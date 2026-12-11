@@ -40,9 +40,6 @@
     window.addEventListener('prayer-times-location-updated',render);
     render();setInterval(render,5000);
   }
-  function refreshOnPage(){
-    document.querySelectorAll('[data-menu-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.menuPage==='tracker')tracker();if(b.dataset.menuPage==='qibla')qibla()}));
-  }
-  function init(){tracker();tasbih();qibla();refreshOnPage()}
+  function init(){tracker();tasbih();qibla()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
