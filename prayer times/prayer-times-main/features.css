@@ -38,3 +38,72 @@ body.light .feature-stats strong,body.light .tasbih-counter>strong{color:#263e56
 body.light .feature-note,body.light .feature-prayer-row small,body.light .feature-prayer-row em{color:#637b91}
 @media(max-width:560px){.feature-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.feature-stats>div{padding:13px 9px}.feature-stats strong{font-size:20px}.feature-prayer-row{padding:13px}.resource-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tasbih-progress span,.qibla-needle{transition:none}}
+
+
+/* Companion pages — clear hierarchy, useful data, compact rendering. */
+.feature-panel{border:0!important;border-radius:26px!important;background:linear-gradient(145deg,rgba(28,48,70,.92),rgba(10,22,38,.98))!important;box-shadow:0 22px 55px rgba(0,0,0,.2)!important}
+.feature-page-intro{max-width:660px;margin:0 0 24px!important;color:#aebfd0!important;font-size:14px!important}
+.tracker-overview{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:20px 0 24px}
+.tracker-score,.tracker-streak{position:relative;overflow:hidden;min-height:150px;padding:21px;border-radius:20px;background:linear-gradient(145deg,rgba(143,178,207,.15),rgba(255,255,255,.025));border:1px solid rgba(188,211,231,.12)}
+.tracker-score strong,.tracker-streak strong{display:block;margin:7px 0;font:600 42px "IBM Plex Mono",monospace;color:#f0f5f9;letter-spacing:-.06em}
+.tracker-score strong small,.tracker-streak strong small{font:500 14px "Sora",sans-serif;color:#a8bbce;letter-spacing:0}
+.tracker-eyebrow{font:700 9px "Sora",sans-serif;letter-spacing:.18em;color:#9bb3c9}
+.tracker-caption{display:block;color:#9fb2c5;font-size:11px;line-height:1.6}
+.tracker-meter{height:6px;max-width:280px;margin:10px 0;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.tracker-meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8caecb,#d0dfeb);transition:width .25s ease}
+.tracker-streak-mark{position:absolute;right:17px;bottom:6px;font-size:65px;color:rgba(190,214,233,.08)}
+.tracker-week,.tracker-prayers,.tasbih-choose{margin-top:23px;padding:20px;border-radius:20px;background:rgba(255,255,255,.025);border:1px solid rgba(190,211,230,.09)}
+.feature-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.feature-section-head h3{margin:5px 0 0;color:#e8f0f6;font:650 17px "Alexandria","Sora",sans-serif}
+.tracker-week-total{font:600 20px "IBM Plex Mono",monospace;color:#e4edf5}.tracker-week-total small{font-size:11px;color:#94aabe}
+.tracker-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tracker-day{display:grid;justify-items:center;gap:9px;color:#91a7bb;font-size:10px}
+.tracker-day-ring{--day-fill:0%;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#a9c5dc var(--day-fill),rgba(255,255,255,.09) 0);position:relative}
+.tracker-day-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#14263a}
+.tracker-day-ring b{z-index:1;color:#e1ebf3;font:600 11px "IBM Plex Mono",monospace}
+.tracker-day.is-today>span{color:#e2edf6;font-weight:700}
+.tracker-day.is-today .tracker-day-ring{box-shadow:0 0 0 2px rgba(169,197,220,.25)}
+.tracker-today-label{font-size:11px;color:#91a7bb}
+.feature-prayer-list{gap:8px!important}
+.feature-prayer-row{min-height:65px!important;border:1px solid rgba(190,211,230,.09)!important;background:rgba(255,255,255,.025)!important;border-radius:15px!important;transition:background .16s ease,border-color .16s ease!important}
+.feature-prayer-row.is-done{background:rgba(115,160,181,.13)!important;border-color:rgba(150,194,211,.25)!important}
+.feature-prayer-name{display:flex;align-items:center;gap:12px;min-width:0}
+.feature-prayer-name b{color:#e7eef5;font:600 14px "Sora",sans-serif}
+.feature-prayer-name small{color:#9fb3c6;font:500 12px "Alexandria",sans-serif}
+.feature-prayer-row em{color:#91a8bb!important;font-size:10px!important}
+.tracker-privacy{display:flex;align-items:center;gap:9px}
+.tracker-privacy span{color:#bdd0df;font-size:18px}
+.tasbih-topline{display:flex;justify-content:space-between;align-items:center;margin:18px 0 13px}
+.tasbih-session-pill{padding:7px 11px;border-radius:99px;background:rgba(179,205,228,.09);color:#b7cadd;font:600 9px "Sora";letter-spacing:.12em}
+.tasbih-counter{padding:24px 18px 20px!important;border:1px solid rgba(182,207,229,.11)!important;background:radial-gradient(ellipse at 50% 0,rgba(136,181,212,.16),transparent 55%),rgba(255,255,255,.025)!important}
+.tasbih-label{font-size:20px!important;color:#edf3f8!important;margin:4px 0 0}
+.tasbih-counter>strong{font-size:clamp(70px,17vw,108px)!important;line-height:1.15!important;margin:8px 0}
+.tasbih-target-line{max-width:300px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;color:#9db1c4;font-size:10px}
+.tasbih-target-line b{color:#dce7f0;font-family:"IBM Plex Mono",monospace}
+.tasbih-progress{max-width:300px!important;height:7px!important;background:rgba(255,255,255,.09)!important}
+.tasbih-progress span{background:linear-gradient(90deg,#7f9fbd,#d0e0ed)!important}
+.tasbih-main-button{width:min(62vw,230px)!important;max-width:230px;aspect-ratio:1!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;border:1px solid rgba(206,225,240,.32)!important;background:radial-gradient(circle at 35% 24%,#466887,#203c57 66%,#152a40)!important;box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.18)!important;transition:transform .12s ease!important}
+.tasbih-main-button:active{transform:scale(.97)!important}
+.tasbih-main-button b{font:700 12px "Sora";letter-spacing:.14em}
+.tasbih-main-button small{font:400 10px "Alexandria";color:#c1d1df}
+.tasbih-tap-orbit{position:absolute;inset:12px;border:1px solid rgba(219,234,245,.14);border-radius:50%;pointer-events:none}
+.tasbih-actions{gap:8px!important;margin-top:13px}
+.tasbih-actions button{min-width:58px;border:1px solid rgba(179,205,228,.13)!important;background:rgba(179,205,228,.07)!important}
+.tasbih-actions button.is-selected{background:rgba(159,185,210,.2)!important;border-color:rgba(183,211,233,.35)!important;color:#f0f5f9!important}
+.tasbih-completion{margin-top:14px;color:#9fb5c8;font-size:11px}
+.tasbih-presets{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin-top:0!important}
+.tasbih-presets button{display:flex;align-items:center;gap:10px;text-align:start;min-height:48px;border:1px solid rgba(179,205,228,.1)!important;background:rgba(255,255,255,.025)!important}
+.tasbih-presets button span{color:#7f9bb5;font:600 9px "Sora"}
+.tasbih-presets button.is-active{background:rgba(159,185,210,.14)!important;border-color:rgba(183,211,233,.28)!important;color:#f0f5f9}
+.tasbih-lifetime{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.tasbih-lifetime>div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035)}
+.tasbih-lifetime span,.tasbih-lifetime b{display:block}
+.tasbih-lifetime span{font-size:10px;color:#91a8bb}
+.tasbih-lifetime b{margin-top:5px;color:#e6eef5;font:600 21px "IBM Plex Mono",monospace}
+body.light .tracker-score,body.light .tracker-streak,body.light .tracker-week,body.light .tracker-prayers,body.light .tasbih-choose{background:rgba(72,111,148,.045);border-color:rgba(55,91,124,.12)}
+body.light .feature-section-head h3,body.light .feature-prayer-name b,body.light .tasbih-label{color:#263e56!important}
+body.light .tracker-score strong,body.light .tracker-streak strong,body.light .tasbih-lifetime b{color:#263e56}
+body.light .tracker-day-ring:before{background:#eaf1f7}
+body.light .feature-prayer-row{background:rgba(72,111,148,.045)!important}
+@media(max-width:560px){.tracker-overview{grid-template-columns:1fr 1fr;gap:8px}.tracker-score,.tracker-streak{padding:15px;min-height:138px}.tracker-score strong,.tracker-streak strong{font-size:32px}.tracker-week,.tracker-prayers,.tasbih-choose{padding:15px}.tracker-day-ring{width:34px;height:34px}.tracker-day{font-size:9px}.tasbih-presets{grid-template-columns:1fr}.tasbih-counter{padding:20px 12px!important}}
+@media(prefers-reduced-motion:reduce){.tracker-meter i,.feature-prayer-row,.tasbih-main-button{transition:none!important}}
