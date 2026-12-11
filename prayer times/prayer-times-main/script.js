@@ -870,7 +870,7 @@ class IslamTimes {
 
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
-            themeMeta.setAttribute('content', isLight ? '#f0fdf4' : '#059669');
+            themeMeta.setAttribute('content', isLight ? '#edf3f8' : '#101a2a');
         }
 
         const track = this._getEl('theme-track');
