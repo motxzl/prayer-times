@@ -1,51 +1,50 @@
-/**
- * Islam Times - Service Worker
- * Network-first for the app shell so a new deploy is never pinned behind an old cache.
- * The cache is only an offline fallback. API calls are never cached here.
- */
-const CACHE = 'islamtimes-v10';
-const SHELL = ['./', './index.html', './style.css', './redesign.css', './script.js', './motion.js', './manifest.json',
-    './icons/app-icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
-
-self.addEventListener('install', e => {
-    e.waitUntil((async () => {
-        const cache = await caches.open(CACHE);
-        // One missing file must not fail the whole install.
-        await Promise.all(SHELL.map(async u => {
-            try { const r = await fetch(u, { cache: 'reload' }); if (r.ok) await cache.put(u, r); } catch (_) {}
-        }));
-        await self.skipWaiting();
-    })());
+/* PrayerTimes service worker — fast static shell, fresh navigation, offline fallback. */
+const CACHE = 'islamtimes-v11';
+const SHELL = [
+  './','./index.html','./style.css','./app.css','./redesign.css','./features.css',
+  './fonts.css','./script.js','./motion.js','./features.js','./manifest.json',
+  './icons/app-icon.svg','./icons/icon-192.png','./icons/icon-512.png'
+];
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await Promise.all(SHELL.map(async path=>{
+      try{const response=await fetch(path,{cache:'reload'});if(response.ok)await cache.put(path,response)}catch(_){}
+    }));
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener('activate', e => {
-    e.waitUntil((async () => {
-        const keys = await caches.keys();
-        await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
-        await self.clients.claim();
-    })());
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(key=>key.startsWith('islamtimes-')&&key!==CACHE).map(key=>caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener('fetch', e => {
-    const req = e.request;
-    if (req.method !== 'GET') return;
-    const url = new URL(req.url);
-    // Prayer/geocoding APIs: straight to the network.
-    if (/aladhan\.com|bigdatacloud\.net|open-meteo\.com/.test(url.hostname)) return;
-    e.respondWith((async () => {
-        const cache = await caches.open(CACHE);
-        try {
-            const res = await fetch(req);
-            if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
-            return res;
-        } catch (err) {
-            const hit = await cache.match(req, { ignoreSearch: true });
-            if (hit) return hit;
-            if (req.mode === 'navigate') {
-                const idx = await cache.match('./index.html');
-                if (idx) return idx;
-            }
-            return Response.error();
-        }
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  if(url.origin!==self.location.origin)return;
+  if(/aladhan\.com|bigdatacloud\.net|open-meteo\.com/.test(url.hostname))return;
+  if(request.mode==='navigate'){
+    event.respondWith((async()=>{
+      try{
+        const response=await fetch(request);
+        if(response.ok){const cache=await caches.open(CACHE);cache.put('./index.html',response.clone()).catch(()=>{})}
+        return response;
+      }catch(_){const cache=await caches.open(CACHE);return await cache.match('./index.html')||Response.error()}
     })());
+    return;
+  }
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const cached=await cache.match(request,{ignoreSearch:true});
+    if(cached)return cached;
+    try{
+      const response=await fetch(request);
+      if(response.ok)cache.put(request,response.clone()).catch(()=>{});
+      return response;
+    }catch(_){return Response.error()}
+  })());
 });
