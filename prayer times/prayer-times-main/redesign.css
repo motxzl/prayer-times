@@ -1030,3 +1030,32 @@ body.light .app-page-heading>div h1{color:#243b52}
   width:23px!important;height:23px!important;flex:0 0 23px!important;
   fill:none!important;stroke:currentColor!important;
 }
+
+
+/* Definitive RTL drawer anchoring: right edge is physically pinned to viewport. */
+#side-menu.side-menu-panel{
+  position:fixed!important;
+  inset:0 0 0 auto!important;
+  left:auto!important;right:0!important;
+  width:min(88vw,420px)!important;max-width:420px!important;
+  height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;
+  border-radius:24px 0 0 24px!important;
+  border-left:1px solid rgba(159,185,210,.22)!important;
+  border-right:0!important;
+  transform:translate3d(110%,0,0)!important;
+  transition:transform .34s cubic-bezier(.2,.75,.25,1)!important;
+  box-shadow:-22px 0 56px rgba(0,0,0,.34)!important;
+  direction:ltr!important;
+}
+#side-menu.side-menu-panel.is-open{inset-inline-start:auto!important;right:0!important;left:auto!important;transform:translate3d(0,0,0)!important}
+#side-menu .side-menu-links,#side-menu .side-menu-heading,#side-menu .side-menu-location{direction:ltr!important}
+#side-menu .side-menu-link{justify-content:flex-start!important}
+#side-menu .side-menu-link[data-menu-page="settings"] svg{width:23px!important;height:23px!important;stroke-width:1.8!important;stroke:currentColor!important;fill:none!important;shape-rendering:geometricPrecision}
+#side-menu .side-menu-link[data-menu-page="settings"] svg path{vector-effect:non-scaling-stroke}
+@media(max-width:760px){
+  body:after{display:none!important}
+  .pt-cinematic-scene{contain:layout paint!important}
+  .pt-reveal,.pt-reveal:not(.pt-in-view){transition:opacity .24s ease!important;transition-delay:0ms!important}
+  #side-menu.side-menu-panel{width:min(88vw,390px)!important;padding:24px 20px!important}
+}
