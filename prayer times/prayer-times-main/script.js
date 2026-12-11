@@ -842,12 +842,13 @@ class IslamTimes {
 
         const loc = this.loc ? `${this.loc.city}, ${this.loc.country}` : 'Cairo, Egypt';
         const lines = MAIN_PRAYERS.map(p => `${p}: ${this._fmt(this.times[p])}`).join('\n');
-        const text = `🕌 Prayer Times — ${loc}\n\n${lines}\n\nvia islamtimes.netlify.app`;
+        const shareUrl = window.location.href.split('#')[0];
+        const text = `🕌 Prayer Times — ${loc}\n\n${lines}\n\n${shareUrl}`;
 
         if (navigator.share) {
-            navigator.share({ title: 'Prayer Times', text, url: 'https://islamtimes.netlify.app/' }).catch(() => {});
+            navigator.share({ title: 'Prayer Times', text, url: shareUrl }).catch(() => {});
         } else {
-            navigator.clipboard.writeText(text).then(() => this._showToast('Copied to clipboard! ✓'));
+            navigator.clipboard.writeText(text).then(() => this._showToast('Copied to clipboard! ✓')).catch(() => this._showToast('Sharing is unavailable in this browser.'));
         }
     }
 
@@ -1057,6 +1058,8 @@ class IslamTimes {
         this._getEl('loc-btn')?.addEventListener('click', () => this._toggleLocPanel());
         this._getEl('loc-close')?.addEventListener('click', () => this._closeLocPanel());
         this._getEl('detect-btn')?.addEventListener('click', async () => {
+            this.locationMode = 'auto';
+            try { localStorage.setItem('it_location_mode', 'auto'); } catch (_) {}
             const btn = this._getEl('detect-btn');
             if (!btn) return;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Detecting...';
