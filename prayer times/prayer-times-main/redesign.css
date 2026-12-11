@@ -992,3 +992,18 @@ body:not(.dark) #app-page-events #events-section article span{background:rgba(11
   #countdown-section{transform:none!important;transform-style:flat!important}
   #countdown-section .text-center{transform:none!important}
 }
+
+
+/* Product navigation and install affordance */
+.side-menu-links{max-height:calc(100dvh - 310px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-right:3px!important}
+.side-menu-links::-webkit-scrollbar{width:4px}.side-menu-links::-webkit-scrollbar-thumb{background:rgba(177,203,225,.2);border-radius:9px}
+.app-page-heading{position:relative;min-height:96px;margin:0 0 24px;padding:18px 78px 18px 2px;display:flex;align-items:center;border-bottom:1px solid rgba(177,203,225,.13)}
+.app-page-heading>div p{font:700 10px "Sora",sans-serif;letter-spacing:.22em;color:#8ea5ba;margin-bottom:5px}
+.app-page-heading>div h1{font:700 clamp(28px,6vw,42px) "Alexandria",sans-serif;line-height:1.25;color:#eef4fa}
+.app-page-heading .page-menu-open{position:absolute;right:0;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:17px;background:rgba(166,195,220,.09);border:1px solid rgba(166,195,220,.12);color:#d8e6f2}
+.app-page-heading .page-menu-open svg{width:23px;height:23px}
+#install-button{left:50%!important;right:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;top:auto!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100vw - 28px)!important;min-height:48px!important;padding:11px 19px!important;border-radius:999px!important;font-size:13px!important;box-shadow:0 8px 26px rgba(0,0,0,.28)!important}
+#install-button-label{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+body.light .app-page-heading{border-color:rgba(55,91,124,.15)}
+body.light .app-page-heading>div h1{color:#243b52}
+@media(max-width:760px){.side-menu-links{max-height:calc(100dvh - 290px)!important}.app-page-heading{min-height:86px;margin-bottom:18px;padding-right:66px}#install-button{min-height:44px!important;padding:9px 16px!important}}
