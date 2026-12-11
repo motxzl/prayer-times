@@ -973,3 +973,22 @@ body:not(.dark) #app-page-events #events-section article span{background:rgba(11
  .pt-reveal{transition:opacity .24s ease!important;transform:none!important}
  #app-page-events article,#app-page-notifications article,#app-page-settings article{box-shadow:0 8px 20px rgba(0,0,0,.12)!important}
 }
+
+
+/* Magnetic interaction + restrained 3D tilt */
+#side-menu-open,#install-button{
+  translate:var(--mag-x,0px) var(--mag-y,0px);
+  transition:translate .22s cubic-bezier(.2,.75,.25,1),background .2s ease,box-shadow .2s ease!important;
+}
+#side-menu-open:active,#install-button:active{translate:0 0}
+#countdown-section{
+  transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transform-style:preserve-3d;
+  transition:background 900ms ease,border-color 500ms ease,transform .18s cubic-bezier(.2,.75,.25,1)!important;
+}
+#countdown-section .text-center{transform:translateZ(10px)}
+@media(max-width:760px),(prefers-reduced-motion:reduce){
+  #side-menu-open,#install-button{translate:0 0!important}
+  #countdown-section{transform:none!important;transform-style:flat!important}
+  #countdown-section .text-center{transform:none!important}
+}
