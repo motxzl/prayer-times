@@ -580,11 +580,10 @@
             <button type="button" class="side-menu-link" data-menu-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g></svg><span>Home</span></button>
             <button type="button" class="side-menu-link" data-menu-page="events"><svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></g></svg><span>المناسبات</span></button>
             <button type="button" class="side-menu-link" data-menu-page="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></g></svg><span>Alerts</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.5.9l-.2 1.5h-3l-.2-1.5a7.7 7.7 0 0 1-1.5-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.7 7.7 0 0 1 1.5-.9l.2-1.5h3l.2 1.5a7.7 7.7 0 0 1 1.5.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z"/><path d="m19.4 13.4 1.2.9-1.6 2.8-1.5-.5a7.9 7.9 0 0 1-1.6.9l-.2 1.6h-3.3l-.2-1.6a7.9 7.9 0 0 1-1.6-.9l-1.5.5-1.6-2.8 1.2-.9a7.6 7.6 0 0 1 0-1.8l-1.2-.9 1.6-2.8 1.5.5a7.9 7.9 0 0 1 1.6-.9l.2-1.6h3.3l.2 1.6a7.9 7.9 0 0 1 1.6.9l1.5-.5 1.6 2.8-1.2.9a7.6 7.6 0 0 1 0 1.8Z"/></svg><span>Settings</span></button>
             <button type="button" class="side-menu-link" data-menu-page="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg><span>Qibla</span></button>
             <button type="button" class="side-menu-link" data-menu-page="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="m7 12 3 3 7-7M8 2v4m8-4v4"/></svg><span>Prayer Tracker</span></button>
             <button type="button" class="side-menu-link" data-menu-page="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3m16 0h3"/></svg><span>Tasbih</span></button>
-            <button type="button" class="side-menu-link" data-menu-page="resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17M8 6h8m-8 4h8"/></svg><span>Qur’an & Resources</span></button>
         </div>
         <div class="side-menu-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="side-menu-location-label">Current location</span></div>
     </aside>
@@ -656,7 +655,6 @@
             qibla: 'app-page-qibla',
             tracker: 'app-page-tracker',
             tasbih: 'app-page-tasbih',
-            resources: 'app-page-resources'
         };
 
         function buildIndependentPages() {
@@ -673,7 +671,6 @@
                 { key: 'qibla', title: 'Qibla', ids: [] },
                 { key: 'tracker', title: 'Prayer Tracker', ids: [] },
                 { key: 'tasbih', title: 'Tasbih', ids: [] },
-                { key: 'resources', title: 'Islamic Resources', ids: [] }
             ];
             const pages = {};
             pageSpecs.forEach(spec => {
@@ -688,7 +685,6 @@
             pages.qibla.innerHTML = '<div class="feature-panel" id="qibla-tools"><p class="feature-page-intro">Find the direction of the Kaaba from your current location.</p><div class="qibla-compass"><div class="qibla-needle" id="qibla-needle"></div><div class="qibla-center"></div></div><div class="text-center"><strong id="qibla-degree" style="font:700 42px IBM Plex Mono,monospace">—°</strong><p id="qibla-direction" class="mt-2 text-slate-300">Calculating direction</p><p id="qibla-location" class="mt-2 text-sm text-slate-400">Set your location on Home</p><button type="button" id="qibla-enable" class="feature-primary-button mt-5">Enable compass</button><p id="qibla-sensor-status" class="feature-note">Bearing calculated from your location. Compass access is optional.</p></div></div>';
             pages.tracker.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A private daily checklist. Your entries stay on this device and can be changed whenever needed.</p><div id="tracker-tools"></div></div>';
             pages.tasbih.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A simple, quiet dhikr counter with saved progress and adjustable targets.</p><div id="tasbih-tools"></div></div>';
-            pages.resources.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A small collection of trusted destinations for Qur’an reading, learning, and mosque schedules. These services open separately.</p><div class="resource-grid"><a class="resource-link" href="https://quran.com/" target="_blank" rel="noopener noreferrer"><b>Al-Qur’an</b><small>Read and listen to the Qur’an with translations.</small></a><a class="resource-link" href="https://sunnah.com/" target="_blank" rel="noopener noreferrer"><b>Hadith Library</b><small>Browse hadith collections and references.</small></a><a class="resource-link" href="https://mawaqit.net/" target="_blank" rel="noopener noreferrer"><b>Local Mosques</b><small>Find mosque schedules where MAWAQIT is available.</small></a><a class="resource-link" href="https://www.islamicfinder.org/" target="_blank" rel="noopener noreferrer"><b>IslamicFinder</b><small>Explore prayer-time and Islamic calendar resources.</small></a></div><p class="feature-note">PrayerTimes does not host or independently verify third-party content. Check religious references and local mosque announcements for authoritative guidance.</p></div>';
             function directChildFor(element) {
                 let node = element;
                 while (node && node.parentElement !== main) node = node.parentElement;
