@@ -11,7 +11,7 @@
   const dayLabel=d=>d.toLocaleDateString(undefined,{weekday:'short'});
   function tracker(){
     const root=$('tracker-tools');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-    let log=read(LOG_KEY,{});const today=dateKey();log[today] ||= {};
+    let log=read(LOG_KEY,read('pt_salah_log_v1',{}));const today=dateKey();log[today] ||= {};
     const count=k=>prayers.filter(([p])=>!!log[k]?.[p]).length;
     const streak=()=>{let n=0,d=new Date();if(count(dateKey(d))!==5)d.setDate(d.getDate()-1);for(let i=0;i<370;i++){if(count(dateKey(d))!==5)break;n++;d.setDate(d.getDate()-1)}return n};
     const week=()=>Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {key:dateKey(d),label:dayLabel(d),value:count(dateKey(d)),today:dateKey(d)===today}});
@@ -31,7 +31,7 @@
   }
   function tasbih(){
     const root=$('tasbih-tools');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-    let state=read(TASBIH_KEY,{count:0,goal:33,label:'سبحان الله',total:0,completed:0});
+    let state=read(TASBIH_KEY,read('pt_tasbih_v1',{count:0,goal:33,label:'سبحان الله',total:0,completed:0}));
     const presets=['سبحان الله','الحمد لله','الله أكبر','أستغفر الله','لا إله إلا الله','اللهم صل وسلم على نبينا محمد'];
     const render=()=>{
       const progress=Math.min(100,Math.round(state.count/state.goal*100));
