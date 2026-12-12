@@ -6,15 +6,15 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#080e19",
-  "theme_color": "#101a2a",
+  "theme_color": "#101b2c",
   "orientation": "portrait-primary",
   "scope": "./",
   "lang": "en",
   "categories": ["lifestyle", "utilities", "religion"],
   "icons": [
-    {"src": "icons/app-icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "icons/app-icon.svg?v=3", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ],
   "screenshots": [
-    {"src": "icons/screenshot-narrow.svg?v=2", "sizes": "390x844", "type": "image/svg+xml", "form_factor": "narrow", "label": "PrayerTimes home screen"}
+    {"src": "icons/screenshot-narrow.svg?v=3", "sizes": "390x844", "type": "image/svg+xml", "form_factor": "narrow", "label": "PrayerTimes app home"}
   ]
 }
