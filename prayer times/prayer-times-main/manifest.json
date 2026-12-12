@@ -12,9 +12,9 @@
   "lang": "en",
   "categories": ["lifestyle", "utilities", "religion"],
   "icons": [
-    {"src": "icons/app-icon.svg?v=3", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "icons/app-icon.svg?v=4", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ],
   "screenshots": [
-    {"src": "icons/screenshot-narrow.svg?v=3", "sizes": "390x844", "type": "image/svg+xml", "form_factor": "narrow", "label": "PrayerTimes app home"}
+    {"src": "icons/screenshot-narrow.svg?v=4", "sizes": "390x844", "type": "image/svg+xml", "form_factor": "narrow", "label": "PrayerTimes app home"}
   ]
 }
