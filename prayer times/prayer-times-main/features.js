@@ -61,15 +61,24 @@
     const direction=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(((b%360)+360)%360/45)%8];
     const setStatus=message=>{statusMessage=message;if(status)status.textContent=message;};
     const render=()=>{const a=app();if(typeof a?.qibla==='number')bearing=a.qibla;const loc=a?.loc;const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle');if(d)d.textContent=Math.round(bearing)+'°';if(di)di.textContent=direction(bearing)+' · اتجاه القبلة';if(city)city.textContent=loc?[loc.city,loc.country].filter(Boolean).join(', '):'Set your location on Home';if(needle)needle.style.transform='rotate('+(bearing-(heading??0))+'deg)';if(status)status.textContent=statusMessage;};
+    let hasAbsoluteHeading=false;
     const onOrientation=e=>{
-      let h=null;
-      if(typeof e.webkitCompassHeading==='number'&&Number.isFinite(e.webkitCompassHeading))h=(e.webkitCompassHeading+360)%360;
-      else if(typeof e.alpha==='number'&&Number.isFinite(e.alpha)&&(e.absolute===true||e.type==='deviceorientationabsolute'))h=(360-e.alpha+360)%360;
+      let h=null,absolute=false;
+      if(typeof e.webkitCompassHeading==='number'&&Number.isFinite(e.webkitCompassHeading)){
+        h=(e.webkitCompassHeading+360)%360;absolute=true;
+      }else if(typeof e.alpha==='number'&&Number.isFinite(e.alpha)){
+        absolute=e.absolute===true||e.type==='deviceorientationabsolute';
+        // Prefer the absolute event. Some Android browsers only emit the
+        // regular event; use its alpha as a fallback instead of failing silently.
+        if(absolute||!hasAbsoluteHeading)h=(360-e.alpha+360)%360;
+      }
       if(h===null)return;
+      if(absolute)hasAbsoluteHeading=true;
       heading=h;listening=true;
       if(timeout){clearTimeout(timeout);timeout=null;}
       if(button){button.disabled=false;button.textContent='Compass enabled';}
-      setStatus('Compass sensor active');render();
+      setStatus(absolute?'Compass sensor active':'Compass active (fallback sensor; accuracy may vary)');
+      render();
     };
     button?.addEventListener('click',async()=>{
       if(listening)return;
@@ -92,7 +101,7 @@
           window.removeEventListener('deviceorientationabsolute',onOrientation);
           button.disabled=false;button.textContent='Retry compass';
           setStatus('No compass readings received. Check sensor availability and browser permissions.');
-        },4000);
+        },6000);
       }catch(error){
         button.disabled=false;button.textContent='Retry compass';
         setStatus(error?.message==='permission-denied'?'Compass permission was not granted. Allow motion and orientation access, then retry.':'Compass access could not be started. Check browser permissions and retry.');
