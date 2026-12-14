@@ -55,12 +55,49 @@
   }
   function qibla(){
     const root=$('qibla-tools');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-    let bearing=0,heading=null,listening=false;
+    let bearing=0,heading=null,listening=false,timeout=null,statusMessage='Bearing calculated from your location';
     const app=()=>window.prayerTimesApp;
+    const button=$('qibla-enable'),status=$('qibla-sensor-status');
     const direction=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(((b%360)+360)%360/45)%8];
-    const render=()=>{const a=app();bearing=Number(a?.qibla)||bearing;const loc=a?.loc;const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle'),status=$('qibla-sensor-status');if(d)d.textContent=Math.round(bearing)+'°';if(di)di.textContent=direction(bearing)+' · اتجاه القبلة';if(city)city.textContent=loc?loc.city+', '+loc.country:'Set your location on Home';if(needle)needle.style.transform='rotate('+(bearing-(heading||0))+'deg)';if(status)status.textContent=listening?'Compass sensor active':'Bearing calculated from your location';};
-    const onOrientation=e=>{let h=typeof e.webkitCompassHeading==='number'?e.webkitCompassHeading:(typeof e.alpha==='number'?(360-e.alpha+360)%360:null);if(h===null)return;heading=h;listening=true;render()};
-    $('qibla-enable')?.addEventListener('click',async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('permission');}window.addEventListener('deviceorientation',onOrientation,{passive:true});window.addEventListener('deviceorientationabsolute',onOrientation,{passive:true});listening=true;render()}catch{const s=$('qibla-sensor-status');if(s)s.textContent='Compass access unavailable. Use the displayed bearing and a compass.'}});
+    const setStatus=message=>{statusMessage=message;if(status)status.textContent=message;};
+    const render=()=>{const a=app();if(typeof a?.qibla==='number')bearing=a.qibla;const loc=a?.loc;const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle');if(d)d.textContent=Math.round(bearing)+'°';if(di)di.textContent=direction(bearing)+' · اتجاه القبلة';if(city)city.textContent=loc?[loc.city,loc.country].filter(Boolean).join(', '):'Set your location on Home';if(needle)needle.style.transform='rotate('+(bearing-(heading??0))+'deg)';if(status)status.textContent=statusMessage;};
+    const onOrientation=e=>{
+      let h=null;
+      if(typeof e.webkitCompassHeading==='number'&&Number.isFinite(e.webkitCompassHeading))h=(e.webkitCompassHeading+360)%360;
+      else if(typeof e.alpha==='number'&&Number.isFinite(e.alpha)&&(e.absolute===true||e.type==='deviceorientationabsolute'))h=(360-e.alpha+360)%360;
+      if(h===null)return;
+      heading=h;listening=true;
+      if(timeout){clearTimeout(timeout);timeout=null;}
+      if(button){button.disabled=false;button.textContent='Compass enabled';}
+      setStatus('Compass sensor active');render();
+    };
+    button?.addEventListener('click',async()=>{
+      if(listening)return;
+      if(!window.isSecureContext){setStatus('Compass requires a secure HTTPS connection.');return;}
+      if(typeof DeviceOrientationEvent==='undefined'){setStatus('This browser does not support device orientation.');return;}
+      button.disabled=true;button.textContent='Enabling…';
+      setStatus('Waiting for compass permission and sensor data…');
+      try{
+        if(typeof DeviceOrientationEvent.requestPermission==='function'){
+          const permission=await DeviceOrientationEvent.requestPermission();
+          if(permission!=='granted')throw new Error('permission-denied');
+        }
+        window.removeEventListener('deviceorientation',onOrientation);
+        window.removeEventListener('deviceorientationabsolute',onOrientation);
+        window.addEventListener('deviceorientationabsolute',onOrientation,{passive:true});
+        window.addEventListener('deviceorientation',onOrientation,{passive:true});
+        timeout=setTimeout(()=>{
+          if(listening)return;
+          window.removeEventListener('deviceorientation',onOrientation);
+          window.removeEventListener('deviceorientationabsolute',onOrientation);
+          button.disabled=false;button.textContent='Retry compass';
+          setStatus('No compass readings received. Check sensor availability and browser permissions.');
+        },4000);
+      }catch(error){
+        button.disabled=false;button.textContent='Retry compass';
+        setStatus(error?.message==='permission-denied'?'Compass permission was not granted. Allow motion and orientation access, then retry.':'Compass access could not be started. Check browser permissions and retry.');
+      }
+    });
     window.addEventListener('prayer-times-location-updated',render);render();
   }
   function init(){tracker();tasbih();qibla()}
