@@ -1,0 +1,875 @@
+// PrayerTimes - Islamic Prayer Times Application
+// Main JavaScript file
+
+class PrayerTimesApp {
+    constructor() {
+        this.apiBase = 'https://api.aladhan.com/v1';
+        this.currentLocation = null;
+        this.prayerTimes = null;
+        this.nextPrayer = null;
+        this.countdownInterval = null;
+        this.currentTimeInterval = null;
+        this.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        this.requestSequence = 0;
+        this.deferredPrompt = null; // For PWA install
+        this.settings = {
+            timeFormat: this.readSetting('timeFormat', '12'),
+            calculationMethod: this.readSetting('calculationMethod', '5'),
+            asrMethod: this.readSetting('asrMethod', '0'),
+            theme: this.readSetting('theme', 'light'),
+            language: this.readSetting('language', 'en')
+        };
+
+        // Country to cities mapping
+        this.countryCities = {
+            'Egypt': ['Cairo', 'Alexandria', 'Giza', 'Shubra El-Kheima', 'Port Said', 'Suez', 'Luxor', 'Aswan', 'Asyut', 'Ismailia', 'Zagazig', 'Tanta', 'Mansoura', 'Damanhur', 'Beni Suef', 'Sohag', 'Hurghada', 'Qena', 'Minya', 'Damietta'],
+            'Saudi Arabia': ['Mecca', 'Medina', 'Riyadh', 'Jeddah', 'Dammam', 'Taif', 'Khobar', 'Tabuk', 'Abha', 'Najran'],
+            'United Arab Emirates': ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'],
+            'Turkey': ['Istanbul', 'Ankara', 'Izmir', 'Bursa', 'Adana', 'Gaziantep', 'Konya', 'Antalya', 'Kayseri', 'Mersin'],
+            'Pakistan': ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Sialkot', 'Bahawalpur'],
+            'Bangladesh': ['Dhaka', 'Chittagong', 'Khulna', 'Rajshahi', 'Barisal', 'Sylhet', 'Comilla', 'Narayanganj', 'Gazipur', 'Rangpur'],
+            'Indonesia': ['Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Semarang', 'Makassar', 'Palembang', 'Depok', 'Tangerang', 'South Tangerang'],
+            'Malaysia': ['Kuala Lumpur', 'George Town', 'Johor Bahru', 'Ipoh', 'Shah Alam', 'Petaling Jaya', 'Kuching', 'Kota Kinabalu', 'Seremban', 'Kuantan'],
+            'India': ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Ahmedabad', 'Chennai', 'Kolkata', 'Surat', 'Pune', 'Jaipur', 'Lucknow', 'Kanpur', 'Nagpur', 'Indore', 'Patna', 'Vadodara', 'Ghaziabad', 'Ludhiana', 'Agra', 'Nashik'],
+            'United States': ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'San Diego', 'Dallas', 'San Jose'],
+            'United Kingdom': ['London', 'Birmingham', 'Manchester', 'Liverpool', 'Leeds', 'Sheffield', 'Bristol', 'Newcastle', 'Sunderland', 'Brighton'],
+            'Canada': ['Toronto', 'Montreal', 'Vancouver', 'Calgary', 'Edmonton', 'Ottawa', 'Winnipeg', 'Quebec City', 'Hamilton', 'Kitchener'],
+            'Australia': ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide', 'Gold Coast', 'Canberra', 'Newcastle', 'Wollongong', 'Logan City'],
+            'Germany': ['Berlin', 'Hamburg', 'Munich', 'Cologne', 'Frankfurt', 'Stuttgart', 'Düsseldorf', 'Dortmund', 'Essen', 'Leipzig'],
+            'France': ['Paris', 'Marseille', 'Lyon', 'Toulouse', 'Nice', 'Nantes', 'Strasbourg', 'Montpellier', 'Bordeaux', 'Lille'],
+            'Italy': ['Rome', 'Milan', 'Naples', 'Turin', 'Palermo', 'Genoa', 'Bologna', 'Florence', 'Bari', 'Catania'],
+            'Spain': ['Madrid', 'Barcelona', 'Valencia', 'Seville', 'Zaragoza', 'Málaga', 'Murcia', 'Palma', 'Las Palmas', 'Bilbao'],
+            'Netherlands': ['Amsterdam', 'Rotterdam', 'The Hague', 'Utrecht', 'Eindhoven', 'Tilburg', 'Groningen', 'Almere', 'Breda', 'Nijmegen'],
+            'Belgium': ['Brussels', 'Antwerp', 'Ghent', 'Charleroi', 'Liège', 'Bruges', 'Namur', 'Leuven', 'Mons', 'Aalst'],
+            'Switzerland': ['Zurich', 'Geneva', 'Basel', 'Lausanne', 'Bern', 'Winterthur', 'Lucerne', 'St. Gallen', 'Lugano', 'Biel/Bienne'],
+            'Austria': ['Vienna', 'Graz', 'Linz', 'Salzburg', 'Innsbruck', 'Klagenfurt', 'Villach', 'Wels', 'Sankt Pölten', 'Dornbirn'],
+            'Sweden': ['Stockholm', 'Gothenburg', 'Malmö', 'Uppsala', 'Västerås', 'Örebro', 'Linköping', 'Helsingborg', 'Jönköping', 'Norrköping'],
+            'Norway': ['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Drammen', 'Fredrikstad', 'Kristiansand', 'Sandnes', 'Tromsø', 'Bodø'],
+            'Denmark': ['Copenhagen', 'Aarhus', 'Odense', 'Aalborg', 'Frederiksberg', 'Esbjerg', 'Randers', 'Kolding', 'Vejle', 'Roskilde'],
+            'Finland': ['Helsinki', 'Espoo', 'Tampere', 'Vantaa', 'Oulu', 'Turku', 'Jyväskylä', 'Lahti', 'Kuopio', 'Kouvola'],
+            'Poland': ['Warsaw', 'Kraków', 'Łódź', 'Wrocław', 'Poznań', 'Gdańsk', 'Szczecin', 'Bydgoszcz', 'Lublin', 'Katowice'],
+            'Czech Republic': ['Prague', 'Brno', 'Ostrava', 'Plzeň', 'Liberec', 'Olomouc', 'Ústí nad Labem', 'České Budějovice', 'Hradec Králové', 'Pardubice'],
+            'Hungary': ['Budapest', 'Debrecen', 'Szeged', 'Miskolc', 'Pécs', 'Győr', 'Nyíregyháza', 'Kecskemét', 'Székesfehérvár', 'Szombathely'],
+            'Greece': ['Athens', 'Thessaloniki', 'Patras', 'Heraklion', 'Larissa', 'Volos', 'Rhodes', 'Ioannina', 'Chania', 'Chalcis'],
+            'Portugal': ['Lisbon', 'Porto', 'Amadora', 'Braga', 'Setúbal', 'Coimbra', 'Queluz', 'Funchal', 'Cacém', 'Vila Nova de Gaia'],
+            'Ireland': ['Dublin', 'Cork', 'Limerick', 'Galway', 'Waterford', 'Drogheda', 'Dundalk', 'Bray', 'Navan', 'Ennis'],
+            'New Zealand': ['Auckland', 'Wellington', 'Christchurch', 'Manurewa', 'Hamilton', 'Tauranga', 'Lower Hutt', 'Dunedin', 'Palmerston North', 'Napier'],
+            'Japan': ['Tokyo', 'Yokohama', 'Osaka', 'Nagoya', 'Sapporo', 'Fukuoka', 'Kawasaki', 'Kobe', 'Saitama', 'Hiroshima'],
+            'South Korea': ['Seoul', 'Busan', 'Incheon', 'Daegu', 'Daejeon', 'Gwangju', 'Suwon', 'Ulsan', 'Changwon', 'Seongnam'],
+            'Singapore': ['Singapore'],
+            'Thailand': ['Bangkok', 'Nonthaburi', 'Nakhon Ratchasima', 'Chiang Mai', 'Hat Yai', 'Pak Kret', 'Si Racha', 'Phra Pradaeng', 'Lampang', 'Khon Kaen'],
+            'Vietnam': ['Ho Chi Minh City', 'Hanoi', 'Da Nang', 'Haiphong', 'Biên Hòa', 'Cần Thơ', 'Vinh', 'Thủ Dầu Một', 'Thanh Hóa', 'Nha Trang'],
+            'Philippines': ['Quezon City', 'Manila', 'Caloocan', 'Davao City', 'Cebu City', 'Zamboanga City', 'Taguig', 'Antipolo', 'Pasig', 'Cagayan de Oro'],
+            'South Africa': ['Johannesburg', 'Cape Town', 'Durban', 'Pretoria', 'Port Elizabeth', 'Bloemfontein', 'East London', 'Pietermaritzburg', 'Benoni', 'Tembisa'],
+            'Kenya': ['Nairobi', 'Mombasa', 'Nakuru', 'Eldoret', 'Kisumu', 'Thika', 'Malindi', 'Kitale', 'Garissa', 'Kakamega'],
+            'Morocco': ['Casablanca', 'Rabat', 'Fès', 'Marrakech', 'Meknès', 'Oujda', 'Kenitra', 'Agadir', 'Tétouan', 'Safi'],
+            'Tunisia': ['Tunis', 'Sfax', 'Sousse', 'Ettadhamen', 'Kairouan', 'Bizerte', 'Gabès', 'Aryanah', 'Gafsa', 'El Mourouj'],
+            'Algeria': ['Algiers', 'Oran', 'Constantine', 'Annaba', 'Blida', 'Batna', 'Djelfa', 'Sétif', 'Sidi Bel Abbès', 'Biskra'],
+            'Libya': ['Tripoli', 'Benghazi', 'Misrata', 'Tarhuna', 'Al-Khums', 'Zuwarah', 'Sabha', 'Ajdabiya', 'Sirte', 'Al-Bayda'],
+            'Jordan': ['Amman', 'Zarqa', 'Irbid', 'Russeifa', 'Al-Quwaysimah', 'Wadi Al-Seer', 'Tafilah', 'Madaba', 'Sahab', 'Karak'],
+            'Lebanon': ['Beirut', 'Tripoli', 'Sidon', 'Tyre', 'Nabatieh', 'Jounieh', 'Zahle', 'Baalbek', 'Byblos', 'Batroun'],
+            'Syria': ['Damascus', 'Aleppo', 'Homs', 'Hama', 'Latakia', 'Deir ez-Zor', 'Raqqa', 'Sweida', 'Idlib', 'Daraa'],
+            'Iraq': ['Baghdad', 'Basra', 'Mosul', 'Erbil', 'Najaf', 'Karbala', 'Kirkuk', 'Sulaymaniyah', 'Nasiriyah', 'Amarah'],
+            'Iran': ['Tehran', 'Mashhad', 'Isfahan', 'Karaj', 'Tabriz', 'Shiraz', 'Ahvaz', 'Qom', 'Kermanshah', 'Urmia'],
+            'Afghanistan': ['Kabul', 'Kandahar', 'Herat', 'Mazar-i-Sharif', 'Jalalabad', 'Kunduz', 'Ghazni', 'Balkh', 'Baghlan', 'Gardez'],
+            'Uzbekistan': ['Tashkent', 'Namangan', 'Samarkand', 'Andijan', 'Bukhara', 'Nukus', 'Qarshi', 'Kokand', 'Chirchiq', 'Fergana'],
+            'Kazakhstan': ['Almaty', 'Nur-Sultan', 'Shymkent', 'Aktobe', 'Karaganda', 'Taraz', 'Pavlodar', 'Ust-Kamenogorsk', 'Kyzylorda', 'Semey'],
+            'Kyrgyzstan': ['Bishkek', 'Osh', 'Jalal-Abad', 'Karakol', 'Tokmok', 'Kyzyl-Kiya', 'Naryn', 'Talas', 'Kant', 'Batken'],
+            'Tajikistan': ['Dushanbe', 'Khujand', 'Kulob', 'Istaravshan', 'Konibodom', 'Tursunzoda', 'Isfara', 'Panjakent', 'Shakhrisabz', 'Hisar'],
+            'Turkmenistan': ['Ashgabat', 'Türkmenabat', 'Daşoguz', 'Mary', 'Balkanabat', 'Bayramaly', 'Türkmenbaşy', 'Tejen', 'Abadan', 'Yolöten'],
+            'Palestine': ['Gaza', 'Hebron', 'Nablus', 'Rafah', 'Khan Yunis', 'Jabalia', 'Beit Lahia', 'Beit Hanoun', 'Dayr al-Balah', 'Jericho'],
+            'Oman': ['Muscat', 'Seeb', 'Salalah', 'Bawshar', 'Sohar', 'As Suwayq', 'Ibri', 'Saham', 'Barka', 'Rustaq'],
+            'Kuwait': ['Kuwait City', 'Al Ahmadi', 'Hawalli', 'Al Farwaniyah', 'Al Jahra', 'As Salimiyah', 'Sabah as Salim', 'Al Manqaf', 'Al Fintas', 'Mubarak al-Kabeer'],
+            'Qatar': ['Doha', 'Al Rayyan', 'Umm Salal', 'Al Khor', 'Al Wakrah', 'Ar Rayyan', 'Ash Shihaniyah', 'Al Daayen', 'Al Shamal', 'Madinat ash Shamal'],
+            'Bahrain': ['Manama', 'Riffa', 'Muharraq', 'Hamad Town', 'A\'ali', 'Isa Town', 'Sitra', 'Budaiya', 'Jidhafs', 'Al Hidd'],
+            'Maldives': ['Malé', 'Addu City', 'Fuvahmulah', 'Kulhudhuffushi', 'Thinadhoo', 'Naifaru', 'Dhidhdhoo', 'Hithadhoo', 'Kulhudhuffushi', 'Manadhoo'],
+            'Yemen': ['Sana\'a', 'Aden', 'Taiz', 'Al Hudaydah', 'Mukalla', 'Ibb', 'Dhamar', 'Amran', 'Sayyan', 'Zabid'],
+            'Sudan': ['Khartoum', 'Omdurman', 'Khartoum North', 'Port Sudan', 'Kassala', 'Al-Ubayyid', 'Al-Qadarif', 'Wad Madani', 'Al-Fashir', 'Kosti'],
+            'Russia': ['Moscow', 'Saint Petersburg', 'Novosibirsk', 'Yekaterinburg', 'Nizhny Novgorod', 'Kazan', 'Chelyabinsk', 'Omsk', 'Samara', 'Rostov-on-Don'],
+            'China': ['Shanghai', 'Beijing', 'Shenzhen', 'Guangzhou', 'Dongguan', 'Tianjin', 'Hangzhou', 'Nanjing', 'Chengdu', 'Wuhan'],
+            'Argentina': ['Buenos Aires', 'Córdoba', 'Rosario', 'Mendoza', 'Tucumán', 'La Plata', 'Mar del Plata', 'Salta', 'Santa Fe', 'San Juan'],
+            'Brazil': ['São Paulo', 'Rio de Janeiro', 'Brasília', 'Salvador', 'Fortaleza', 'Belo Horizonte', 'Manaus', 'Curitiba', 'Recife', 'Porto Alegre'],
+            'Mexico': ['Mexico City', 'Ecatepec', 'Guadalajara', 'Puebla', 'Juárez', 'Tijuana', 'León', 'Mérida', 'Monterrey', 'Querétaro'],
+            'Colombia': ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Cúcuta', 'Bucaramanga', 'Pereira', 'Santa Marta', 'Ibagué'],
+            'Peru': ['Lima', 'Arequipa', 'Trujillo', 'Chiclayo', 'Piura', 'Cusco', 'Chimbote', 'Huancayo', 'Iquitos', 'Tacna'],
+            'Chile': ['Santiago', 'Puente Alto', 'Antofagasta', 'Viña del Mar', 'Valparaíso', 'Talcahuano', 'San Bernardo', 'Temuco', 'Iquique', 'Concepción'],
+            'Taiwan': ['Taipei', 'Kaohsiung', 'Taichung', 'Tainan', 'Banqiao', 'Xinying', 'Hsinchu', 'Keelung', 'Chiayi', 'Changhua'],
+            'Ukraine': ['Kyiv', 'Kharkiv', 'Dnipro', 'Donetsk', 'Odesa', 'Zaporizhzhia', 'Lviv', 'Kryvyi Rih', 'Mykolaiv', 'Mariupol'],
+            'Romania': ['Bucharest', 'Cluj-Napoca', 'Timișoara', 'Iași', 'Constanța', 'Craiova', 'Brașov', 'Galați', 'Ploiești', 'Oradea'],
+            'Bulgaria': ['Sofia', 'Plovdiv', 'Varna', 'Burgas', 'Ruse', 'Stara Zagora', 'Pleven', 'Sliven', 'Dobrich', 'Shumen'],
+            'Croatia': ['Zagreb', 'Split', 'Rijeka', 'Osijek', 'Zadar', 'Pula', 'Slavonski Brod', 'Karlovac', 'Varaždin', 'Šibenik'],
+            'Serbia': ['Belgrade', 'Novi Sad', 'Niš', 'Kragujevac', 'Subotica', 'Loznica', 'Čačak', 'Kruševac', 'Kraljevo', 'Zrenjanin'],
+            'Bosnia and Herzegovina': ['Sarajevo', 'Banja Luka', 'Tuzla', 'Zenica', 'Mostar', 'Bihać', 'Brčko', 'Bijeljina', 'Prijedor', 'Trebinje'],
+            'Albania': ['Tirana', 'Durrës', 'Vlorë', 'Elbasan', 'Shkodër', 'Korçë', 'Fier', 'Berat', 'Lushnjë', 'Kavajë'],
+            'North Macedonia': ['Skopje', 'Bitola', 'Kumanovo', 'Prilep', 'Tetovo', 'Veles', 'Ohrid', 'Gostivar', 'Strumica', 'Kavadarci'],
+            'Montenegro': ['Podgorica', 'Nikšić', 'Herceg Novi', 'Pljevlja', 'Budva', 'Bar', 'Cetinje', 'Ulcinj', 'Tivat', 'Kotor'],
+            'Kosovo': ['Pristina', 'Prizren', 'Ferizaj', 'Pejë', 'Gjilan', 'Gjakovë', 'Mitrovicë', 'Vushtrri', 'Suharekë', 'Rahovec'],
+            'Slovenia': ['Ljubljana', 'Maribor', 'Celje', 'Kranj', 'Velenje', 'Koper', 'Novo Mesto', 'Ptuj', 'Trbovlje', 'Kamnik'],
+            'Slovakia': ['Bratislava', 'Košice', 'Prešov', 'Žilina', 'Banská Bystrica', 'Nitra', 'Trnava', 'Martin', 'Trenčín', 'Poprad'],
+            'Estonia': ['Tallinn', 'Tartu', 'Narva', 'Pärnu', 'Kohtla-Järve', 'Viljandi', 'Rakvere', 'Maardu', 'Kuressaare', 'Sillamäe'],
+            'Latvia': ['Riga', 'Daugavpils', 'Liepāja', 'Jelgava', 'Jūrmala', 'Ventspils', 'Rēzekne', 'Valmiera', 'Ogre', 'Tukums'],
+            'Lithuania': ['Vilnius', 'Kaunas', 'Klaipėda', 'Šiauliai', 'Panevėžys', 'Alytus', 'Marijampolė', 'Mažeikiai', 'Jonava', 'Utena'],
+            'Belarus': ['Minsk', 'Gomel', 'Mogilev', 'Vitebsk', 'Grodno', 'Brest', 'Bobruisk', 'Baranovichi', 'Borisov', 'Pinsk'],
+            'Moldova': ['Chișinău', 'Tiraspol', 'Bălți', 'Bendery', 'Rîbnița', 'Cahul', 'Ungheni', 'Soroca', 'Orhei', 'Dubăsari'],
+            'Georgia': ['Tbilisi', 'Kutaisi', 'Batumi', 'Rustavi', 'Sukhumi', 'Zugdidi', 'Gori', 'Poti', 'Samtredia', 'Khashuri'],
+            'Armenia': ['Yerevan', 'Gyumri', 'Vanadzor', 'Vagharshapat', 'Hrazdan', 'Abovyan', 'Kapan', 'Ararat', 'Armavir', 'Artashat'],
+            'Azerbaijan': ['Baku', 'Ganja', 'Sumqayit', 'Mingachevir', 'Lankaran', 'Shirvan', 'Nakhchivan', 'Shaki', 'Yevlakh', 'Barda'],
+            'Iceland': ['Reykjavík', 'Kópavogur', 'Hafnarfjörður', 'Akureyri', 'Reykjanesbær', 'Garðabær', 'Mosfellsbær', 'Árborg', 'Akranes', 'Fjardabyggd'],
+            'Zimbabwe': ['Harare', 'Bulawayo', 'Chitungwiza', 'Mutare', 'Gweru', 'Epworth', 'Kwekwe', 'Kadoma', 'Masvingo', 'Marondera']
+        };
+
+        this.availableCities = [];
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadSettings();
+        this.startCurrentTime();
+        this.updateCitySuggestions(''); // Initialize with popular cities
+        this.hideLoading();
+        // Load a reliable default first, then request GPS to avoid competing startup requests.
+        this.setDefaultLocation().catch(() => {}).finally(() => this.detectLocation());
+    }
+
+    bindEvents() {
+        // Location settings toggle
+        document.getElementById('location-toggle').addEventListener('click', () => {
+            const settings = document.getElementById('location-settings');
+            const display = document.getElementById('location-display');
+            settings.classList.toggle('hidden');
+            display.classList.toggle('hidden');
+        });
+
+        // Location detection
+        document.getElementById('detect-location').addEventListener('click', () => {
+            this.detectLocation();
+        });
+
+        // Country selection
+        document.getElementById('country-input').addEventListener('change', (e) => {
+            this.updateCitySuggestions(e.target.value);
+        });
+
+        // Manual location search
+        document.getElementById('manual-location').addEventListener('click', () => {
+            this.searchByCity();
+        });
+
+        // Settings
+        document.getElementById('time-format').addEventListener('change', (e) => {
+            this.settings.timeFormat = e.target.value;
+            this.saveSettings();
+            this.updatePrayerTimesDisplay();
+        });
+
+        document.getElementById('calculation-method').addEventListener('change', (e) => {
+            this.settings.calculationMethod = e.target.value;
+            this.saveSettings();
+            this.fetchPrayerTimes().catch(() => {});
+        });
+
+        document.getElementById('asr-method').addEventListener('change', (e) => {
+            this.settings.asrMethod = e.target.value;
+            this.saveSettings();
+            this.fetchPrayerTimes().catch(() => {});
+        });
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            this.toggleTheme();
+        });
+
+        // Enter key for city/country inputs
+        document.getElementById('city-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.searchByCity();
+        });
+        document.getElementById('country-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.searchByCity();
+        });
+
+        // Add helpful hints for city input
+        document.getElementById('city-input').addEventListener('focus', () => {
+            this.showSearchHint();
+            this.showCitySuggestionList();
+        });
+
+        document.getElementById('city-input').addEventListener('input', (e) => {
+            this.updateSearchHint(e.target.value);
+            this.filterCitySuggestions(e.target.value);
+        });
+
+        document.getElementById('city-input').addEventListener('blur', () => {
+            // Hide hint and city list after a short delay to allow for clicks on list options
+            setTimeout(() => {
+                const hintDiv = document.getElementById('search-hint');
+                if (hintDiv) {
+                    hintDiv.remove();
+                }
+                this.hideCitySuggestionList();
+            }, 200);
+        });
+
+        const citySuggestionList = document.getElementById('city-suggestion-list');
+        citySuggestionList.addEventListener('click', (e) => {
+            const item = e.target.closest('li');
+            if (!item) return;
+            const city = item.dataset.city;
+            if (city) {
+                const cityInput = document.getElementById('city-input');
+                cityInput.value = city;
+                this.hideCitySuggestionList();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#city-list-container')) {
+                this.hideCitySuggestionList();
+            }
+        });
+
+        // PWA Install functionality
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            this.deferredPrompt = e;
+            this.showInstallButton();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            this.hideInstallButton();
+            this.deferredPrompt = null;
+        });
+
+        // Install button click
+        document.getElementById('install-button').addEventListener('click', () => {
+            this.installApp();
+        });
+
+        // For testing: show button if running on localhost or if no beforeinstallprompt fired
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            setTimeout(() => {
+                if (!this.deferredPrompt) {
+                    this.showInstallButton();
+                }
+            }, 2000); // Show after 2 seconds for testing
+        }
+    }
+
+    // PWA Install methods
+    showInstallButton() {
+        const button = document.getElementById('install-button');
+        button.classList.remove('hidden');
+    }
+
+    hideInstallButton() {
+        const button = document.getElementById('install-button');
+        button.classList.add('hidden');
+    }
+
+    installApp() {
+        if (this.deferredPrompt) {
+            this.deferredPrompt.prompt();
+            this.deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('User accepted the install prompt');
+                } else {
+                    console.log('User dismissed the install prompt');
+                }
+                this.deferredPrompt = null;
+            });
+        } else {
+            // For testing purposes when no prompt is available
+            alert('Install prompt not available. In a real PWA, this would show the native install dialog.');
+            this.hideInstallButton();
+        }
+    }
+
+    hideLoading() {
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('main-content').classList.remove('opacity-0');
+            document.getElementById('main-content').classList.add('opacity-100');
+        }, 1000);
+    }
+
+    readSetting(key, fallback) {
+        try {
+            const value = window.localStorage.getItem(key);
+            return value === null ? fallback : value;
+        } catch (error) {
+            console.warn('Local storage is unavailable:', error);
+            return fallback;
+        }
+    }
+
+    loadSettings() {
+        // Apply saved settings
+        document.getElementById('time-format').value = this.settings.timeFormat;
+        document.getElementById('calculation-method').value = this.settings.calculationMethod;
+        document.getElementById('asr-method').value = this.settings.asrMethod;
+
+        // Apply theme
+        if (this.settings.theme === 'dark') {
+            document.body.classList.add('dark');
+            document.getElementById('theme-toggle').innerHTML = '<i class="fas fa-sun mr-2"></i><span>Light Mode</span>';
+        } else {
+            document.body.classList.remove('dark');
+            document.getElementById('theme-toggle').innerHTML = '<i class="fas fa-moon mr-2"></i><span>Dark Mode</span>';
+        }
+    }
+
+    saveSettings() {
+        try {
+            localStorage.setItem('timeFormat', this.settings.timeFormat);
+            localStorage.setItem('calculationMethod', this.settings.calculationMethod);
+            localStorage.setItem('asrMethod', this.settings.asrMethod);
+            localStorage.setItem('theme', this.settings.theme);
+            localStorage.setItem('language', this.settings.language);
+        } catch (error) {
+            console.warn('Could not persist settings:', error);
+        }
+    }
+
+    toggleTheme() {
+        if (this.settings.theme === 'dark') {
+            this.settings.theme = 'light';
+            document.body.classList.remove('dark');
+            document.getElementById('theme-toggle').innerHTML = '<i class="fas fa-sun mr-2"></i><span>Light Mode</span>';
+        } else {
+            this.settings.theme = 'dark';
+            document.body.classList.add('dark');
+            document.getElementById('theme-toggle').innerHTML = '<i class="fas fa-moon mr-2"></i><span>Dark Mode</span>';
+        }
+        this.saveSettings();
+    }
+
+    async detectLocation() {
+        const locationDisplay = document.getElementById('current-location');
+        const detectButton = document.getElementById('detect-location');
+        if (!locationDisplay || !detectButton) return;
+        const originalText = detectButton.innerHTML;
+        const previousLocation = this.currentLocation ? { ...this.currentLocation } : null;
+        locationDisplay.textContent = 'Detecting device location…';
+        detectButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Detecting…';
+        detectButton.disabled = true;
+        try {
+            if (!window.isSecureContext) throw new Error('Device location requires HTTPS (or localhost).');
+            if (!navigator.geolocation) throw new Error('This browser does not support device location.');
+            const position = await new Promise((resolve, reject) => {
+                navigator.geolocation.getCurrentPosition(resolve, reject, {
+                    enableHighAccuracy: true, timeout: 20000, maximumAge: 120000
+                });
+            });
+            const { latitude, longitude } = position.coords;
+            if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+                Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+                throw new Error('The device returned invalid coordinates.');
+            }
+            this.currentLocation = { lat: latitude, lng: longitude, method: 'coordinates' };
+            await this.reverseGeocode(latitude, longitude);
+            await this.fetchPrayerTimes();
+            locationDisplay.textContent = this.currentLocation.label || locationDisplay.textContent;
+        } catch (error) {
+            console.warn('Device location detection failed:', error);
+            this.currentLocation = previousLocation || this.currentLocation;
+            const message = error.code === 1
+                ? 'Location permission was denied. Allow location access in browser settings, or choose a city manually.'
+                : error.code === 2
+                    ? 'Your device could not determine its location. Check location services or choose a city manually.'
+                    : error.code === 3
+                        ? 'Location request timed out. Try again or choose a city manually.'
+                        : (error.message || 'Automatic location is unavailable. Choose a city manually.');
+            this.showError(message);
+            if (previousLocation) {
+                locationDisplay.textContent = previousLocation.label ||
+                    [previousLocation.city, previousLocation.country].filter(Boolean).join(', ') || 'Previous location';
+            }
+        } finally {
+            detectButton.innerHTML = originalText;
+            detectButton.disabled = false;
+        }
+    }
+
+    async reverseGeocode(lat, lng) {
+        try {
+            const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`);
+            const data = await response.json();
+
+            const city = data.city || data.locality || 'Unknown City';
+            const country = data.countryName || 'Unknown Country';
+
+            const label = [city, country].filter(Boolean).join(', ');
+            this.currentLocation.label = label;
+            document.getElementById('current-location').textContent = label;
+            document.getElementById('country-input').value = country;
+            this.updateCitySuggestions(country);
+            document.getElementById('city-input').value = city;
+
+        } catch (error) {
+            console.warn('Reverse geocoding failed:', error);
+            document.getElementById('current-location').textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+        }
+    }
+
+    setDefaultLocation() {
+        this.currentLocation = {
+            city: 'Cairo',
+            country: 'Egypt',
+            lat: 30.0444,
+            lng: 31.2357,
+            method: 'coordinates' // Use coordinates for better accuracy
+        };
+        document.getElementById('current-location').textContent = 'Cairo, Egypt';
+        document.getElementById('city-input').value = 'Cairo';
+        document.getElementById('country-input').value = 'Egypt';
+
+        // Update city suggestions for Egypt
+        this.updateCitySuggestions('Egypt');
+
+        return this.fetchPrayerTimes();
+    }
+
+    async searchByCity() {
+        const city = document.getElementById('city-input').value.trim();
+        const country = document.getElementById('country-input').value.trim();
+
+        if (!country) {
+            this.showError('Please select a country first');
+            return;
+        }
+
+        if (!city) {
+            this.showError('Please enter a city name');
+            return;
+        }
+
+        // Show loading state
+        const searchButton = document.getElementById('manual-location');
+        const originalText = searchButton.innerHTML;
+        searchButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Searching...';
+        searchButton.disabled = true;
+
+        const previousLocation = this.currentLocation ? { ...this.currentLocation } : null;
+        try {
+            this.currentLocation = { city, country, label: `${city}, ${country}`, method: 'city' };
+            await this.fetchPrayerTimes();
+            document.getElementById('current-location').textContent = this.currentLocation.label;
+
+            // Success - hide location settings and show success message
+            document.getElementById('location-settings').classList.add('hidden');
+            document.getElementById('location-display').classList.remove('hidden');
+
+        } catch (error) {
+            console.error('Location search failed:', error);
+            this.showError('City not found. Please check the spelling and try again.');
+            // Reset to previous location if available
+            this.currentLocation = previousLocation;
+            if (!previousLocation && !this.prayerTimes) await this.setDefaultLocation();
+        } finally {
+            // Reset button state
+            searchButton.innerHTML = originalText;
+            searchButton.disabled = false;
+        }
+    }
+
+    async fetchPrayerTimes() {
+        if (!this.currentLocation) return;
+        const requestId = ++this.requestSequence;
+        const locationSnapshot = { ...this.currentLocation };
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        try {
+            const params = new URLSearchParams({
+                method: this.settings.calculationMethod,
+                school: this.settings.asrMethod
+            });
+            let url;
+            if (locationSnapshot.method === 'coordinates') {
+                const now = new Date();
+                const datePath = [String(now.getDate()).padStart(2, '0'),
+                    String(now.getMonth() + 1).padStart(2, '0'), now.getFullYear()].join('-');
+                params.set('latitude', locationSnapshot.lat);
+                params.set('longitude', locationSnapshot.lng);
+                url = `${this.apiBase}/timings/${datePath}?${params.toString()}`;
+            } else {
+                params.set('city', locationSnapshot.city);
+                params.set('country', locationSnapshot.country);
+                url = `${this.apiBase}/timingsByCity?${params.toString()}`;
+            }
+            const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error(`Prayer service returned HTTP ${response.status}.`);
+            const data = await response.json();
+            if (requestId !== this.requestSequence) return;
+            if (data.code !== 200 || !data.data?.timings) {
+                throw new Error(data.status || 'Prayer times could not be found for this location.');
+            }
+            this.prayerTimes = data.data.timings;
+            this.timeZone = data.data.meta?.timezone || this.timeZone;
+            this.updateDates(data.data.date);
+            this.updatePrayerTimesDisplay();
+            this.calculateNextPrayer();
+            this.startCountdown();
+        } catch (error) {
+            if (requestId !== this.requestSequence) return;
+            console.error('Failed to fetch prayer times:', error);
+            const message = error.name === 'AbortError'
+                ? 'The prayer-time request timed out. Please try again.'
+                : /fetch|network/i.test(error.message)
+                    ? 'Could not reach the prayer-time service. Check your internet connection.'
+                    : error.message || 'Failed to load prayer times. Please try again.';
+            this.showError(message);
+            throw error;
+        } finally {
+            clearTimeout(timeoutId);
+        }
+    }
+
+    updateDates(dateData) {
+        const gregorian = dateData.gregorian;
+        const hijri = dateData.hijri;
+
+        document.getElementById('gregorian-date').textContent =
+            `${gregorian.weekday.en}, ${gregorian.day} ${gregorian.month.en} ${gregorian.year}`;
+
+        document.getElementById('hijri-date').textContent =
+            `${hijri.day} ${hijri.month.en} ${hijri.year} AH`;
+    }
+
+    updatePrayerTimesDisplay() {
+        if (!this.prayerTimes) return;
+
+        const prayers = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha', 'Imsak', 'Midnight', 'Firstthird', 'Lastthird'];
+
+        prayers.forEach(prayer => {
+            const time = this.prayerTimes[prayer];
+            if (time) {
+                const formattedTime = this.formatTime(time);
+                const element = document.getElementById(`${prayer.toLowerCase()}-time`);
+                if (element) {
+                    element.textContent = formattedTime;
+                }
+            }
+        });
+
+        // Update current prayer highlighting
+        this.updateCurrentPrayerHighlight();
+    }
+
+    formatTime(timeString) {
+        if (this.settings.timeFormat === '12') {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const displayHour = hour % 12 || 12;
+            return `${displayHour}:${minutes} ${ampm}`;
+        }
+        return timeString;
+    }
+
+    updateCurrentPrayerHighlight() {
+        // Remove current class from all cards
+        document.querySelectorAll('.prayer-card').forEach(card => {
+            card.classList.remove('current');
+        });
+
+        if (this.nextPrayer && this.nextPrayer.name !== 'Next Day') {
+            const currentCard = document.querySelector(`[data-prayer="${this.nextPrayer.name}"]`);
+            if (currentCard) {
+                currentCard.classList.add('current');
+            }
+        }
+    }
+
+    getLocationClockParts(date = new Date()) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: this.timeZone, hour: '2-digit', minute: '2-digit',
+            second: '2-digit', hourCycle: 'h23'
+        }).formatToParts(date);
+        return Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
+    }
+
+    calculateNextPrayer() {
+        if (!this.prayerTimes) return;
+        const now = new Date();
+        const clock = this.getLocationClockParts(now);
+        const currentTime = clock.hour * 60 + clock.minute;
+
+        const prayers = [
+            { name: 'Fajr', time: this.prayerTimes.Fajr },
+            { name: 'Sunrise', time: this.prayerTimes.Sunrise },
+            { name: 'Dhuhr', time: this.prayerTimes.Dhuhr },
+            { name: 'Asr', time: this.prayerTimes.Asr },
+            { name: 'Maghrib', time: this.prayerTimes.Maghrib },
+            { name: 'Isha', time: this.prayerTimes.Isha }
+        ];
+
+        let nextPrayer = null;
+        let minDiff = Infinity;
+
+        for (const prayer of prayers) {
+            const [hours, minutes] = prayer.time.split(':').map(Number);
+            const prayerTime = hours * 60 + minutes;
+            let diff = prayerTime - currentTime;
+
+            // If prayer has passed today, add 24 hours for tomorrow
+            if (diff <= 0) {
+                diff += 24 * 60;
+            }
+
+            if (diff < minDiff) {
+                minDiff = diff;
+                nextPrayer = prayer;
+            }
+        }
+
+        if (nextPrayer) {
+            this.nextPrayer = {
+                name: nextPrayer.name,
+                time: nextPrayer.time,
+                minutesUntil: minDiff,
+                at: now.getTime() + minDiff * 60000 - clock.second * 1000
+            };
+            this.updateNextPrayerDisplay();
+        } else {
+            // Fallback if no prayer found
+            this.nextPrayer = {
+                name: 'Fajr',
+                time: this.prayerTimes.Fajr,
+                minutesUntil: 0
+            };
+            this.updateNextPrayerDisplay();
+        }
+    }
+
+    updateNextPrayerDisplay() {
+        if (!this.nextPrayer) return;
+
+        document.getElementById('next-prayer-name').textContent = this.nextPrayer.name;
+        document.getElementById('next-prayer-time').textContent = this.formatTime(this.nextPrayer.time);
+    }
+
+    startCountdown() {
+        if (this.countdownInterval) clearInterval(this.countdownInterval);
+        this.countdownInterval = setInterval(() => {
+            if (!this.nextPrayer) return;
+            const remaining = Math.max(0, this.nextPrayer.at - Date.now());
+            const hours = Math.floor(remaining / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+            const countdown = document.getElementById('countdown');
+            if (countdown) countdown.textContent =
+                `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            if (remaining <= 0) this.calculateNextPrayer();
+        }, 1000);
+    }
+
+    startCurrentTime() {
+        this.updateCurrentTime();
+        this.currentTimeInterval = setInterval(() => {
+            this.updateCurrentTime();
+        }, 1000);
+    }
+
+    updateCurrentTime() {
+        const now = new Date();
+        const timeString = new Intl.DateTimeFormat(this.settings.language === 'ar' ? 'ar-EG' : 'en-GB', {
+            timeZone: this.timeZone, hour: '2-digit', minute: '2-digit',
+            second: '2-digit', hour12: this.settings.timeFormat === '12'
+        }).format(now);
+
+        document.getElementById('current-time').textContent = timeString;
+    }
+
+    showError(message) {
+        // Create or update error notification
+        let errorDiv = document.getElementById('error-notification');
+        if (!errorDiv) {
+            errorDiv = document.createElement('div');
+            errorDiv.id = 'error-notification';
+            errorDiv.className = 'fixed top-4 right-4 bg-red-500/90 backdrop-blur-md text-white px-4 py-3 rounded-lg border border-red-400/50 z-50 max-w-sm';
+            document.body.appendChild(errorDiv);
+        }
+
+        errorDiv.textContent = message;
+
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+            if (errorDiv.parentElement) {
+                errorDiv.remove();
+            }
+        }, 5000);
+    }
+
+    showSearchHint() {
+        // Show a helpful hint when focusing on city input
+        let hintDiv = document.getElementById('search-hint');
+        if (!hintDiv) {
+            hintDiv = document.createElement('div');
+            hintDiv.id = 'search-hint';
+            hintDiv.className = 'mt-2 text-xs text-slate-400 bg-slate-800/30 rounded px-2 py-1';
+            document.getElementById('city-input').parentElement.appendChild(hintDiv);
+        }
+        const country = document.getElementById('country-input').value.trim();
+        hintDiv.textContent = country
+            ? `Type a city name in ${country} or choose from suggestions.`
+            : 'Please select a country first to enable city recommendations.';
+    }
+
+    updateSearchHint(value) {
+        const hintDiv = document.getElementById('search-hint');
+        if (!hintDiv) return;
+        const country = document.getElementById('country-input').value.trim();
+        if (!country) {
+            hintDiv.textContent = 'Select a country first to see city suggestions.';
+            return;
+        }
+        if (!value) {
+            hintDiv.textContent = `Recommended cities for ${country} appear below.`;
+        } else {
+            hintDiv.textContent = `Searching for “${value}” in ${country}. Choose a suggested city or continue typing.`;
+        }
+    }
+
+    setCityInputState(enabled) {
+        const cityInput = document.getElementById('city-input');
+        const recDiv = document.getElementById('city-recommendations');
+        if (!cityInput || !recDiv) return;
+        cityInput.disabled = !enabled;
+        cityInput.placeholder = enabled ? 'Choose a city in the selected country' : 'Select a country first to choose a city';
+        if (!enabled) {
+            cityInput.value = '';
+            recDiv.textContent = 'Choose a country first to see city recommendations.';
+            this.hideCitySuggestionList();
+        }
+    }
+
+    showRecommendations(country) {
+        const recDiv = document.getElementById('city-recommendations');
+        if (!recDiv) return;
+        if (!country) {
+            recDiv.textContent = 'Choose a country first to see city recommendations.';
+            return;
+        }
+        if (this.countryCities[country]) {
+            const topCities = this.countryCities[country].slice(0, 5).join(', ');
+            recDiv.textContent = `Recommended cities in ${country}: ${topCities}.`;
+        } else {
+            recDiv.textContent = `No built-in city recommendations for ${country}. Type your city name manually.`;
+        }
+    }
+
+    updateCitySuggestions(country) {
+        const cityDatalist = document.getElementById('city-suggestions');
+        const cityInput = document.getElementById('city-input');
+        if (!cityDatalist || !cityInput) return;
+
+        // Clear existing options
+        cityDatalist.innerHTML = '';
+
+        if (!country) {
+            this.setCityInputState(false);
+            return;
+        }
+
+        this.setCityInputState(true);
+        this.showRecommendations(country);
+
+        let cities;
+        if (this.countryCities[country]) {
+            cities = this.countryCities[country];
+            cities.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                cityDatalist.appendChild(option);
+            });
+        } else {
+            cities = ['Cairo', 'Mecca', 'Medina', 'Istanbul', 'Dubai', 'London', 'New York', 'Paris', 'Tokyo', 'Mumbai'];
+            cities.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                cityDatalist.appendChild(option);
+            });
+        }
+
+        this.renderCitySuggestionList(cities);
+        this.showCitySuggestionList();
+
+        // Clear the city input when country changes
+        cityInput.value = '';
+    }
+
+    showCitySuggestionList() {
+        const list = document.getElementById('city-suggestion-list');
+        if (!list || this.availableCities.length === 0) return;
+        list.classList.remove('hidden');
+    }
+
+    hideCitySuggestionList() {
+        const list = document.getElementById('city-suggestion-list');
+        if (list) {
+            list.classList.add('hidden');
+        }
+    }
+
+    filterCitySuggestions(query) {
+        const list = document.getElementById('city-suggestion-list');
+        if (!list) return;
+
+        const lowerQuery = query.trim().toLowerCase();
+        const items = Array.from(list.querySelectorAll('li'));
+        let visible = 0;
+
+        items.forEach(item => {
+            const city = item.dataset.city.toLowerCase();
+            const match = !lowerQuery || city.includes(lowerQuery);
+            item.classList.toggle('hidden', !match);
+            if (match) visible += 1;
+        });
+
+        if (visible === 0) {
+            list.classList.add('hidden');
+        } else {
+            list.classList.remove('hidden');
+        }
+    }
+
+    renderCitySuggestionList(cities) {
+        const list = document.getElementById('city-suggestion-list');
+        if (!list) return;
+
+        this.availableCities = cities || [];
+        list.innerHTML = '';
+
+        if (!this.availableCities.length) {
+            list.classList.add('hidden');
+            return;
+        }
+
+        this.availableCities.forEach(city => {
+            const item = document.createElement('li');
+            item.dataset.city = city;
+            item.className = 'cursor-pointer px-3 py-2 text-sm text-slate-100 hover:bg-islamic-green/20';
+            item.textContent = city;
+            list.appendChild(item);
+        });
+
+        list.classList.add('hidden');
+    }
+}
+
+// Initialize the app when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new PrayerTimesApp();
+});
+
+// PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+            .then(registration => {
+                console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+                console.log('SW registration failed: ', registrationError);
+            });
+    });
+}

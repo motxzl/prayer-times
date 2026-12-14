@@ -1,0 +1,35 @@
+{
+  "name": "PrayerTimes — أوقات الصلاة",
+  "short_name": "PrayerTimes",
+  "description": "Prayer times, Hijri calendar, Qibla, and prayer reminders in one calm, accessible experience.",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080e19",
+  "theme_color": "#101b2c",
+  "orientation": "any",
+  "scope": "./",
+  "lang": "en",
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "religion"
+  ],
+  "icons": [
+    {
+      "src": "icons/app-icon.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/screenshot-narrow.svg?v=4",
+      "sizes": "390x844",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "PrayerTimes app home"
+    }
+  ]
+}
