@@ -110,5 +110,8 @@
     window.addEventListener('prayer-times-location-updated',render);render();
   }
   function init(){tracker();tasbih();qibla()}
+  // Pages are created dynamically by the inline app bootstrap. Initialize again
+  // after that build completes so the feature roots always exist before rendering.
+  document.addEventListener('prayer-times-pages-built',init);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
