@@ -442,6 +442,20 @@
             </div>
 
             <div class="mt-4 rounded-2xl border border-white/10 bg-slate-900/30 p-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <label class="block text-sm text-slate-300">Sound style
+                        <select id="notif-sound-style" class="mt-2 w-full rounded-xl border border-white/10 bg-slate-800/70 px-3 py-3 text-sm text-white">
+                            <option value="soft">Soft chime</option><option value="double">Double chime</option><option value="wood">Warm tone</option>
+                        </select>
+                    </label>
+                    <label class="block text-sm text-slate-300">Sound volume <span id="notif-volume-label">35%</span>
+                        <input id="notif-sound-volume" class="mt-3 w-full accent-emerald-400" type="range" min="5" max="80" step="5" value="35">
+                    </label>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">Choose a gentle in-page reminder tone. Your device may use its own sound for browser notifications.</p>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-white/10 bg-slate-900/30 p-4">
                 <p class="text-sm text-slate-300">Permission</p>
                 <p id="alerts-permission" class="mt-1 text-xs text-slate-400">Checking browser notification permission...</p>
                 <button id="test-notification-button" type="button" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-100 transition-all duration-150 hover:bg-emerald-500/25 active:scale-[0.99]">
@@ -613,6 +627,7 @@
             <button type="button" class="side-menu-link" data-menu-page="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg><span>Qibla</span></button>
             <button type="button" class="side-menu-link" data-menu-page="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="m7 12 3 3 7-7M8 2v4m8-4v4"/></svg><span>Prayer Tracker</span></button>
             <button type="button" class="side-menu-link" data-menu-page="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3m16 0h3"/></svg><span>Tasbih</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 2h8"/></svg><span>Focus Sessions</span></button>
         </div>
         <div class="side-menu-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="side-menu-location-label">Current location</span></div>
     </aside>
@@ -684,6 +699,7 @@
             qibla: 'app-page-qibla',
             tracker: 'app-page-tracker',
             tasbih: 'app-page-tasbih',
+            focus: 'app-page-focus',
         };
 
         function buildIndependentPages() {
@@ -700,6 +716,7 @@
                 { key: 'qibla', title: 'Qibla', ids: [] },
                 { key: 'tracker', title: 'Prayer Tracker', ids: [] },
                 { key: 'tasbih', title: 'Tasbih', ids: [] },
+                { key: 'focus', title: 'Focus Sessions', ids: [] },
             ];
             const pages = {};
             pageSpecs.forEach(spec => {
@@ -714,6 +731,7 @@
             pages.qibla.innerHTML = '<div class="feature-panel" id="qibla-tools"><p class="feature-page-intro">Find the direction of the Kaaba from your current location.</p><div class="qibla-compass"><div class="qibla-needle" id="qibla-needle"></div><div class="qibla-center"></div></div><div class="text-center"><strong id="qibla-degree" style="font:700 42px IBM Plex Mono,monospace">—°</strong><p id="qibla-direction" class="mt-2 text-slate-300">Calculating direction</p><p id="qibla-location" class="mt-2 text-sm text-slate-400">Set your location on Home</p><button type="button" id="qibla-enable" class="feature-primary-button mt-5">Enable compass</button><p id="qibla-sensor-status" class="feature-note">Bearing calculated from your location. Compass access is optional.</p></div></div>';
             pages.tracker.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A private daily checklist. Your entries stay on this device and can be changed whenever needed.</p><div id="tracker-tools"></div></div>';
             pages.tasbih.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A simple, quiet dhikr counter with saved progress and adjustable targets.</p><div id="tasbih-tools"></div></div>';
+            pages.focus.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A calm timer for Quran reading, learning, or any task you want to give your full attention. Your sessions are saved on this device.</p><div id="focus-tools"></div></div>';
             function directChildFor(element) {
                 let node = element;
                 while (node && node.parentElement !== main) node = node.parentElement;
