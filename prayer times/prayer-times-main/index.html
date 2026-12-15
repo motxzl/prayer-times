@@ -22,7 +22,7 @@
     <!-- Custom Styles (all local, no external hosts) -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="redesign.css?v=7">
+<link rel="stylesheet" href="redesign.css?v=8">
 <link rel="stylesheet" href="features.css">
 <link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -484,6 +484,28 @@
                         <span class="font-arabic">Dark Mode - الوضع المظلم</span>
                     </button>
                 </div>
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <label for="appearance-theme" class="block text-sm font-medium text-slate-300 mb-3">Color theme · ألوان التطبيق</label>
+                    <select id="appearance-theme" class="w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white">
+                        <option value="midnight">Midnight Blue</option>
+                        <option value="emerald">Emerald Garden</option>
+                        <option value="ocean">Deep Ocean</option>
+                        <option value="violet">Royal Violet</option>
+                        <option value="sand">Warm Sand</option>
+                        <option value="rose">Rosewood</option>
+                        <option value="light">Soft Light</option>
+                    </select>
+                    <p class="mt-2 text-xs text-slate-400">Choose a complete color palette for the whole app.</p>
+                </div>
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50 settings-option-card">
+                    <span class="block text-sm font-medium text-slate-300 mb-3">Completion effects · مؤثرات الإنجاز</span>
+                    <label class="settings-check-row"><input id="completion-celebration" type="checkbox" checked><span><b>Quick celebration</b><small>A subtle effect when you complete all five prayers or a Tasbih target.</small></span></label>
+                    <label class="settings-check-row"><input id="completion-vibration" type="checkbox"><span><b>Haptic feedback</b><small>Short vibration on supported devices when a goal is completed.</small></span></label>
+                </div>
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50 settings-option-card">
+                    <span class="block text-sm font-medium text-slate-300 mb-3">Display · العرض</span>
+                    <label class="settings-check-row"><input id="compact-display" type="checkbox"><span><b>Compact cards</b><small>Reduce card spacing to fit more information on screen.</small></span></label>
+                </div>
             </div>
         </div>
 
@@ -933,8 +955,8 @@
     </script>
 
     <!-- JavaScript -->
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
     <script src="motion.js"></script>
-    <script src="features.js"></script>
+    <script src="features.js?v=2"></script>
 </body>
 </html>
