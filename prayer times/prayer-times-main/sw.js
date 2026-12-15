@@ -1,9 +1,9 @@
 /* PrayerTimes service worker — fast static shell, fresh navigation, offline fallback. */
-const CACHE = 'islamtimes-v28';
+const CACHE = 'islamtimes-v29';
 const SHELL = [
   './','./index.html','./style.css','./app.css','./redesign.css','./features.css',
   './fonts.css','./script.js','./motion.js','./features.js','./manifest.json',
-  './icons/app-icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/screenshot-narrow.svg'
+  './icons/app-icon.svg','./icons/notification-badge.svg','./share-preview.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/screenshot-narrow.svg'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
