@@ -158,3 +158,6 @@ body.light .feature-prayer-row{background:rgba(72,111,148,.045)!important}
 .qibla-kaaba-cube:after{content:"";position:absolute;top:10px;left:7px;width:9px;height:11px;border:1px solid #c8a65b;border-bottom:0;border-radius:5px 5px 0 0}
 .qibla-kaaba-cube i{position:absolute;right:-4px;top:2px;width:5px;height:18px;transform:skewY(-28deg);background:#171717;border:1px solid #b99b5c;border-left:0}
 .qibla-kaaba-marker small{font:800 7px/1 "IBM Plex Mono",monospace;letter-spacing:.09em;color:var(--pt-accent);white-space:nowrap;text-shadow:0 1px 3px #000}
+
+/* The Kaaba is a fixed destination on the stationary true-north dial, never on the moving needle. */
+.qibla-kaaba-marker{top:auto;left:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
