@@ -442,13 +442,12 @@ class IslamTimes {
         const card=document.getElementById('countdown-section');
         if(card)card.dataset.dayPhase=phase;
         const cycle=document.getElementById('day-cycle');
-        if(cycle)cycle.dataset.cycle=isDay?'day':'night';
+        if(cycle){cycle.dataset.cycle=isDay?'day':'night';cycle.setAttribute('aria-label',label);}
+        const sky=document.getElementById('sky-visual');
+        if(sky)sky.dataset.phase=phase;
         this._setEl('day-cycle-label',label);
-        this._setEl('day-cycle-detail',`Sunrise ${this._fmt(this.times.Sunrise)} · Sunset ${this._fmt(this.times.Maghrib)}`);
-        const fill=document.getElementById('day-cycle-fill');
-        if(fill)fill.style.width=`${progress}%`;
-        this._setEl('day-cycle-sun',symbol);
         this._setEl('cycle-visual',symbol);
+        this._setEl('sky-disc',symbol);
     }
 
     // ─────────────────────────────────────────────
