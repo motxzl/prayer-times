@@ -1059,3 +1059,26 @@ body.light .app-page-heading>div h1{color:#243b52}
   .pt-reveal,.pt-reveal:not(.pt-in-view){transition:opacity .24s ease!important;transition-delay:0ms!important}
   #side-menu.side-menu-panel{width:min(88vw,390px)!important;padding:24px 20px!important}
 }
+
+
+/* Final header alignment: keep the home menu trigger pinned to the viewport-side edge. */
+.home-brand-bar{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.home-brand-identity{flex:1 1 auto!important;min-width:0!important}
+#app-page-home .home-brand-bar .home-menu-trigger{
+  position:absolute!important;
+  top:50%!important;
+  right:0!important;
+  left:auto!important;
+  inset-inline-start:auto!important;
+  inset-inline-end:0!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+  flex:0 0 48px!important;
+}
