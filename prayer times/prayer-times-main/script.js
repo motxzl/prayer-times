@@ -434,11 +434,10 @@ class IslamTimes {
         const span = Math.max(1,sunset-sunrise);
         const isDay = minute >= sunrise && minute < sunset;
         const progress = isDay ? Math.max(0,Math.min(100,(minute-sunrise)/span*100)) : (minute >= sunset ? 100 : 0);
-        let phase = 'night', label = 'Nighttime', symbol = '☾';
-        if (minute >= sunrise && minute < sunrise+45) {phase='morning';label='Morning';symbol='☀';}
-        else if (isDay && minute < sunset-45) {phase='day';label='Daytime';symbol='☀';}
-        else if (isDay) {phase='sunset';label='Sunset';symbol='◒';}
-        else if (minute >= sunset || minute < sunrise) {phase='night';label='Nighttime';symbol='☾';}
+        let phase = 'night', label = 'Night';
+        if (minute >= sunrise && minute < sunrise+45) {phase='morning';label='Early morning';}
+        else if (isDay && minute < sunset-45) {phase='day';label='Daytime';}
+        else if (isDay) {phase='sunset';label='Sunset';}
         const card=document.getElementById('countdown-section');
         if(card)card.dataset.dayPhase=phase;
         const cycle=document.getElementById('day-cycle');
@@ -446,8 +445,6 @@ class IslamTimes {
         const sky=document.getElementById('sky-visual');
         if(sky)sky.dataset.phase=phase;
         this._setEl('day-cycle-label',label);
-        this._setEl('cycle-visual',symbol);
-        this._setEl('sky-disc',symbol);
     }
 
     // ─────────────────────────────────────────────
