@@ -33,7 +33,7 @@
     <!-- Custom Styles (all local, no external hosts) -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="redesign.css?v=11">
+<link rel="stylesheet" href="redesign.css?v=12">
 <link rel="stylesheet" href="features.css">
 <style id="pt-countdown-theme-fix">
 :root{--pt-sky-tint:color-mix(in srgb,var(--pt-accent) 24%,transparent)}
@@ -53,6 +53,55 @@
 #day-cycle[data-cycle="day"] #cycle-visual{background:var(--pt-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--pt-accent) 14%,transparent),0 0 14px color-mix(in srgb,var(--pt-accent) 45%,transparent)}
 @media(max-width:680px){#countdown-section .pt-sky-visual{width:138px!important;height:130px!important;opacity:.85!important}}
 @media(prefers-reduced-motion:reduce){.pt-scene-sun,.pt-scene-moon,.pt-scene-stars{transition:none}}
+
+/* Theme-reactive Next Prayer card: every surface and accent follows the selected palette. */
+#countdown-section.pt-next-prayer-card{
+  --pt-countdown-glow:color-mix(in srgb,var(--pt-accent) 28%,transparent);
+  --pt-countdown-edge:color-mix(in srgb,var(--pt-accent) 42%,var(--pt-line));
+  background:
+    radial-gradient(ellipse at 82% 16%,var(--pt-countdown-glow),transparent 48%),
+    radial-gradient(ellipse at 8% 100%,color-mix(in srgb,var(--pt-accent) 11%,transparent),transparent 46%),
+    linear-gradient(132deg,var(--pt-page) 0%,var(--pt-panel) 52%,var(--pt-card) 100%)!important;
+  border:1px solid var(--pt-countdown-edge)!important;
+  color:var(--pt-ink)!important;
+  box-shadow:0 26px 70px var(--pt-shadow),inset 0 1px rgba(255,255,255,.09)!important;
+  transition:background .65s ease,border-color .45s ease,box-shadow .45s ease!important;
+}
+#countdown-section.pt-next-prayer-card:before{
+  border-color:color-mix(in srgb,var(--pt-accent) 36%,transparent)!important;
+  box-shadow:0 0 0 34px color-mix(in srgb,var(--pt-accent) 5%,transparent),0 0 0 76px color-mix(in srgb,var(--pt-accent) 3%,transparent),0 0 100px color-mix(in srgb,var(--pt-accent) 13%,transparent)!important;
+}
+#countdown-section.pt-next-prayer-card:after{
+  background:radial-gradient(ellipse at 78% 22%,color-mix(in srgb,var(--pt-accent) 19%,transparent),transparent 48%),linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--pt-page) 32%,transparent))!important;
+}
+#countdown-section .pt-countdown-kicker,
+#countdown-section .pt-countdown-label,
+#countdown-section .pt-time-unit small{color:var(--pt-muted-ink)!important}
+#countdown-section .pt-live-dot{background:var(--pt-accent)!important;box-shadow:0 0 13px color-mix(in srgb,var(--pt-accent) 72%,transparent)!important}
+#countdown-section .pt-next-prayer-name{color:var(--pt-accent)!important;text-shadow:0 8px 30px color-mix(in srgb,var(--pt-accent) 15%,transparent)!important}
+#countdown-section .pt-next-prayer-time{color:var(--pt-ink-2)!important}
+#countdown-section .pt-countdown-units>i{color:var(--pt-accent)!important}
+#countdown-section .pt-time-unit b{color:var(--pt-ink)!important;text-shadow:0 5px 26px color-mix(in srgb,var(--pt-accent) 13%,transparent)!important}
+#countdown-section .pt-cycle-pill{
+  color:var(--pt-ink-2)!important;
+  background:color-mix(in srgb,var(--pt-accent) 10%,var(--pt-panel))!important;
+  border-color:color-mix(in srgb,var(--pt-accent) 30%,var(--pt-line))!important;
+}
+#countdown-section .pt-sky-visual{color:var(--pt-accent)!important}
+#countdown-section .pt-scene-sun,
+#countdown-section .pt-scene-moon{fill:var(--pt-accent-2)!important}
+#countdown-section .pt-scene-stars{fill:var(--pt-accent-2)!important}
+#countdown-section[data-day-phase="morning"],
+#countdown-section[data-day-phase="day"],
+#countdown-section[data-day-phase="sunset"],
+#countdown-section[data-day-phase="night"]{
+  background:
+    radial-gradient(ellipse at 82% 16%,color-mix(in srgb,var(--pt-accent) 30%,transparent),transparent 48%),
+    radial-gradient(ellipse at 8% 100%,color-mix(in srgb,var(--pt-accent) 10%,transparent),transparent 46%),
+    linear-gradient(132deg,var(--pt-page) 0%,var(--pt-panel) 52%,var(--pt-card) 100%)!important;
+}
+@media(prefers-reduced-motion:reduce){#countdown-section.pt-next-prayer-card{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
