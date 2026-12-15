@@ -92,6 +92,8 @@ class IslamTimes {
             notifs: localStorage.getItem('it_notifs') === 'true',
             notifOffset: [10, 15, 20, 25].includes(savedNotifOffset) ? savedNotifOffset : 10,
             notifSound: localStorage.getItem('it_notif_sound') !== 'false',
+            notifSoundStyle: ['soft','double','wood'].includes(localStorage.getItem('pt_notif_sound_style')) ? localStorage.getItem('pt_notif_sound_style') : 'soft',
+            notifVolume: Math.max(5,Math.min(80,Number(localStorage.getItem('pt_notif_volume') || 35))),
             school: localStorage.getItem('it_school') || '0'
         };
 
@@ -126,6 +128,9 @@ class IslamTimes {
     init() {
         this._populateCountries();
         this._applySettings();
+        const soundStyle=document.getElementById('notif-sound-style'); if(soundStyle)soundStyle.value=this.s.notifSoundStyle;
+        const soundVolume=document.getElementById('notif-sound-volume'); if(soundVolume)soundVolume.value=this.s.notifVolume;
+        this._setEl('notif-volume-label',this.s.notifVolume+'%');
         this._bindEvents();
         this._startClock();
         this._startEventCountdowns();
@@ -855,31 +860,26 @@ class IslamTimes {
         this._notifTimers = [];
     }
 
-    _playNotifSound() {
+    async _playNotifSound() {
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
+            if (!AudioCtx) { this._showToast('Audio is not supported in this browser.'); return; }
             if (!this._audioCtx) this._audioCtx = new AudioCtx();
-            if (this._audioCtx.state === 'suspended') this._audioCtx.resume().catch(() => {});
-
-            const ctx = this._audioCtx;
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(880, now);
-            osc.frequency.exponentialRampToValueAtTime(660, now + 0.15);
-
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.22);
-        } catch (_) {}
+            const ctx=this._audioCtx;
+            if(ctx.state==='suspended') await ctx.resume();
+            const patterns = {
+                soft: [{f:784,t:0,d:.22},{f:587,t:.24,d:.28}],
+                double: [{f:880,t:0,d:.16},{f:880,t:.22,d:.16},{f:659,t:.48,d:.28}],
+                wood: [{f:523,t:0,d:.2,w:'triangle'},{f:392,t:.25,d:.3,w:'triangle'}]
+            };
+            const volume=this.s.notifVolume/100, pattern=patterns[this.s.notifSoundStyle]||patterns.soft, start=ctx.currentTime;
+            pattern.forEach(note=>{
+                const osc=ctx.createOscillator(),gain=ctx.createGain(),at=start+note.t;
+                osc.type=note.w||'sine';osc.frequency.setValueAtTime(note.f,at);
+                gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(Math.max(.001,volume*.22),at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+note.d);
+                osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+note.d+.02);
+            });
+        } catch (_) { this._showToast('Tap Test Notification once to enable sound in this browser.'); }
     }
 
     // ─────────────────────────────────────────────
@@ -1188,6 +1188,9 @@ class IslamTimes {
             if (this.s.notifs && this.times) this._scheduleNotifications();
         });
         document.getElementById('notif-sound-row')?.addEventListener('click', () => this._toggleNotifSound());
+        document.getElementById('notif-sound-style')?.addEventListener('change', e => { this.s.notifSoundStyle=e.target.value; localStorage.setItem('pt_notif_sound_style',e.target.value); });
+        document.getElementById('notif-sound-volume')?.addEventListener('input', e => { this.s.notifVolume=Math.max(5,Math.min(80,Number(e.target.value))); localStorage.setItem('pt_notif_volume',String(this.s.notifVolume)); this._setEl('notif-volume-label',this.s.notifVolume+'%'); });
+
         document.getElementById('notif-sound-row')?.addEventListener('keydown', (event) => {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
