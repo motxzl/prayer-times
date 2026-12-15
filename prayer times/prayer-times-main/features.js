@@ -118,7 +118,61 @@
     });
     window.addEventListener('prayer-times-location-updated',render);render();
   }
-  function init(){tracker();tasbih();qibla()}
+
+  const FOCUS_KEY='pt_focus_sessions_v1';
+  function focus(){
+    const root=$('focus-tools');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+    const today=dateKey();let history=read(FOCUS_KEY,{days:{},active:null});
+    history.days ||= {};
+    let duration=25*60,remaining=duration,deadline=0,timer=null,running=false;
+    const todayCount=()=>history.days[today]?.count||0;
+    const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    const save=()=>write(FOCUS_KEY,history);
+    const render=()=>{
+      const pct=duration?Math.max(0,Math.min(100,(duration-remaining)/duration*100)):0;
+      root.innerHTML=`<section class="focus-card">
+        <div class="focus-top"><span class="tracker-eyebrow">DEEP WORK · YOUR PACE</span><span class="focus-session-pill">${todayCount()} completed today</span></div>
+        <div class="focus-clock" id="focus-clock">${fmt(remaining)}</div>
+        <p class="focus-status" id="focus-status">${running?'Stay with one task.': 'Choose a session and begin when ready.'}</p>
+        <div class="focus-progress"><span style="width:${pct}%"></span></div>
+        <div class="focus-presets">${[[5,'5 min'],[15,'15 min'],[25,'25 min'],[45,'45 min'],[60,'60 min']].map(([n,l])=>`<button type="button" data-focus-min="${n}" class="${duration===n*60?'is-selected':''}" ${running?'disabled':''}>${l}</button>`).join('')}</div>
+        <div class="focus-actions"><button type="button" id="focus-start" class="feature-primary-button">${running?'Pause':'Start focus'}</button><button type="button" id="focus-reset" class="focus-secondary-button">Reset</button></div>
+        <div class="focus-bottom"><span>Sessions today</span><b>${todayCount()}</b><span>Total focus minutes</span><b>${history.days[today]?.minutes||0}</b></div>
+        <p class="feature-note">Keep this page open for the most reliable completion sound. The timer recalculates from the end time when you return from another tab.</p>
+      </section>`;
+    };
+    const tick=()=>{
+      if(!running)return;
+      remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+      const clock=$('focus-clock'),bar=root.querySelector('.focus-progress span');
+      if(clock)clock.textContent=fmt(remaining);
+      if(bar)bar.style.width=Math.max(0,Math.min(100,(duration-remaining)/duration*100))+'%';
+      if(remaining<=0)complete();
+    };
+    const complete=()=>{
+      clearInterval(timer);timer=null;running=false;remaining=0;
+      history.days[today] ||= {count:0,minutes:0};history.days[today].count++;history.days[today].minutes+=Math.round(duration/60);save();
+      if(window.prayerTimesApp?._audioCtx?.state==='suspended')window.prayerTimesApp._audioCtx.resume().catch(()=>{});
+      if(window.prayerTimesApp?._playNotifSound)window.prayerTimesApp._playNotifSound();
+      else if(navigator.vibrate)navigator.vibrate([80,50,80]);
+      render();
+      const status=$('focus-status');if(status)status.textContent='Session complete. Take a short, intentional break.';
+      if('Notification'in window&&Notification.permission==='granted')try{new Notification('Focus session complete',{body:'Your focus block is finished. Take a short break.'})}catch(_){}
+    };
+    root.addEventListener('click',e=>{
+      const preset=e.target.closest('[data-focus-min]');
+      if(preset&&!running){duration=Number(preset.dataset.focusMin)*60;remaining=duration;render();return;}
+      if(e.target.closest('#focus-start')){
+        if(running){running=false;clearInterval(timer);timer=null;remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));render();}
+        else{running=true;deadline=Date.now()+remaining*1000;const app=window.prayerTimesApp;if(app?._audioCtx?.state==='suspended')app._audioCtx.resume().catch(()=>{});render();timer=setInterval(tick,250);}
+        return;
+      }
+      if(e.target.closest('#focus-reset')){running=false;clearInterval(timer);timer=null;remaining=duration;render();}
+    });
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+    render();
+  }
+  function init(){tracker();tasbih();qibla();focus()}
   // Pages are created dynamically by the inline app bootstrap. Initialize again
   // after that build completes so the feature roots always exist before rendering.
   document.addEventListener('prayer-times-pages-built',init);
