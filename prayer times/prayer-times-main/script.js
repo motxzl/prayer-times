@@ -99,6 +99,7 @@ class IslamTimes {
         this.loc = null;         // { lat, lng, city, country }
         this.locationMode = localStorage.getItem('it_location_mode') || 'auto';
         this.times = null;       // raw prayer times from API
+        this.prayerTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
         this.next = null;        // { name, time, diff (ms) }
         this.qibla = 0;          // bearing to Kaaba in degrees
         this.heading = 0;        // device compass heading
@@ -250,9 +251,11 @@ class IslamTimes {
                 const d = await r.json();
                 if (d.code !== 200 || !d.data || !d.data.timings) throw new Error(d.status || 'API error');
                 this.times = d.data.timings;
+                this.prayerTimezone = d.data.meta?.timezone || this.prayerTimezone;
+                this._setEl('countdown-location', this.loc?.city || 'Local time');
                 try {
                     localStorage.setItem(cacheKey, JSON.stringify({
-                        times: d.data.timings, date: d.data.date, method: this.s.method, school: this.s.school,
+                        times: d.data.timings, date: d.data.date, timezone: d.data.meta?.timezone || this.prayerTimezone, method: this.s.method, school: this.s.school,
                         city: this.loc.city, country: this.loc.country, lat: this.loc.lat, lng: this.loc.lng, savedAt: Date.now()
                     }));
                 } catch (_) {}
@@ -275,6 +278,8 @@ class IslamTimes {
             const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
             if (c && c.times && c.method === this.s.method && String(c.school ?? '0') === String(this.s.school) && c.city === this.loc.city && c.country === this.loc.country && c.lat === this.loc.lat && c.lng === this.loc.lng) {
                 this.times = c.times;
+                this.prayerTimezone = c.timezone || this.prayerTimezone;
+                this._setEl('countdown-location', this.loc?.city || 'Local time');
                 this._updateDates(c.date);
                 this._renderTimes();
                 this._calcNext();
@@ -334,34 +339,49 @@ class IslamTimes {
     // ─────────────────────────────────────────────
     // NEXT PRAYER CALCULATION
     // ─────────────────────────────────────────────
+    _zonedParts(date = new Date()) {
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: this.prayerTimezone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' }).formatToParts(date);
+        const out = {};
+        for (const p of parts) if (p.type !== 'literal') out[p.type] = Number(p.value);
+        return out;
+    }
+
+    _zonedTimeToDate(year, month, day, hour, minute) {
+        const desired = Date.UTC(year, month - 1, day, hour, minute, 0);
+        let guess = desired;
+        for (let i = 0; i < 3; i++) {
+            const p = this._zonedParts(new Date(guess));
+            const represented = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+            guess += desired - represented;
+        }
+        return new Date(guess);
+    }
+
     _calcNext() {
         if (!this.times) return;
         const now = new Date();
-        const nowMs = now.getTime();
-
+        const local = this._zonedParts(now);
+        const todayStart = Date.UTC(local.year, local.month - 1, local.day);
         let best = null;
-        let bestDiff = Infinity;
-
         for (const name of MAIN_PRAYERS) {
             const raw = this.times[name];
             if (!raw) continue;
-            const [h, m] = raw.split(':').map(Number);
-            const pDate = new Date(now);
-            pDate.setHours(h, m, 0, 0);
-            let diff = pDate - nowMs;
-            if (diff <= 0) diff += 86400000; // tomorrow
-            if (diff < bestDiff) {
-                bestDiff = diff;
-                best = { name, time: raw, diff };
+            const [h, m] = raw.replace(/\s+\(.*\)/,'').split(':').map(Number);
+            let target = this._zonedTimeToDate(local.year, local.month, local.day, h, m);
+            if (target.getTime() <= now.getTime()) {
+                const tomorrow = new Date(todayStart + 86400000);
+                target = this._zonedTimeToDate(tomorrow.getUTCFullYear(), tomorrow.getUTCMonth()+1, tomorrow.getUTCDate(), h, m);
             }
+            const diff = target.getTime() - now.getTime();
+            if (!best || diff < best.diff) best = { name, time: raw, diff, timestamp: target.getTime() };
         }
-
         if (best) {
             this.next = best;
             this._setEl('next-name', best.name);
             this._setEl('next-arabic', ARABIC[best.name] || '');
             this._setEl('next-time', this._fmt(best.time));
             this._highlightCurrent();
+            this._updateDayCycle(now);
         }
     }
 
@@ -377,26 +397,53 @@ class IslamTimes {
     _tickCountdown() {
         if (!this.next) return;
         const now = new Date();
-        const [h, m] = this.next.time.split(':').map(Number);
-        const target = new Date();
-        target.setHours(h, m, 0, 0);
-        let diff = target - now;
+        let diff = (this.next.timestamp || now.getTime()) - now.getTime();
         if (diff <= 0) {
-            diff += 86400000;
-            // Recalculate next prayer at boundary
             this._calcNext();
+            diff = (this.next?.timestamp || now.getTime()) - now.getTime();
         }
-
+        diff = Math.max(0, diff);
         const hrs = Math.floor(diff / 3600000);
         const mins = Math.floor((diff % 3600000) / 60000);
         const secs = Math.floor((diff % 60000) / 1000);
-        const countdown = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-        this._setEl('cd-h', String(hrs).padStart(2, '0'));
-        this._setEl('cd-m', String(mins).padStart(2, '0'));
-        this._setEl('cd-s', String(secs).padStart(2, '0'));
-        this._setEl('countdown', countdown);
+        const units = document.querySelectorAll('#countdown [data-countdown-unit]');
+        if (units.length) {
+            const values = {hours:hrs,minutes:mins,seconds:secs};
+            units.forEach(el => { const key = el.dataset.countdownUnit; el.textContent = String(values[key] ?? 0).padStart(2,'0'); });
+        } else this._setEl('countdown', `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`);
+        this._updateDayCycle(now);
         this._updateMobileReminder(now);
+    }
+
+    _updateDayCycle(now = new Date()) {
+        if (!this.times) return;
+        const toMinutes = key => {
+            const raw = this.times[key];
+            if (!raw) return null;
+            const m = raw.replace(/\s+\(.*\)/,'').match(/^(\d{1,2}):(\d{2})/);
+            return m ? Number(m[1])*60 + Number(m[2]) : null;
+        };
+        const sunrise = toMinutes('Sunrise'), sunset = toMinutes('Maghrib');
+        if (sunrise === null || sunset === null) return;
+        const p = this._zonedParts(now), minute = p.hour*60+p.minute;
+        const span = Math.max(1,sunset-sunrise);
+        const isDay = minute >= sunrise && minute < sunset;
+        const progress = isDay ? Math.max(0,Math.min(100,(minute-sunrise)/span*100)) : (minute >= sunset ? 100 : 0);
+        let phase = 'night', label = 'Nighttime', symbol = '☾';
+        if (minute >= sunrise && minute < sunrise+45) {phase='morning';label='Morning';symbol='☀';}
+        else if (isDay && minute < sunset-45) {phase='day';label='Daytime';symbol='☀';}
+        else if (isDay) {phase='sunset';label='Sunset';symbol='◒';}
+        else if (minute >= sunset || minute < sunrise) {phase='night';label='Nighttime';symbol='☾';}
+        const card=document.getElementById('countdown-section');
+        if(card)card.dataset.dayPhase=phase;
+        const cycle=document.getElementById('day-cycle');
+        if(cycle)cycle.dataset.cycle=isDay?'day':'night';
+        this._setEl('day-cycle-label',label);
+        this._setEl('day-cycle-detail',`Sunrise ${this._fmt(this.times.Sunrise)} · Sunset ${this._fmt(this.times.Maghrib)}`);
+        const fill=document.getElementById('day-cycle-fill');
+        if(fill)fill.style.width=`${progress}%`;
+        this._setEl('day-cycle-sun',symbol);
+        this._setEl('cycle-visual',symbol);
     }
 
     // ─────────────────────────────────────────────
