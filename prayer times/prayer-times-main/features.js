@@ -64,12 +64,12 @@
   }
   function qibla(){
     const root=$('qibla-tools');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-    let bearing=0,heading=null,listening=false,timeout=null,statusMessage='Bearing calculated from your location';
+    let bearing=NaN,heading=null,listening=false,timeout=null,statusMessage='True-north bearing calculated from your location';
     const app=()=>window.prayerTimesApp;
     const button=$('qibla-enable'),status=$('qibla-sensor-status');
     const direction=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(((b%360)+360)%360/45)%8];
     const setStatus=message=>{statusMessage=message;if(status)status.textContent=message;};
-    const render=()=>{const a=app();if(typeof a?.qibla==='number')bearing=a.qibla;const loc=a?.loc;const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle');if(d)d.textContent=Math.round(bearing)+'°';if(di)di.textContent=direction(bearing)+' · اتجاه القبلة';if(city)city.textContent=loc?[loc.city,loc.country].filter(Boolean).join(', '):'Set your location on Home';if(needle)needle.style.transform='rotate('+(bearing-(heading??0))+'deg)';if(status)status.textContent=statusMessage;};
+    const render=()=>{const loc=app()?.loc;const lat=Number(loc?.lat),lng=Number(loc?.lng);if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180){const rad=v=>v*Math.PI/180,phi=rad(lat),phiK=rad(21.4225),delta=rad(39.8262-lng),y=Math.sin(delta)*Math.cos(phiK),x=Math.cos(phi)*Math.sin(phiK)-Math.sin(phi)*Math.cos(phiK)*Math.cos(delta);bearing=((Math.atan2(y,x)*180/Math.PI)%360+360)%360;}const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle'),readout=$('qibla-heading-readout');if(d)d.textContent=Number.isFinite(bearing)?Math.round(bearing)+'°':'—°';if(di)di.textContent=Number.isFinite(bearing)?direction(bearing)+' · Qibla from true north':'Location needed';if(city)city.textContent=loc?[loc.city,loc.country].filter(Boolean).join(', '):'Set your location on Home';if(needle)needle.style.transform='rotate('+(Number.isFinite(bearing)?bearing-(heading??0):0)+'deg)';if(readout)readout.textContent=heading===null?'North-up reference':'Device heading '+Math.round(heading)+'°';if(status)status.textContent=statusMessage;};
     let hasAbsoluteHeading=false;
     const onOrientation=e=>{
       let h=null,absolute=false;
