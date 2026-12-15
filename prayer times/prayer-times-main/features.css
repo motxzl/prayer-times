@@ -150,7 +150,7 @@ body.light .feature-prayer-row{background:rgba(72,111,148,.045)!important}
 
 /* Degree bearings and distinctive Kaaba destination marker */
 .qibla-degree-label{position:absolute;z-index:2;transform:translate(-50%,-50%);font:700 9px/1 "IBM Plex Mono",monospace;color:var(--pt-muted-ink);opacity:.9}
-.qibla-deg-0{top:5%;left:50%}.qibla-deg-45{top:18%;left:82%}.qibla-deg-90{top:50%;left:95%}.qibla-deg-135{top:82%;left:82%}.qibla-deg-180{top:95%;left:50%}.qibla-deg-225{top:82%;left:18%}.qibla-deg-270{top:50%;left:5%}.qibla-deg-315{top:18%;left:18%}
+.qibla-deg-0{top:20%;left:50%}.qibla-deg-45{top:28%;left:72%}.qibla-deg-90{top:50%;left:80%}.qibla-deg-135{top:72%;left:72%}.qibla-deg-180{top:80%;left:50%}.qibla-deg-225{top:72%;left:28%}.qibla-deg-270{top:50%;left:20%}.qibla-deg-315{top:28%;left:28%}
 .qibla-needle{height:76%;width:38px}
 .qibla-kaaba-marker{position:absolute;top:-7px;left:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:6;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .qibla-kaaba-cube{width:25px;height:23px;position:relative;display:block;background:linear-gradient(155deg,#252525 0 58%,#080808 59%);border:1px solid #d7b76c;border-radius:3px;box-shadow:inset 0 5px 0 #d7b76c,inset 0 8px 0 #111}
