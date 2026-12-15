@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b20"/><stop offset=".55" stop-color="#103d36"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#70c7a4" stop-opacity=".32"/><stop offset="1" stop-color="#70c7a4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3f7f7"/><stop offset="1" stop-color="#8db9ae"/></linearGradient>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#d6eee5" stroke-opacity=".055"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="1010" cy="110" r="350" fill="url(#glow)"/><circle cx="1000" cy="150" r="95" fill="none" stroke="#b5d9cb" stroke-opacity=".12"/>
+<g transform="translate(790 90)" opacity=".98">
+ <path d="M40 430V205C40 93 131 2 243 2s203 91 203 203v225" fill="none" stroke="url(#silver)" stroke-width="13" stroke-linecap="round"/>
+ <path d="M112 430V218c0-72 59-131 131-131s131 59 131 131v212" fill="none" stroke="#d7e9e2" stroke-opacity=".45" stroke-width="4"/>
+ <path d="M243 42c-37 0-67 30-67 67 0 27 15 51 37 62-8-14-12-29-12-45 0-43 33-80 76-86-10-5-22-8-34-8Z" fill="#e7f3ed"/>
+ <path d="M243 275v155M165 430h156" stroke="#e7f3ed" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="335" cy="52" r="5" fill="#dcefe6"/><circle cx="390" cy="120" r="3" fill="#dcefe6"/><circle cx="80" cy="96" r="4" fill="#dcefe6"/>
+</g>
+<g transform="translate(92 112)">
+ <rect x="0" y="0" width="78" height="78" rx="22" fill="#eaf4ef" fill-opacity=".10" stroke="#d8eee4" stroke-opacity=".35"/>
+ <path d="M19 60V39c0-12 9-21 20-21s20 9 20 21v21M30 60V42c0-5 4-9 9-9s9 4 9 9v18" fill="none" stroke="#e7f3ed" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M39 11c-6 0-10 4-10 10 0 4 2 7 5 9-1-3-2-5-2-7 0-6 5-11 11-12-1 0-2 0-4 0Z" fill="#e7f3ed"/>
+ <text x="100" y="34" fill="#d9eee5" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3">PRAYERTIMES</text>
+ <text x="0" y="174" fill="#f5faf7" font-family="Arial,sans-serif" font-size="64" font-weight="700">Every prayer,</text>
+ <text x="0" y="246" fill="#f5faf7" font-family="Arial,sans-serif" font-size="64" font-weight="700">right on time.</text>
+ <text x="2" y="306" fill="#c2d9d0" font-family="Arial,sans-serif" font-size="25">Prayer times · Qibla · Reminders · Daily worship</text>
+ <path d="M0 360H420" stroke="#b9d9cd" stroke-opacity=".3"/>
+ <text x="0" y="404" fill="#a8c9bd" font-family="Arial,sans-serif" font-size="19" letter-spacing="2">A CALMER WAY TO STAY CONNECTED</text>
+</g></svg>
