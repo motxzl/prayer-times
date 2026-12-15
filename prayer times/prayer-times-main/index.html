@@ -22,7 +22,7 @@
     <!-- Custom Styles (all local, no external hosts) -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="redesign.css?v=10">
+<link rel="stylesheet" href="redesign.css?v=11">
 <link rel="stylesheet" href="features.css">
 <link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,13 +80,11 @@
                         <i>:</i>
                         <span class="pt-time-unit"><b data-countdown-unit="seconds">00</b><small>SECONDS</small></span>
                     </div>
-                    <div class="pt-day-cycle" id="day-cycle" data-cycle="night">
-                        <div class="pt-day-cycle-top"><span id="day-cycle-label">Nighttime</span><span id="day-cycle-detail">Sunrise — · Sunset —</span></div>
-                        <div class="pt-day-cycle-track"><span id="day-cycle-fill"></span><i id="day-cycle-sun">☾</i></div>
-                        <div class="pt-day-cycle-ends"><span>Sunrise</span><span>Sunset</span></div>
-                    </div>
+                    <div class="pt-cycle-pill" id="day-cycle" data-cycle="night"><span id="cycle-visual" aria-hidden="true">☾</span><span id="day-cycle-label">Nighttime</span></div>
                 </div>
-                <div class="pt-countdown-art" aria-hidden="true"><div class="pt-orbit"></div><div class="pt-horizon"></div><div class="pt-sun-moon" id="cycle-visual">☾</div><div class="pt-stars"><i>✦</i><i>·</i><i>✧</i></div></div>
+                <div class="pt-sky-visual" id="sky-visual" data-phase="night" aria-hidden="true">
+                    <div class="pt-sky-glow"></div><div class="pt-sky-disc" id="sky-disc">☾</div><div class="pt-sky-star pt-sky-star-one">✦</div><div class="pt-sky-star pt-sky-star-two">✧</div><div class="pt-sky-cloud"></div>
+                </div>
             </section>
         </header>
 
@@ -980,7 +978,7 @@
     </script>
 
     <!-- JavaScript -->
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
     <script src="motion.js"></script>
     <script src="features.js?v=2"></script>
 </body>
