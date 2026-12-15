@@ -35,7 +35,7 @@
       <div class="feature-prayer-list">${prayers.map(([k,a,ic])=>`<button type="button" class="feature-prayer-row ${log[today][k]?'is-done':''}" data-prayer="${k}" aria-pressed="${!!log[today][k]}"><span class="feature-prayer-mark">${log[today][k]?'✓':'○'}</span><span class="feature-prayer-name"><b>${k}</b><small>${a}</small></span><em>${log[today][k]?'Completed':'Mark as completed'}</em></button>`).join('')}</div></section>
       <p class="feature-note tracker-privacy"><span>◈</span> Your prayer log stays on this device. You can update any entry at any time.</p>`;
     };
-    root.addEventListener('click',e=>{const b=e.target.closest('[data-prayer]');if(!b)return;const k=b.dataset.prayer;const wasDone=!!log[today][k];log[today][k]=!wasDone;write(LOG_KEY,log);if(!wasDone&&count(today)===5){celebrate('salah');if(localStorage.getItem('pt_completion-vibration')==='true'&&navigator.vibrate)navigator.vibrate(35)};render()});
+    root.addEventListener('click',e=>{const b=e.target.closest('[data-prayer]');if(!b)return;const k=b.dataset.prayer;const wasDone=!!log[today][k];log[today][k]=!wasDone;write(LOG_KEY,log);if(!wasDone){celebrate('salah');if(localStorage.getItem('pt_completion-vibration')==='true'&&navigator.vibrate)navigator.vibrate(35)};render()});
     render();
   }
   function tasbih(){
