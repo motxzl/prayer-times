@@ -24,6 +24,25 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="redesign.css?v=11">
 <link rel="stylesheet" href="features.css">
+<style id="pt-countdown-theme-fix">
+:root{--pt-sky-tint:color-mix(in srgb,var(--pt-accent) 24%,transparent)}
+#countdown-section.pt-next-prayer-card{background:radial-gradient(ellipse at 78% 12%,var(--pt-sky-tint),transparent 46%),linear-gradient(128deg,var(--pt-panel),var(--pt-card) 58%,var(--pt-page-2))!important;color:var(--pt-ink)!important;border-color:var(--pt-line)!important}
+#countdown-section[data-day-phase="morning"],#countdown-section[data-day-phase="day"],#countdown-section[data-day-phase="sunset"],#countdown-section[data-day-phase="night"]{background:radial-gradient(ellipse at 78% 12%,var(--pt-sky-tint),transparent 46%),linear-gradient(128deg,var(--pt-panel),var(--pt-card) 58%,var(--pt-page-2))!important}
+.pt-sky-visual{color:var(--pt-accent)!important;isolation:isolate}
+.pt-sky-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 28px color-mix(in srgb,var(--pt-accent) 18%,transparent))}
+.pt-scene-sun,.pt-scene-moon{filter:drop-shadow(0 0 18px currentColor);transition:opacity .55s ease,transform .55s ease;transform-origin:center}
+.pt-scene-sun{opacity:0;transform:translateY(12px) scale(.88)}.pt-scene-moon{opacity:1;transform:translateY(0) scale(1)}
+.pt-scene-stars{opacity:.7;transition:opacity .4s ease}
+#sky-visual[data-phase="morning"] .pt-scene-sun,#sky-visual[data-phase="day"] .pt-scene-sun,#sky-visual[data-phase="sunset"] .pt-scene-sun{opacity:1;transform:translateY(0) scale(1)}
+#sky-visual[data-phase="morning"] .pt-scene-moon,#sky-visual[data-phase="day"] .pt-scene-moon,#sky-visual[data-phase="sunset"] .pt-scene-moon{opacity:0;transform:translateY(-10px) scale(.8)}
+#sky-visual[data-phase="morning"] .pt-scene-stars,#sky-visual[data-phase="day"] .pt-scene-stars{opacity:0}
+#sky-visual[data-phase="sunset"] .pt-scene-stars{opacity:.22}
+#cycle-visual{display:inline-block;width:15px;height:15px;position:relative;border-radius:50%;background:var(--pt-accent);box-shadow:0 0 13px color-mix(in srgb,var(--pt-accent) 48%,transparent)}
+#day-cycle[data-cycle="night"] #cycle-visual{background:transparent;box-shadow:inset -5px -2px 0 0 var(--pt-accent)}
+#day-cycle[data-cycle="day"] #cycle-visual{background:var(--pt-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--pt-accent) 14%,transparent),0 0 14px color-mix(in srgb,var(--pt-accent) 45%,transparent)}
+@media(max-width:680px){#countdown-section .pt-sky-visual{width:138px!important;height:130px!important;opacity:.85!important}}
+@media(prefers-reduced-motion:reduce){.pt-scene-sun,.pt-scene-moon,.pt-scene-stars{transition:none}}
+</style>
 <link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,10 +99,19 @@
                         <i>:</i>
                         <span class="pt-time-unit"><b data-countdown-unit="seconds">00</b><small>SECONDS</small></span>
                     </div>
-                    <div class="pt-cycle-pill" id="day-cycle" data-cycle="night"><span id="cycle-visual" aria-hidden="true">☾</span><span id="day-cycle-label">Nighttime</span></div>
+                    <div class="pt-cycle-pill" id="day-cycle" data-cycle="night"><span id="cycle-visual" aria-hidden="true"></span><span id="day-cycle-label">Night</span></div>
                 </div>
                 <div class="pt-sky-visual" id="sky-visual" data-phase="night" aria-hidden="true">
-                    <div class="pt-sky-glow"></div><div class="pt-sky-disc" id="sky-disc">☾</div><div class="pt-sky-star pt-sky-star-one">✦</div><div class="pt-sky-star pt-sky-star-two">✧</div><div class="pt-sky-cloud"></div>
+                    <div class="pt-sky-glow"></div>
+                    <svg class="pt-sky-art" viewBox="0 0 420 300" role="presentation">
+                        <defs><linearGradient id="pt-horizon-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".20"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient><mask id="pt-moon-cut"><rect width="420" height="300" fill="white"/><circle cx="270" cy="88" r="35" fill="black"/><circle cx="286" cy="73" r="35" fill="white"/></mask></defs>
+                        <g class="pt-scene-stars" fill="currentColor"><circle cx="70" cy="72" r="2"/><circle cx="122" cy="42" r="1.5"/><circle cx="338" cy="55" r="2"/><circle cx="365" cy="118" r="1.4"/><circle cx="205" cy="28" r="1.3"/></g>
+                        <circle class="pt-scene-sun" cx="285" cy="91" r="34" fill="currentColor"/>
+                        <circle class="pt-scene-moon" cx="270" cy="88" r="35" fill="currentColor" mask="url(#pt-moon-cut)"/>
+                        <path d="M0 214 C72 178 112 190 170 211 S278 242 420 184 V300 H0Z" fill="url(#pt-horizon-fill)"/>
+                        <path d="M0 240 C90 208 135 228 206 244 S330 256 420 222" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.5"/>
+                        <path d="M0 270 C85 248 140 260 210 270 S335 283 420 255" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/>
+                    </svg>
                 </div>
             </section>
         </header>
@@ -978,7 +1006,7 @@
     </script>
 
     <!-- JavaScript -->
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
     <script src="motion.js"></script>
     <script src="features.js?v=2"></script>
 </body>
