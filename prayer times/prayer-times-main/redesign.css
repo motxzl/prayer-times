@@ -1352,3 +1352,37 @@ body[data-theme] .side-menu-link.is-active{background:color-mix(in srgb,var(--pt
  .side-menu-link{min-height:39px!important;height:39px!important}
  .side-menu-location{padding-top:8px!important}
 }
+
+
+
+/* Final override uses the actual drawer ID to beat older #side-menu rules. */
+#side-menu.side-menu-panel{
+ width:min(290px,76vw)!important;
+ max-width:76vw!important;
+ padding:calc(env(safe-area-inset-top,0px) + 12px) 15px calc(env(safe-area-inset-bottom,0px) + 12px)!important;
+ gap:0!important;
+}
+#side-menu .side-menu-heading{padding:0 0 10px!important;gap:8px!important}
+#side-menu .side-menu-brand{gap:9px!important}
+#side-menu .side-menu-brand-icon{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:10px!important}
+#side-menu .side-menu-app-logo{width:30px!important;height:30px!important}
+#side-menu .side-menu-brand strong{font-size:14px!important}
+#side-menu .side-menu-brand small{font-size:8px!important}
+#side-menu .side-menu-close{width:32px!important;height:32px!important;flex-basis:32px!important}
+#side-menu .side-menu-label{margin:13px 0 6px!important;font-size:8px!important}
+#side-menu .side-menu-links{gap:2px!important;max-height:calc(100dvh - 205px)!important}
+#side-menu .side-menu-link{min-height:40px!important;height:40px!important;padding:0 9px!important;gap:9px!important;border-radius:9px!important;font-size:12px!important}
+#side-menu .side-menu-link svg{width:17px!important;height:17px!important;flex-basis:17px!important}
+#side-menu .side-menu-location{margin-top:auto!important;padding:9px 0 0!important;font-size:9px!important}
+#side-menu .side-menu-location svg{width:14px!important;height:14px!important;flex-basis:14px!important}
+@media(min-width:761px){
+ #side-menu.side-menu-panel{width:min(310px,34vw)!important;max-width:34vw!important;padding:18px 17px!important}
+ #side-menu .side-menu-links{max-height:calc(100dvh - 220px)!important}
+}
+@media(max-height:650px){
+ #side-menu.side-menu-panel{padding-top:calc(env(safe-area-inset-top,0px) + 7px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important}
+ #side-menu .side-menu-heading{padding-bottom:7px!important}
+ #side-menu .side-menu-label{margin:9px 0 4px!important}
+ #side-menu .side-menu-link{height:36px!important;min-height:36px!important}
+ #side-menu .side-menu-links{max-height:calc(100dvh - 165px)!important}
+}
