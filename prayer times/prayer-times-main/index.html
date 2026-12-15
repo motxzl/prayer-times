@@ -22,7 +22,7 @@
     <!-- Custom Styles (all local, no external hosts) -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="redesign.css?v=9">
+<link rel="stylesheet" href="redesign.css?v=10">
 <link rel="stylesheet" href="features.css">
 <link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,20 +67,27 @@
             </div>
 
             <!-- Next Prayer Countdown -->
-            <div id="countdown-section" class="scroll-mt-24 bg-gradient-to-r from-islamic-green/10 via-emerald-600/10 to-teal-500/10 backdrop-blur-xl rounded-3xl p-8 mb-6 border border-islamic-green/20 shadow-2xl animate-fade-in">
-                <div class="text-center">
-                    <div class="flex items-center justify-center mb-4">
-                        <i class="fas fa-clock text-islamic-green text-2xl mr-3"></i>
-                        <h3 class="text-2xl font-bold font-arabic">Next Prayer</h3>
+            <section id="countdown-section" class="pt-next-prayer-card" aria-label="Next prayer countdown">
+                <div class="pt-countdown-content">
+                    <div class="pt-countdown-kicker"><span class="pt-live-dot"></span><span>UP NEXT</span><span class="pt-countdown-location" id="countdown-location"></span></div>
+                    <p id="next-prayer-name" class="pt-next-prayer-name">Loading prayer…</p>
+                    <p id="next-prayer-time" class="pt-next-prayer-time">Time loading…</p>
+                    <div class="pt-countdown-label">TIME REMAINING</div>
+                    <div id="countdown" class="pt-countdown-units" role="timer" aria-live="off">
+                        <span class="pt-time-unit"><b data-countdown-unit="hours">00</b><small>HOURS</small></span>
+                        <i>:</i>
+                        <span class="pt-time-unit"><b data-countdown-unit="minutes">00</b><small>MINUTES</small></span>
+                        <i>:</i>
+                        <span class="pt-time-unit"><b data-countdown-unit="seconds">00</b><small>SECONDS</small></span>
                     </div>
-                    <p class="text-3xl md:text-4xl font-bold text-islamic-green mb-4 font-arabic" id="next-prayer-name">Loading...</p>
-                    <p class="text-5xl md:text-7xl font-mono font-bold mb-6 text-white drop-shadow-lg" id="countdown">00:00:00</p>
-                    <div class="flex items-center justify-center">
-                        <i class="fas fa-calendar-alt text-slate-400 mr-2"></i>
-                        <p class="text-slate-300 text-lg font-arabic" id="next-prayer-time">Time loading...</p>
+                    <div class="pt-day-cycle" id="day-cycle" data-cycle="night">
+                        <div class="pt-day-cycle-top"><span id="day-cycle-label">Nighttime</span><span id="day-cycle-detail">Sunrise — · Sunset —</span></div>
+                        <div class="pt-day-cycle-track"><span id="day-cycle-fill"></span><i id="day-cycle-sun">☾</i></div>
+                        <div class="pt-day-cycle-ends"><span>Sunrise</span><span>Sunset</span></div>
                     </div>
                 </div>
-            </div>
+                <div class="pt-countdown-art" aria-hidden="true"><div class="pt-orbit"></div><div class="pt-horizon"></div><div class="pt-sun-moon" id="cycle-visual">☾</div><div class="pt-stars"><i>✦</i><i>·</i><i>✧</i></div></div>
+            </section>
         </header>
 
         <!-- Date Display -->
@@ -955,7 +962,7 @@
     </script>
 
     <!-- JavaScript -->
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
     <script src="motion.js"></script>
     <script src="features.js?v=2"></script>
 </body>
