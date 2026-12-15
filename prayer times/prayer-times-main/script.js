@@ -690,8 +690,8 @@ class IslamTimes {
 
         const payload = {
             body,
-            icon: 'icons/icon-192.png',
-            badge: 'icons/icon-192.png',
+            icon: 'icons/app-icon.svg?v=5',
+            badge: 'icons/notification-badge.svg?v=1',
             tag: 'prayer-test-notification',
             silent: !this.s.notifSound
         };
@@ -831,8 +831,8 @@ class IslamTimes {
                         const shouldPlaySound = this.s.notifSound;
                         const payload = {
                             body: `${this.s.notifOffset} minutes until ${name} prayer (${this._fmt(raw)})`,
-                            icon: 'icons/icon-192.png',
-                            badge: 'icons/icon-192.png',
+                            icon: 'icons/app-icon.svg?v=5',
+                            badge: 'icons/notification-badge.svg?v=1',
                             tag: `prayer-${name.toLowerCase()}-${this.s.notifOffset}`,
                             silent: !shouldPlaySound
                         };
@@ -887,7 +887,7 @@ class IslamTimes {
         const loc = this.loc ? `${this.loc.city}, ${this.loc.country}` : 'Cairo, Egypt';
         const lines = MAIN_PRAYERS.map(p => `${p}: ${this._fmt(this.times[p])}`).join('\n');
         const shareUrl = window.location.href.split('#')[0];
-        const text = `🕌 Prayer Times — ${loc}\n\n${lines}\n\n${shareUrl}`;
+        const text = `PrayerTimes — ${loc}\n\n${lines}\n\n${shareUrl}`;
 
         if (navigator.share) {
             navigator.share({ title: 'Prayer Times', text, url: shareUrl }).catch(() => {});
