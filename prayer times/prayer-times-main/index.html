@@ -768,6 +768,7 @@
                 fragment.appendChild(page);
             });
             main.replaceChildren(fragment);
+            document.dispatchEvent(new Event('prayer-times-pages-built'));
             document.body.classList.remove('pb-24');
             const bottomNav = document.getElementById('bottom-nav-shell');
             if (bottomNav) bottomNav.remove();
