@@ -69,7 +69,7 @@
     const button=$('qibla-enable'),status=$('qibla-sensor-status');
     const direction=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(((b%360)+360)%360/45)%8];
     const setStatus=message=>{statusMessage=message;if(status)status.textContent=message;};
-    const render=()=>{const loc=app()?.loc;const lat=Number(loc?.lat),lng=Number(loc?.lng);if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180){const rad=v=>v*Math.PI/180,phi=rad(lat),phiK=rad(21.4225),delta=rad(39.8262-lng),y=Math.sin(delta)*Math.cos(phiK),x=Math.cos(phi)*Math.sin(phiK)-Math.sin(phi)*Math.cos(phiK)*Math.cos(delta);bearing=((Math.atan2(y,x)*180/Math.PI)%360+360)%360;}const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle'),readout=$('qibla-heading-readout');if(d)d.textContent=Number.isFinite(bearing)?Math.round(bearing)+'°':'—°';if(di)di.textContent=Number.isFinite(bearing)?direction(bearing)+' · Qibla from true north':'Location needed';if(city)city.textContent=loc?[loc.city,loc.country].filter(Boolean).join(', '):'Set your location on Home';if(needle)needle.style.transform='rotate('+(Number.isFinite(bearing)?bearing-(heading??0):0)+'deg)';if(readout)readout.textContent=heading===null?'North-up reference':'Device heading '+Math.round(heading)+'°';if(status)status.textContent=statusMessage;};
+    const render=()=>{const loc=app()?.loc;const lat=Number(loc?.lat),lng=Number(loc?.lng);if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180){const rad=v=>v*Math.PI/180,phi=rad(lat),phiK=rad(21.4225),delta=rad(39.8262-lng),y=Math.sin(delta)*Math.cos(phiK),x=Math.cos(phi)*Math.sin(phiK)-Math.sin(phi)*Math.cos(phiK)*Math.cos(delta);bearing=((Math.atan2(y,x)*180/Math.PI)%360+360)%360;}const d=$('qibla-degree'),di=$('qibla-direction'),city=$('qibla-location'),needle=$('qibla-needle'),readout=$('qibla-heading-readout');if(d)d.textContent=Number.isFinite(bearing)?Math.round(bearing)+'°':'—°';if(di)di.textContent=Number.isFinite(bearing)?direction(bearing)+' · Qibla from true north':'Location needed';if(city)city.textContent=loc?[loc.city,loc.country].filter(Boolean).join(', '):'Set your location on Home';if(needle)needle.style.transform='rotate('+(Number.isFinite(bearing)?bearing-(heading??0):0)+'deg)';if(readout)readout.textContent=heading===null?'Fixed true-north view · enable live compass to rotate':'Phone heading '+Math.round(heading)+'° · live alignment';if(status)status.textContent=statusMessage;};
     let hasAbsoluteHeading=false;
     const onOrientation=e=>{
       let h=null,absolute=false;
@@ -85,8 +85,8 @@
       if(absolute)hasAbsoluteHeading=true;
       heading=h;listening=true;
       if(timeout){clearTimeout(timeout);timeout=null;}
-      if(button){button.disabled=false;button.textContent='Compass enabled';}
-      setStatus(absolute?'Compass sensor active':'Compass active (fallback sensor; accuracy may vary)');
+      if(button){button.disabled=false;button.textContent='Live compass active';}
+      setStatus(absolute?'Live heading connected · pointer follows your phone':'Sensor connected · heading accuracy may vary');
       render();
     };
     button?.addEventListener('click',async()=>{

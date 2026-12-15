@@ -145,3 +145,16 @@ body.light .feature-prayer-row{background:rgba(72,111,148,.045)!important}
 .qibla-actions{text-align:center}.qibla-actions .feature-primary-button{min-height:43px;padding:10px 19px;border-radius:13px;background:var(--pt-accent);color:var(--pt-accent-ink);box-shadow:0 7px 20px color-mix(in srgb,var(--pt-accent) 18%,transparent)}.qibla-heading-readout{text-align:center;margin-top:12px;color:var(--pt-muted-ink);font:600 10px "IBM Plex Mono",monospace}.qibla-feature-panel .feature-note{text-align:center;margin-top:8px;font-size:11px}.qibla-accuracy-note{max-width:440px;margin:13px auto 0;padding:10px 12px;border-radius:11px;text-align:center;font-size:10px;line-height:1.6;color:var(--pt-muted-ink);background:var(--pt-card);border:1px solid var(--pt-line)}
 @media(max-width:420px){.qibla-feature-panel{padding:16px!important}.qibla-compass{--dial:min(76vw,310px)}.qibla-readout{gap:10px}.qibla-readout>div{padding-left:10px}}
 @media(prefers-reduced-motion:reduce){.qibla-needle{transition:none}}
+
+
+
+/* Degree bearings and distinctive Kaaba destination marker */
+.qibla-degree-label{position:absolute;z-index:2;transform:translate(-50%,-50%);font:700 9px/1 "IBM Plex Mono",monospace;color:var(--pt-muted-ink);opacity:.9}
+.qibla-deg-0{top:5%;left:50%}.qibla-deg-45{top:18%;left:82%}.qibla-deg-90{top:50%;left:95%}.qibla-deg-135{top:82%;left:82%}.qibla-deg-180{top:95%;left:50%}.qibla-deg-225{top:82%;left:18%}.qibla-deg-270{top:50%;left:5%}.qibla-deg-315{top:18%;left:18%}
+.qibla-needle{height:76%;width:38px}
+.qibla-kaaba-marker{position:absolute;top:-7px;left:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:6;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.qibla-kaaba-cube{width:25px;height:23px;position:relative;display:block;background:linear-gradient(155deg,#252525 0 58%,#080808 59%);border:1px solid #d7b76c;border-radius:3px;box-shadow:inset 0 5px 0 #d7b76c,inset 0 8px 0 #111}
+.qibla-kaaba-cube:before{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:#d7b76c}
+.qibla-kaaba-cube:after{content:"";position:absolute;top:10px;left:7px;width:9px;height:11px;border:1px solid #c8a65b;border-bottom:0;border-radius:5px 5px 0 0}
+.qibla-kaaba-cube i{position:absolute;right:-4px;top:2px;width:5px;height:18px;transform:skewY(-28deg);background:#171717;border:1px solid #b99b5c;border-left:0}
+.qibla-kaaba-marker small{font:800 7px/1 "IBM Plex Mono",monospace;letter-spacing:.09em;color:var(--pt-accent);white-space:nowrap;text-shadow:0 1px 3px #000}
