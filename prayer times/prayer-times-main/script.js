@@ -88,6 +88,7 @@ class IslamTimes {
             timeFormat: localStorage.getItem('it_fmt') || '12',
             method: localStorage.getItem('it_method') || '5',
             theme: localStorage.getItem('it_theme') || 'dark',
+            palette: localStorage.getItem('pt_palette') || (localStorage.getItem('it_theme') === 'light' ? 'light' : 'midnight'),
             notifs: localStorage.getItem('it_notifs') === 'true',
             notifOffset: [10, 15, 20, 25].includes(savedNotifOffset) ? savedNotifOffset : 10,
             notifSound: localStorage.getItem('it_notif_sound') !== 'false',
@@ -856,31 +857,29 @@ class IslamTimes {
     // THEME
     // ─────────────────────────────────────────────
     _toggleTheme() {
-        this.s.theme = this.s.theme === 'dark' ? 'light' : 'dark';
+        this.s.theme = this.s.theme === 'light' ? 'dark' : 'light';
+        this.s.palette = this.s.theme === 'light' ? 'light' : 'midnight';
         localStorage.setItem('it_theme', this.s.theme);
+        localStorage.setItem('pt_palette', this.s.palette);
         this._applyTheme();
     }
 
     _applyTheme() {
-        const isLight = this.s.theme === 'light';
+        const palette = this.s.palette || localStorage.getItem('pt_palette') || (this.s.theme === 'light' ? 'light' : 'midnight');
+        this.s.palette = palette;
+        const isLight = palette === 'light' || palette === 'sand';
         document.documentElement.classList.toggle('dark', !isLight);
         document.documentElement.classList.toggle('light', isLight);
         document.body.classList.toggle('dark', !isLight);
         document.body.classList.toggle('light', isLight);
+        document.documentElement.dataset.theme = palette;
+        document.body.dataset.theme = palette;
         document.body.style.colorScheme = isLight ? 'light' : 'dark';
-
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) {
-            themeMeta.setAttribute('content', isLight ? '#edf3f8' : '#101a2a');
-        }
-
-        const track = this._getEl('theme-track');
-        const lbl = this._getEl('theme-lbl');
-        const icon = this._getEl('theme-icon');
-        if (track) track.classList.toggle('on', isLight);
-        if (lbl) lbl.textContent = isLight ? 'Light' : 'Dark';
-        if (icon) { icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon'; }
-
+        const colors = {midnight:'#101a2a',emerald:'#062c25',ocean:'#071f35',violet:'#211638',sand:'#eee4d2',rose:'#301b25',light:'#edf3f8'};
+        if (themeMeta) themeMeta.setAttribute('content', colors[palette] || colors.midnight);
+        const selector = document.getElementById('appearance-theme');
+        if (selector && selector.value !== palette) selector.value = palette;
         const button = this._getEl('theme-btn');
         if (button) {
             const buttonIcon = button.querySelector('i');
@@ -890,12 +889,24 @@ class IslamTimes {
         }
     }
 
+    _applyExtraPreferences() {
+        const palette = this.s.palette || localStorage.getItem('pt_palette') || 'midnight';
+        const selector = document.getElementById('appearance-theme');
+        if (selector) selector.value = palette;
+        ['completion-celebration','completion-vibration','compact-display'].forEach(id => {
+            const control = document.getElementById(id);
+            if (control) control.checked = localStorage.getItem('pt_' + id) === 'true' || (id === 'completion-celebration' && localStorage.getItem('pt_completion-celebration') !== 'false');
+        });
+        document.body.classList.toggle('pt-compact', localStorage.getItem('pt_compact-display') === 'true');
+    }
+
     // ─────────────────────────────────────────────
     // SETTINGS APPLY
     // ─────────────────────────────────────────────
     _applySettings() {
         // Theme
         this._applyTheme();
+        this._applyExtraPreferences();
 
         // Selects
         const methodSel = this._getEl('method-sel');
@@ -1053,6 +1064,20 @@ class IslamTimes {
         this._getEl('notif-btn')?.addEventListener('click', () => this._toggleNotifs());
         this._getEl('share-btn')?.addEventListener('click', () => this._share());
         this._getEl('theme-btn')?.addEventListener('click', () => this._toggleTheme());
+        document.getElementById('appearance-theme')?.addEventListener('change', e => {
+            const palette = e.target.value;
+            this.s.palette = palette;
+            this.s.theme = (palette === 'light' || palette === 'sand') ? 'light' : 'dark';
+            localStorage.setItem('pt_palette', palette);
+            localStorage.setItem('it_theme', this.s.theme);
+            this._applyTheme();
+        });
+        ['completion-celebration','completion-vibration','compact-display'].forEach(id => {
+            document.getElementById(id)?.addEventListener('change', e => {
+                localStorage.setItem('pt_' + id, String(e.target.checked));
+                this._applyExtraPreferences();
+            });
+        });
 
         // Location panel
         this._getEl('loc-btn')?.addEventListener('click', () => this._toggleLocPanel());
