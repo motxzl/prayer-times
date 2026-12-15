@@ -151,7 +151,10 @@ body.light .feature-prayer-row{background:rgba(72,111,148,.045)!important}
 /* Degree bearings and distinctive Kaaba destination marker */
 .qibla-degree-label{position:absolute;z-index:2;transform:translate(-50%,-50%);font:700 9px/1 "IBM Plex Mono",monospace;color:var(--pt-muted-ink);opacity:.9}
 .qibla-deg-0{top:20%;left:50%}.qibla-deg-45{top:28%;left:72%}.qibla-deg-90{top:50%;left:80%}.qibla-deg-135{top:72%;left:72%}.qibla-deg-180{top:80%;left:50%}.qibla-deg-225{top:72%;left:28%}.qibla-deg-270{top:50%;left:20%}.qibla-deg-315{top:28%;left:28%}
-.qibla-needle{height:76%;width:38px}
+.qibla-needle{height:76%;width:38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;transform-origin:50% 50%;pointer-events:none}
+.qibla-needle-north{width:22px;height:55%;flex:0 0 55%;border:0!important;margin:0!important;position:relative;background:linear-gradient(90deg,color-mix(in srgb,var(--pt-accent) 65%,#172638),var(--pt-accent) 48%,color-mix(in srgb,var(--pt-accent) 72%,white));clip-path:polygon(50% 0,100% 39%,66% 39%,66% 100%,34% 100%,34% 39%,0 39%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.qibla-needle-north:after{content:none}
+.qibla-needle-south{width:14px;height:27%;flex:0 0 27%;border:0!important;margin:0!important;background:linear-gradient(90deg,color-mix(in srgb,var(--pt-ink) 48%,var(--pt-muted-ink)),var(--pt-ink) 50%,color-mix(in srgb,var(--pt-ink) 35%,var(--pt-muted-ink)));clip-path:polygon(34% 0,66% 0,66% 60%,100% 60%,50% 100%,0 60%,34% 60%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 .qibla-kaaba-marker{position:absolute;top:-7px;left:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:6;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .qibla-kaaba-cube{width:25px;height:23px;position:relative;display:block;background:linear-gradient(155deg,#252525 0 58%,#080808 59%);border:1px solid #d7b76c;border-radius:3px;box-shadow:inset 0 5px 0 #d7b76c,inset 0 8px 0 #111}
 .qibla-kaaba-cube:before{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:#d7b76c}
