@@ -27,13 +27,14 @@
     <meta name="twitter:description" content="Accurate prayer times, live countdowns, Qibla direction and thoughtful daily worship tools.">
     <meta name="twitter:image" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
     <link rel="manifest" href="manifest.json?v=5">
-    <link rel="icon" type="image/svg+xml" href="icons/app-icon.svg?v=5">
-    <link rel="apple-touch-icon" href="icons/icon-192.png?v=5">
+    <link rel="icon" type="image/svg+xml" href="favicon-v2.svg?v=1">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicon-v2.svg?v=1">
+    <link rel="apple-touch-icon" href="icons/app-icon.svg?v=6">
 
     <!-- Custom Styles (all local, no external hosts) -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="redesign.css?v=12">
+<link rel="stylesheet" href="redesign.css?v=13">
 <link rel="stylesheet" href="features.css">
 <style id="pt-countdown-theme-fix">
 :root{--pt-sky-tint:color-mix(in srgb,var(--pt-accent) 24%,transparent)}
@@ -101,6 +102,28 @@
     linear-gradient(132deg,var(--pt-page) 0%,var(--pt-panel) 52%,var(--pt-card) 100%)!important;
 }
 @media(prefers-reduced-motion:reduce){#countdown-section.pt-next-prayer-card{transition:none!important}}
+
+
+/* Final palette lock: no fixed blue hero or fixed-color wallpaper in any theme. */
+html[data-theme],body[data-theme]{background-color:var(--pt-page)!important}
+body[data-theme]{
+ background:
+ radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--pt-accent) 24%,transparent),transparent 38%),
+ radial-gradient(ellipse at 92% 30%,color-mix(in srgb,var(--pt-accent-2) 18%,transparent),transparent 40%),
+ radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--pt-panel-2) 65%,transparent),transparent 52%),
+ linear-gradient(140deg,var(--pt-page),var(--pt-page-2) 55%,var(--pt-page)) fixed!important;
+}
+#countdown-section.pt-next-prayer-card,
+#countdown-section.pt-next-prayer-card[data-day-phase]{
+ background:
+ radial-gradient(ellipse at 78% 16%,color-mix(in srgb,var(--pt-accent) 34%,transparent),transparent 46%),
+ radial-gradient(ellipse at 10% 95%,color-mix(in srgb,var(--pt-accent-2) 20%,transparent),transparent 48%),
+ linear-gradient(125deg,var(--pt-page-2),var(--pt-panel-2) 52%,var(--pt-card))!important;
+ border-color:color-mix(in srgb,var(--pt-accent) 42%,var(--pt-line))!important;
+}
+#countdown-section.pt-next-prayer-card .pt-sky-glow{
+ background:radial-gradient(circle,color-mix(in srgb,var(--pt-accent) 34%,transparent),color-mix(in srgb,var(--pt-accent-2) 10%,transparent) 52%,transparent 72%)!important;
+}
 
 </style>
 <link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
