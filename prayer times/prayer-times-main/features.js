@@ -9,6 +9,15 @@
   const prayers=[['Fajr','الفجر','sunrise'],['Dhuhr','الظهر','sun'],['Asr','العصر','cloud-sun'],['Maghrib','المغرب','sunset'],['Isha','العشاء','moon']];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dayLabel=d=>d.toLocaleDateString(undefined,{weekday:'short'});
+  function celebrate(kind){
+    if(localStorage.getItem('pt_completion-celebration')==='false')return;
+    const el=document.createElement('div');
+    el.className='pt-celebration pt-celebration-'+kind;
+    el.setAttribute('aria-hidden','true');
+    el.innerHTML='<span>✦</span><i>✧</i><b>✦</b>';
+    document.body.appendChild(el);
+    window.setTimeout(()=>el.remove(),760);
+  }
   function tracker(){
     const root=$('tracker-tools');if(!root||root.dataset.ready)return;root.dataset.ready='1';
     let log=read(LOG_KEY,read('pt_salah_log_v1',{}));const today=dateKey();log[today] ||= {};
@@ -26,7 +35,7 @@
       <div class="feature-prayer-list">${prayers.map(([k,a,ic])=>`<button type="button" class="feature-prayer-row ${log[today][k]?'is-done':''}" data-prayer="${k}" aria-pressed="${!!log[today][k]}"><span class="feature-prayer-mark">${log[today][k]?'✓':'○'}</span><span class="feature-prayer-name"><b>${k}</b><small>${a}</small></span><em>${log[today][k]?'Completed':'Mark as completed'}</em></button>`).join('')}</div></section>
       <p class="feature-note tracker-privacy"><span>◈</span> Your prayer log stays on this device. You can update any entry at any time.</p>`;
     };
-    root.addEventListener('click',e=>{const b=e.target.closest('[data-prayer]');if(!b)return;const k=b.dataset.prayer;log[today][k]=!log[today][k];write(LOG_KEY,log);render()});
+    root.addEventListener('click',e=>{const b=e.target.closest('[data-prayer]');if(!b)return;const k=b.dataset.prayer;const wasDone=!!log[today][k];log[today][k]=!wasDone;write(LOG_KEY,log);if(!wasDone&&count(today)===5){celebrate('salah');if(localStorage.getItem('pt_completion-vibration')==='true'&&navigator.vibrate)navigator.vibrate(35)};render()});
     render();
   }
   function tasbih(){
@@ -44,7 +53,7 @@
       <div class="tasbih-lifetime"><div><span>Total counted</span><b>${state.total}</b></div><div><span>Targets completed</span><b>${state.completed}</b></div></div><p class="feature-note">Your count and preferences are saved privately on this device.</p>`;
     };
     root.addEventListener('click',e=>{
-      if(e.target.closest('#tasbih-add')){state.count++;state.total++;if(state.count>=state.goal&&state.count-state.goal===0)state.completed++;if(navigator.vibrate)navigator.vibrate(12);}
+      if(e.target.closest('#tasbih-add')){state.count++;state.total++;if(state.count===state.goal){state.completed++;celebrate('tasbih');if(localStorage.getItem('pt_completion-vibration')==='true'&&navigator.vibrate)navigator.vibrate(35);}else if(localStorage.getItem('pt_completion-vibration')==='true'&&navigator.vibrate)navigator.vibrate(8);}
       else if(e.target.closest('#tasbih-reset'))state.count=0;
       else if(e.target.closest('[data-goal]')){const v=e.target.closest('[data-goal]').dataset.goal;const n=v==='custom'?Number(prompt('Choose a target between 1 and 1000:',String(state.goal))):Number(v);if(!Number.isInteger(n)||n<1||n>1000)return;state.goal=n;}
       else if(e.target.closest('[data-label]')){state.label=e.target.closest('[data-label]').dataset.label;state.count=0;}
