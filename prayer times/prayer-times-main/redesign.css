@@ -1257,3 +1257,36 @@ body[data-theme] .side-menu-link.is-active{background:color-mix(in srgb,var(--pt
 #countdown-section.pt-next-prayer-card:before{z-index:0;right:auto;top:auto;inset:auto -7% -62% 34%;width:75%;height:auto;aspect-ratio:1;border-radius:50%;pointer-events:none}
 #countdown-section.pt-next-prayer-card:after{right:0;top:0;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at 76% 18%,color-mix(in srgb,var(--pt-accent) 18%,transparent),transparent 42%);pointer-events:none}
 .pt-countdown-content,.pt-countdown-art{position:relative;z-index:2}
+
+
+/* Clean responsive day/night prayer card — replaces the crowded cycle illustration */
+#countdown-section.pt-next-prayer-card{grid-template-columns:minmax(0,1.2fr) minmax(160px,.8fr)!important;min-height:300px!important;padding:clamp(24px,4.5vw,48px)!important;gap:10px!important;border-radius:30px!important;isolation:isolate!important;background:linear-gradient(125deg,#111a31 0%,#172a49 48%,#253e5d 100%)!important;box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.1)!important}
+#countdown-section.pt-next-prayer-card:before{inset:auto -12% -95% auto!important;width:76%!important;height:auto!important;aspect-ratio:1!important;border-radius:50%!important;border:1px solid rgba(190,214,242,.16)!important;box-shadow:0 0 0 34px rgba(190,214,242,.035),0 0 0 75px rgba(190,214,242,.025),0 0 100px rgba(90,150,220,.14)!important;background:none!important;z-index:0!important}
+#countdown-section.pt-next-prayer-card:after{inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse at 78% 48%,rgba(97,155,220,.18),transparent 43%),linear-gradient(180deg,transparent 55%,rgba(5,12,26,.28))!important;z-index:0!important}
+.pt-countdown-content{z-index:2!important}
+.pt-countdown-kicker{font-size:10px!important;letter-spacing:.18em!important}
+.pt-next-prayer-name{font-size:clamp(38px,6vw,58px)!important;margin:22px 0 5px!important}
+.pt-next-prayer-time{font-size:14px!important;margin-bottom:24px!important}
+.pt-countdown-label{font-size:9px!important;letter-spacing:.2em!important}
+.pt-countdown-units{gap:clamp(8px,1.8vw,18px)!important}
+.pt-time-unit{min-width:clamp(52px,7.8vw,88px)!important;gap:8px!important}
+.pt-time-unit b{font-size:clamp(35px,6.5vw,68px)!important;letter-spacing:-.08em!important}
+.pt-time-unit small{font-size:8px!important;letter-spacing:.15em!important}
+.pt-cycle-pill{display:inline-flex!important;align-items:center!important;gap:9px!important;margin-top:25px!important;padding:9px 13px!important;border:1px solid rgba(210,226,246,.17)!important;border-radius:999px!important;background:rgba(8,18,34,.38)!important;color:#d6e5f6!important;font:600 11px "Sora",sans-serif!important;letter-spacing:.08em!important;backdrop-filter:blur(12px)!important}
+.pt-cycle-pill #cycle-visual{font-size:17px!important;line-height:1!important;color:#f3d99a!important}
+.pt-sky-visual{position:relative!important;z-index:2!important;min-height:225px!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+.pt-sky-glow{position:absolute!important;width:min(22vw,210px)!important;aspect-ratio:1!important;border-radius:50%!important;background:radial-gradient(circle,rgba(116,168,225,.18),rgba(90,140,205,.06) 48%,transparent 72%)!important;filter:blur(4px)!important;transition:all .8s ease!important}
+.pt-sky-disc{position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;width:clamp(92px,13vw,148px)!important;aspect-ratio:1!important;border-radius:50%!important;font-size:clamp(66px,9vw,108px)!important;line-height:1!important;color:#e8efff!important;text-shadow:0 0 35px rgba(187,211,250,.55)!important;filter:drop-shadow(0 12px 26px rgba(0,0,0,.25))!important;transition:all .8s ease!important}
+.pt-sky-star{position:absolute!important;color:#dce9ff!important;opacity:.78!important}
+.pt-sky-star-one{top:23%!important;right:22%!important;font-size:17px!important}
+.pt-sky-star-two{bottom:25%!important;left:18%!important;font-size:14px!important}
+.pt-sky-cloud{position:absolute!important;bottom:13%!important;left:4%!important;width:92%!important;height:27%!important;border-radius:50% 50% 0 0!important;border-top:1px solid rgba(199,219,244,.19)!important;background:linear-gradient(180deg,rgba(117,155,198,.1),transparent)!important}
+#sky-visual[data-phase="morning"],#sky-visual[data-phase="day"]{filter:none!important}
+#sky-visual[data-phase="morning"] .pt-sky-disc,#sky-visual[data-phase="day"] .pt-sky-disc{color:#ffe5a1!important;text-shadow:0 0 42px rgba(255,207,112,.72)!important}
+#sky-visual[data-phase="morning"] .pt-sky-glow,#sky-visual[data-phase="day"] .pt-sky-glow{background:radial-gradient(circle,rgba(255,207,112,.32),rgba(255,186,85,.09) 52%,transparent 72%)!important}
+#sky-visual[data-phase="sunset"] .pt-sky-disc{color:#ffc18e!important;text-shadow:0 0 42px rgba(255,157,100,.7)!important}
+#countdown-section[data-day-phase="morning"],#countdown-section[data-day-phase="day"]{background:linear-gradient(125deg,#17243a 0%,#314a68 52%,#78614e 100%)!important}
+#countdown-section[data-day-phase="sunset"]{background:linear-gradient(125deg,#231d39 0%,#59415b 52%,#a56650 100%)!important}
+#countdown-section[data-day-phase="night"]{background:linear-gradient(125deg,#0d1429 0%,#172744 52%,#263e5c 100%)!important}
+@media(max-width:680px){#countdown-section.pt-next-prayer-card{grid-template-columns:minmax(0,1fr) 104px!important;min-height:unset!important;padding:24px 19px!important;gap:0 3px!important;align-items:center!important} .pt-countdown-content{grid-column:1/-1!important;grid-row:1!important}.pt-sky-visual{grid-column:1/-1!important;grid-row:2!important;min-height:108px!important;justify-self:stretch!important;margin-top:5px!important}.pt-sky-disc{width:75px!important;font-size:58px!important}.pt-sky-glow{width:112px!important}.pt-sky-cloud{bottom:5%!important;height:32%!important}.pt-sky-star-one{top:14%!important;right:24%!important}.pt-sky-star-two{bottom:22%!important;left:20%!important}.pt-next-prayer-name{margin-top:16px!important}.pt-next-prayer-time{margin-bottom:18px!important}.pt-time-unit{min-width:0!important;flex:1!important}.pt-time-unit b{font-size:clamp(31px,9.6vw,47px)!important}.pt-time-unit small{font-size:7px!important}.pt-countdown-units{gap:8px!important}.pt-countdown-units>i{font-size:23px!important}.pt-cycle-pill{margin-top:18px!important}}
+@media(min-width:681px) and (max-width:900px){#countdown-section.pt-next-prayer-card{grid-template-columns:minmax(0,1fr) 170px!important}.pt-sky-visual{min-height:180px!important}}
