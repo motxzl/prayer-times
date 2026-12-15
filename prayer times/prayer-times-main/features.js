@@ -164,7 +164,7 @@
       if(preset&&!running){duration=Number(preset.dataset.focusMin)*60;remaining=duration;render();return;}
       if(e.target.closest('#focus-start')){
         if(running){running=false;clearInterval(timer);timer=null;remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));render();}
-        else{running=true;deadline=Date.now()+remaining*1000;const app=window.prayerTimesApp;if(app?._audioCtx?.state==='suspended')app._audioCtx.resume().catch(()=>{});render();timer=setInterval(tick,250);}
+        else{running=true;deadline=Date.now()+remaining*1000;const app=window.prayerTimesApp;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(app&&AudioCtx&&!app._audioCtx)app._audioCtx=new AudioCtx();if(app?._audioCtx?.state==='suspended')app._audioCtx.resume().catch(()=>{});}catch(_){}render();timer=setInterval(tick,250);}
         return;
       }
       if(e.target.closest('#focus-reset')){running=false;clearInterval(timer);timer=null;remaining=duration;render();}
