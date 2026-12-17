@@ -39,7 +39,8 @@ class PrayerReminderReceiver : BroadcastReceiver() {
             "$offset minutes until $prayerName prayer ($prayerTime)."
         }
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val channelId = if (sound) CHANNEL_ID else SILENT_CHANNEL_ID
+        val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.prayer_logo)
             .setContentTitle(title)
             .setContentText(body)
@@ -65,6 +66,7 @@ class PrayerReminderReceiver : BroadcastReceiver() {
 
     companion object {
         const val CHANNEL_ID = "prayer_reminders"
+        const val SILENT_CHANNEL_ID = "prayer_reminders_silent"
         const val EXTRA_PRAYER_NAME = "prayer_name"
         const val EXTRA_PRAYER_TIME = "prayer_time"
         const val EXTRA_OFFSET = "offset"
