@@ -959,7 +959,7 @@ class IslamTimes {
             const raw = this.times[name];
             if (!raw) continue;
 
-            const [h, m] = raw.split(':').map(Number);
+            const [h, m] = raw.replace(/\s+\(.*\)/, '').split(':').map(Number);
             const reminderDate = new Date(now);
             reminderDate.setHours(h, m, 0, 0);
             reminderDate.setTime(reminderDate.getTime() - offsetMs);
@@ -1026,7 +1026,7 @@ class IslamTimes {
             for (const name of MAIN_PRAYERS) {
                 const raw = this.times[name];
                 if (!raw) continue;
-                const parts = raw.split(':').map(Number);
+                const parts = raw.replace(/\s+\(.*\)/, '').split(':').map(Number);
                 const h = parts[0], m = parts[1];
                 if (!Number.isFinite(h) || !Number.isFinite(m)) continue;
                 const localNow = this._zonedParts(now);
