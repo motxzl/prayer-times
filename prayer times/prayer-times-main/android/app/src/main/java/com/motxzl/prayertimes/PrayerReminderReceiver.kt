@@ -13,6 +13,8 @@ import androidx.core.content.ContextCompat
 
 class PrayerReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // Re-arm the same reminder for its next daily occurrence.
+        PrayerAlarmScheduler.scheduleNextDay(context, intent)
         if (!canPostNotifications(context)) return
 
         val prayerName = intent.getStringExtra(EXTRA_PRAYER_NAME).orEmpty().ifBlank { "Prayer" }
@@ -69,5 +71,7 @@ class PrayerReminderReceiver : BroadcastReceiver() {
         const val EXTRA_SOUND = "sound"
         const val EXTRA_TITLE = "title"
         const val EXTRA_BODY = "body"
+        const val EXTRA_REQUEST_CODE = "request_code"
+        const val EXTRA_TRIGGER_AT = "trigger_at"
     }
 }
