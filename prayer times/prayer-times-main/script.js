@@ -135,7 +135,9 @@ class IslamTimes {
         this._startClock();
         this._startEventCountdowns();
 
-        if ('serviceWorker' in navigator) {
+        // The Android APK ships the complete app shell in local assets.
+        // Browser service workers are only needed by the hosted PWA.
+        if (!this._isAndroidApp() && 'serviceWorker' in navigator) {
             const swUrl = new URL('./sw.js', window.location.href);
             navigator.serviceWorker.register(swUrl.href, { scope: './' })
                 .then(reg => {
@@ -238,6 +240,33 @@ class IslamTimes {
     // ─────────────────────────────────────────────
     // PRAYER TIMES API
     // ─────────────────────────────────────────────
+    _isMatchingPrayerCache(c) {
+        if (!c?.times || !c?.date?.gregorian || !this.loc) return false;
+        if (c.method !== this.s.method || String(c.school ?? '0') !== String(this.s.school)) return false;
+        if (c.city !== this.loc.city || c.country !== this.loc.country || c.lat !== this.loc.lat || c.lng !== this.loc.lng) return false;
+
+        // Never present yesterday's schedule as today's schedule.
+        try {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: c.timezone || this.prayerTimezone,
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).formatToParts(new Date());
+            const part = type => parts.find(item => item.type === type)?.value || '';
+            const today = part('day') + '-' + part('month') + '-' + part('year');
+            const g = c.date.gregorian;
+            const monthNumber = g.month?.number || g.month;
+            const cachedDate = g.date || (
+                String(g.day).padStart(2, '0') + '-' +
+                String(monthNumber).padStart(2, '0') + '-' + g.year
+            );
+            return cachedDate === today;
+        } catch (_) {
+            return false;
+        }
+    }
+
     async _fetchTimes() {
         if (!this.loc) return;
         clearTimeout(this._retryTimer);
@@ -247,6 +276,23 @@ class IslamTimes {
             ? `${base}/timings/${ts}?latitude=${this.loc.lat}&longitude=${this.loc.lng}&method=${this.s.method}&school=${this.s.school}`
             : `${base}/timingsByCity?city=${encodeURIComponent(this.loc.city)}&country=${encodeURIComponent(this.loc.country)}&method=${this.s.method}&school=${this.s.school}`;
         const cacheKey = 'it_last_times';
+
+        // Restore today's saved schedule immediately so the countdown remains
+        // usable offline while a background refresh is attempted.
+        try {
+            const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+            if (this._isMatchingPrayerCache(cached)) {
+                this.times = cached.times;
+                this.prayerTimezone = cached.timezone || this.prayerTimezone;
+                this._setEl('countdown-location', this.loc?.city || 'Local time');
+                this._updateDates(cached.date);
+                this._renderTimes();
+                this._calcNext();
+                this._startCountdown();
+                if (this.s.notifs) this._scheduleNotifications();
+            }
+        } catch (_) {}
+
         let lastErr = null;
         for (let attempt = 0; attempt < 2; attempt++) {
             const ctrl = new AbortController();
@@ -281,7 +327,7 @@ class IslamTimes {
         let shown = false;
         try {
             const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-            if (c && c.times && c.method === this.s.method && String(c.school ?? '0') === String(this.s.school) && c.city === this.loc.city && c.country === this.loc.country && c.lat === this.loc.lat && c.lng === this.loc.lng) {
+            if (this._isMatchingPrayerCache(c)) {
                 this.times = c.times;
                 this.prayerTimezone = c.timezone || this.prayerTimezone;
                 this._setEl('countdown-location', this.loc?.city || 'Local time');
@@ -653,6 +699,32 @@ class IslamTimes {
     // NOTIFICATIONS
     // ─────────────────────────────────────────────
     async _requestNotifPermission() {
+        if (this._isAndroidApp()) {
+            const bridge = window.AndroidApp;
+            if (!bridge?.areNotificationsAllowed) return false;
+            if (bridge.areNotificationsAllowed()) return true;
+
+            return await new Promise(resolve => {
+                let settled = false;
+                const finish = granted => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    if (window.onPrayerTimesAndroidNotificationPermissionResult === finish) {
+                        delete window.onPrayerTimesAndroidNotificationPermissionResult;
+                    }
+                    resolve(Boolean(granted));
+                };
+                const timer = setTimeout(() => finish(bridge.areNotificationsAllowed()), 60000);
+                window.onPrayerTimesAndroidNotificationPermissionResult = finish;
+                try {
+                    if (!bridge.requestNotifications()) finish(false);
+                } catch (_) {
+                    finish(false);
+                }
+            });
+        }
+
         if (!('Notification' in window)) {
             this._showErr('Your browser does not support notifications.'); return false;
         }
@@ -682,6 +754,16 @@ class IslamTimes {
         if (!ok) {
             if (typeof window.updateAlertsBadge === 'function') window.updateAlertsBadge();
             this._showErr('Please allow notifications in your browser settings.');
+            return;
+        }
+
+        if (this._isAndroidApp()) {
+            try {
+                window.AndroidApp.showTestNotification();
+                this._showToast('Test notification sent.');
+            } catch (_) {
+                this._showErr('Could not send the test notification.');
+            }
             return;
         }
 
@@ -816,6 +898,34 @@ class IslamTimes {
         const now = new Date();
         const offsetMs = this.s.notifOffset * 60000;
 
+        if (this._isAndroidApp()) {
+            const reminders = [];
+            for (const name of MAIN_PRAYERS) {
+                const raw = this.times[name];
+                if (!raw) continue;
+                const parts = raw.split(':').map(Number);
+                const h = parts[0], m = parts[1];
+                if (!Number.isFinite(h) || !Number.isFinite(m)) continue;
+                const target = new Date();
+                target.setHours(h, m, 0, 0);
+                target.setTime(target.getTime() - offsetMs);
+                if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
+                reminders.push({
+                    name: name,
+                    time: this._fmt(raw),
+                    offset: this.s.notifOffset,
+                    sound: this.s.notifSound,
+                    triggerAt: target.getTime()
+                });
+            }
+            try {
+                window.AndroidApp.schedulePrayerReminders(JSON.stringify(reminders));
+            } catch (_) {
+                this._showErr('Could not schedule Android prayer reminders.');
+            }
+            return;
+        }
+
         for (const name of MAIN_PRAYERS) {
             const raw = this.times[name];
             if (!raw) continue;
@@ -854,6 +964,9 @@ class IslamTimes {
     _clearNotifTimers() {
         this._notifTimers.forEach(t => clearTimeout(t));
         this._notifTimers = [];
+        if (this._isAndroidApp()) {
+            try { window.AndroidApp?.cancelPrayerReminders?.(); } catch (_) {}
+        }
     }
 
     async _playNotifSound() {
@@ -1018,7 +1131,7 @@ class IslamTimes {
     // ─────────────────────────────────────────────
     _showInstallBtn() {
         const btn = this._getEl('install-btn');
-        if (!btn || this._isStandalone()) return;
+        if (!btn || this._isAndroidApp() || this._isStandalone()) return;
         this._updateInstallButtonLabel();
         btn.classList.remove('hidden');
         btn.classList.add('flex');
@@ -1034,7 +1147,7 @@ class IslamTimes {
     }
 
     _syncInstallButtonVisibility() {
-        if (this._isStandalone()) {
+        if (this._isAndroidApp() || this._isStandalone()) {
             this._hideInstallBtn();
             return;
         }
@@ -1333,6 +1446,10 @@ class IslamTimes {
 
     _shortestAngleDelta(from, to) {
         return ((to - from + 540) % 360) - 180;
+    }
+
+    _isAndroidApp() {
+        try { return Boolean(window.AndroidApp?.isAndroidApp?.()); } catch (_) { return false; }
     }
 
     _isStandalone() {
