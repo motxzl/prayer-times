@@ -10,7 +10,8 @@ The Android app packages the web experience inside a native Android shell. The c
 - The live countdown continues locally from the cached calendar, including across a month boundary when the next month was synced.
 - When connectivity returns, the app refreshes today's schedule and renews the calendar cache.
 - GPS and Qibla location use Android/browser location and device orientation permissions.
-- Prayer reminders use Android AlarmManager and native notifications, so they can fire after the app is closed. Android may defer inexact alarms under battery restrictions.
+- Prayer reminders use Android AlarmManager and native notifications, so they can fire after the app is closed. Each reminder schedules its next daily occurrence, and saved reminders are restored after device reboot. Android may defer inexact alarms under battery restrictions.
+- The Android home-screen widget reads the latest synced prayer times saved by the app and refreshes when the schedule is updated.
 - Web/PWA install prompts and browser service-worker registration are disabled inside the APK.
 
 ## Build locally
@@ -33,4 +34,4 @@ The repository workflow `.github/workflows/android-apk.yml` builds a debug APK o
 
 ## Offline limitation
 
-The device must successfully sync the selected location and calculation method at least once while online. The app then keeps the current and next month cached. A newly selected location or calculation method needs an initial sync before its offline calendar is available. Android can defer inexact alarms because of battery optimization, and scheduled reminders are not yet restored automatically after a device reboot.
+The device must successfully sync the selected location and calculation method at least once while online. The app then keeps the current and next month cached. A newly selected location or calculation method needs an initial sync before its offline calendar is available. Android can defer inexact alarms because of battery optimization. The home-screen widget needs one successful app sync before it can show real prayer times.
