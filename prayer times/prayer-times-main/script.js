@@ -280,7 +280,12 @@ class IslamTimes {
         try {
             let timezone = this.prayerTimezone;
             const last = JSON.parse(localStorage.getItem('it_last_times') || 'null');
-            if (last?.timezone) timezone = last.timezone;
+            const samePlace = last &&
+                last.city === this.loc.city &&
+                last.country === this.loc.country &&
+                last.lat === this.loc.lat &&
+                last.lng === this.loc.lng;
+            if (samePlace && last.timezone) timezone = last.timezone;
             const parts = new Intl.DateTimeFormat('en-US', {
                 timeZone: timezone,
                 day: '2-digit',
