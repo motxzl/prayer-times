@@ -118,7 +118,7 @@ class MainActivity : AppCompatActivity() {
         webView.apply {
             stopLoading()
             webChromeClient = null
-            webViewClient = null
+            webViewClient = WebViewClient()
             removeJavascriptInterface("AndroidApp")
             destroy()
         }
@@ -134,7 +134,7 @@ class MainActivity : AppCompatActivity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             databaseEnabled = true
-            geolocationEnabled = true
+            setGeolocationEnabled(true)
             loadsImagesAutomatically = true
             cacheMode = WebSettings.LOAD_DEFAULT
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
