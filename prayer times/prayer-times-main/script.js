@@ -1029,16 +1029,23 @@ class IslamTimes {
                 const parts = raw.split(':').map(Number);
                 const h = parts[0], m = parts[1];
                 if (!Number.isFinite(h) || !Number.isFinite(m)) continue;
-                const target = new Date();
-                target.setHours(h, m, 0, 0);
-                target.setTime(target.getTime() - offsetMs);
-                if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
+                const localNow = this._zonedParts(now);
+                let prayerTarget = this._zonedTimeToDate(localNow.year, localNow.month, localNow.day, h, m);
+                let triggerAt = prayerTarget.getTime() - offsetMs;
+                if (triggerAt <= now.getTime()) {
+                    const nextDay = new Date(Date.UTC(localNow.year, localNow.month - 1, localNow.day + 1));
+                    prayerTarget = this._zonedTimeToDate(
+                        nextDay.getUTCFullYear(), nextDay.getUTCMonth() + 1, nextDay.getUTCDate(), h, m
+                    );
+                    triggerAt = prayerTarget.getTime() - offsetMs;
+                }
                 reminders.push({
                     name: name,
                     time: this._fmt(raw),
                     offset: this.s.notifOffset,
                     sound: this.s.notifSound,
-                    triggerAt: target.getTime()
+                    timezone: this.prayerTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    triggerAt: triggerAt
                 });
             }
             try {
