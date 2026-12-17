@@ -41,7 +41,10 @@ class MainActivity : AppCompatActivity() {
             if (!granted) {
                 Toast.makeText(this, R.string.notification_permission_denied, Toast.LENGTH_LONG).show()
             }
-            webView.evaluateJavascript("if (window.updateAlertsBadge) window.updateAlertsBadge();", null)
+            webView.evaluateJavascript(
+                "window.onPrayerTimesAndroidNotificationPermissionResult?.($granted); if (window.updateAlertsBadge) window.updateAlertsBadge();",
+                null
+            )
         }
 
     private val locationPermissionLauncher =
@@ -244,9 +247,11 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
+            // The JavaScript bridge waits for the permission-result callback.
             return true
         }
 
+        // On older Android versions notifications are controlled from app settings.
         return false
     }
 
