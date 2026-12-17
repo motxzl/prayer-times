@@ -10,11 +10,17 @@ val generatedWebAssets = layout.buildDirectory.dir("generated/assets/site")
 
 val syncWebAssets by tasks.registering(Sync::class) {
     from(webRoot) {
+        // Package every local asset referenced by index.html. The APK must not
+        // depend on Vercel for its UI, styles, fonts, icons, or feature scripts.
         include("index.html")
-        include("script.js")
-        include("style.css")
-        include("manifest.json")
-        include("sw.js")
+        include("*.css")
+        include("*.js")
+        include("*.json")
+        include("*.svg")
+        include("*.png")
+        include("*.jpg")
+        include("*.jpeg")
+        include("*.webp")
         include("icons/**")
     }
     into(generatedWebAssets)
@@ -23,6 +29,10 @@ val syncWebAssets by tasks.registering(Sync::class) {
 android {
     namespace = "com.motxzl.prayertimes"
     compileSdk = 34
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "com.motxzl.prayertimes"

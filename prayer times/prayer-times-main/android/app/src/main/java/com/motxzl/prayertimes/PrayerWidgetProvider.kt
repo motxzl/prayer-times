@@ -140,27 +140,44 @@ data class PrayerTimesSchedule(
     val dhuhr: String,
     val asr: String,
     val maghrib: String,
-    val isha: String
+    val isha: String,
+    val timezone: String
 ) {
     fun getCurrentPrayer(): String {
-        // Simple logic - in production, parse times and compare with current time
-        return "Fajr" // Placeholder
+        val entries = listOf(
+            "Fajr" to fajr,
+            "Dhuhr" to dhuhr,
+            "Asr" to asr,
+            "Maghrib" to maghrib,
+            "Isha" to isha
+        ).mapNotNull { (name, raw) ->
+            val parts = raw.substringBefore(" ").split(":")
+            val hour = parts.getOrNull(0)?.toIntOrNull()
+            val minute = parts.getOrNull(1)?.toIntOrNull()
+            if (hour == null || minute == null) null else
+                Triple(name, hour * 60 + minute, raw)
+        }
+
+        if (entries.isEmpty()) return "—"
+        val zone = runCatching { java.time.ZoneId.of(timezone) }
+            .getOrDefault(java.time.ZoneId.systemDefault())
+        val now = java.time.ZonedDateTime.now(zone)
+        val currentMinute = now.hour * 60 + now.minute
+        return entries.lastOrNull { it.second <= currentMinute }?.first ?: entries.last().first
     }
 }
 
-/**
- * Manager for prayer times logic
- */
+/** Reads the last schedule synced by the main app. */
 object PrayerScheduleManager {
     fun getPrayerTimes(context: Context): PrayerTimesSchedule {
-        // TODO: Replace with actual prayer times from your API/database
-        // This is a placeholder implementation
+        val prefs = context.getSharedPreferences("prayer_schedule", Context.MODE_PRIVATE)
         return PrayerTimesSchedule(
-            fajr = "04:35",
-            dhuhr = "11:56",
-            asr = "15:29",
-            maghrib = "18:18",
-            isha = "19:38"
+            fajr = prefs.getString("fajr", null) ?: "—",
+            dhuhr = prefs.getString("dhuhr", null) ?: "—",
+            asr = prefs.getString("asr", null) ?: "—",
+            maghrib = prefs.getString("maghrib", null) ?: "—",
+            isha = prefs.getString("isha", null) ?: "—",
+            timezone = prefs.getString("timezone", null) ?: java.time.ZoneId.systemDefault().id
         )
     }
 }

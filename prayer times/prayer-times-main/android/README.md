@@ -1,33 +1,37 @@
-# Android APK wrapper
+# PrayerTimes Android APK
 
-This Android project packages the existing web app into a native APK using `WebView`.
+The Android app packages the web experience inside a native Android shell. The complete UI is bundled into the APK, so Vercel is not required to load the app itself.
 
-## What it does
+## Offline and online behavior
 
-- Loads the current web app from local Android assets
-- Keeps live API requests working over the network
-- Supports location permission inside the app
-- Hides browser install prompts when the app runs as an APK
+- The interface, styles, fonts, scripts, icons, and feature pages are bundled as local Android assets.
+- The app restores the saved prayer schedule immediately when offline.
+- When online, it preloads the current and following month's prayer calendars for the selected location and calculation settings.
+- The live countdown continues locally from the cached calendar, including across a month boundary when the next month was synced.
+- When connectivity returns, the app refreshes today's schedule and renews the calendar cache.
+- GPS and Qibla location use Android/browser location and device orientation permissions.
+- Prayer reminders use Android AlarmManager and native notifications, so they can fire after the app is closed. Each reminder schedules its next daily occurrence, and saved reminders are restored after device reboot. Android may defer inexact alarms under battery restrictions.
+- The Android home-screen widget reads the latest synced prayer times saved by the app and refreshes when the schedule is updated.
+- Web/PWA install prompts and browser service-worker registration are disabled inside the APK.
 
-## Build
+## Build locally
 
-1. Open the `android/` folder in Android Studio, or build with Gradle after installing:
-   - Android SDK Platform 34
-   - Android Build-Tools 34
-2. Build a debug APK:
+Open this `android/` folder in Android Studio with JDK 17 and Android SDK Platform 34 installed.
+
+Or install Gradle 8.7 and run from this directory:
 
 ```bash
-./gradlew assembleDebug
+gradle assembleDebug
 ```
 
-## Output
-
-After a successful debug build, the APK is generated at:
+The APK is generated at:
 
 `app/build/outputs/apk/debug/app-debug.apk`
 
-## Notes
+## Automated APK build
 
-- The APK uses the same `index.html`, `script.js`, `style.css`, and `icons/` files from the main project during the Android build.
-- Browser-only install flows and service worker registration are disabled inside the Android shell.
-- Web Notification support inside Android `WebView` is limited, so the existing alert UI may behave differently than Chrome.
+The repository workflow `.github/workflows/android-apk.yml` builds a debug APK on pushes to the Android offline-first feature branch and uploads it as a downloadable workflow artifact.
+
+## Offline limitation
+
+The device must successfully sync the selected location and calculation method at least once while online. The app then keeps the current and next month cached. A newly selected location or calculation method needs an initial sync before its offline calendar is available. Android can defer inexact alarms because of battery optimization. The home-screen widget needs one successful app sync before it can show real prayer times.

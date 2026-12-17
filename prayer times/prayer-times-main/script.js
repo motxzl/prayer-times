@@ -135,7 +135,9 @@ class IslamTimes {
         this._startClock();
         this._startEventCountdowns();
 
-        if ('serviceWorker' in navigator) {
+        // The Android APK ships the complete app shell in local assets.
+        // Browser service workers are only needed by the hosted PWA.
+        if (!this._isAndroidApp() && 'serviceWorker' in navigator) {
             const swUrl = new URL('./sw.js', window.location.href);
             navigator.serviceWorker.register(swUrl.href, { scope: './' })
                 .then(reg => {
@@ -238,6 +240,136 @@ class IslamTimes {
     // ─────────────────────────────────────────────
     // PRAYER TIMES API
     // ─────────────────────────────────────────────
+    _isMatchingPrayerCache(c) {
+        if (!c?.times || !c?.date?.gregorian || !this.loc) return false;
+        if (c.method !== this.s.method || String(c.school ?? '0') !== String(this.s.school)) return false;
+        if (c.city !== this.loc.city || c.country !== this.loc.country || c.lat !== this.loc.lat || c.lng !== this.loc.lng) return false;
+
+        // Never present yesterday's schedule as today's schedule.
+        try {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: c.timezone || this.prayerTimezone,
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).formatToParts(new Date());
+            const part = type => parts.find(item => item.type === type)?.value || '';
+            const today = part('day') + '-' + part('month') + '-' + part('year');
+            const g = c.date.gregorian;
+            const monthNumber = g.month?.number || g.month;
+            const cachedDate = g.date || (
+                String(g.day).padStart(2, '0') + '-' +
+                String(monthNumber).padStart(2, '0') + '-' + g.year
+            );
+            return cachedDate === today;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    _calendarCacheKey(year, month) {
+        const place = this.loc?.lat != null && this.loc?.lng != null
+            ? Number(this.loc.lat).toFixed(4) + ',' + Number(this.loc.lng).toFixed(4)
+            : (this.loc?.city || '') + ',' + (this.loc?.country || '');
+        return 'it_calendar_v1_' + encodeURIComponent(place) + '_' +
+            this.s.method + '_' + this.s.school + '_' + year + '-' + String(month).padStart(2, '0');
+    }
+
+    _restoreCachedCalendar() {
+        if (!this.loc) return false;
+        try {
+            let timezone = this.prayerTimezone;
+            const last = JSON.parse(localStorage.getItem('it_last_times') || 'null');
+            const samePlace = last &&
+                last.city === this.loc.city &&
+                last.country === this.loc.country &&
+                last.lat === this.loc.lat &&
+                last.lng === this.loc.lng;
+            if (samePlace && last.timezone) timezone = last.timezone;
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: timezone,
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).formatToParts(new Date());
+            const part = type => parts.find(item => item.type === type)?.value || '';
+            const day = part('day'), month = part('month'), year = part('year');
+            const key = this._calendarCacheKey(Number(year), Number(month));
+            const cache = JSON.parse(localStorage.getItem(key) || 'null');
+            if (!Array.isArray(cache?.data)) return false;
+            const dateKey = day + '-' + month + '-' + year;
+            const entry = cache.data.find(item => item?.date?.gregorian?.date === dateKey);
+            if (!entry?.timings || !entry?.date) return false;
+
+            this.times = entry.timings;
+            this.prayerTimezone = cache.timezone || entry.meta?.timezone || timezone;
+            this._setEl('countdown-location', this.loc?.city || 'Local time');
+            this._updateDates(entry.date);
+            this._renderTimes();
+            this._calcNext();
+            this._startCountdown();
+            if (this.s.notifs) this._scheduleNotifications();
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    async _prefetchPrayerCalendar() {
+        if (!this.loc || !navigator.onLine) return;
+        try {
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: this.prayerTimezone,
+                month: '2-digit',
+                year: 'numeric'
+            }).formatToParts(new Date());
+            const get = type => Number(parts.find(item => item.type === type)?.value || 0);
+            const baseYear = get('year'), baseMonth = get('month');
+            if (!baseYear || !baseMonth) return;
+
+            // Keep this month and next month available for extended offline use.
+            for (let offset = 0; offset <= 1; offset++) {
+                const date = new Date(Date.UTC(baseYear, baseMonth - 1 + offset, 1));
+                const year = date.getUTCFullYear(), month = date.getUTCMonth() + 1;
+                const key = this._calendarCacheKey(year, month);
+                let existing = null;
+                try { existing = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) {}
+                if (Array.isArray(existing?.data) && Date.now() - Number(existing.savedAt || 0) < 24 * 60 * 60 * 1000) continue;
+
+                const base = 'https://api.aladhan.com/v1';
+                const url = this.loc.lat != null && this.loc.lng != null
+                    ? base + '/calendar/' + year + '/' + month +
+                      '?latitude=' + encodeURIComponent(this.loc.lat) +
+                      '&longitude=' + encodeURIComponent(this.loc.lng) +
+                      '&method=' + encodeURIComponent(this.s.method) +
+                      '&school=' + encodeURIComponent(this.s.school)
+                    : base + '/calendarByCity/' + year + '/' + month +
+                      '?city=' + encodeURIComponent(this.loc.city) +
+                      '&country=' + encodeURIComponent(this.loc.country) +
+                      '&method=' + encodeURIComponent(this.s.method) +
+                      '&school=' + encodeURIComponent(this.s.school);
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 12000);
+                try {
+                    const response = await fetch(url, { signal: controller.signal });
+                    const payload = await response.json();
+                    if (response.ok && payload.code === 200 && Array.isArray(payload.data)) {
+                        const timezone = payload.data[0]?.meta?.timezone || this.prayerTimezone;
+                        localStorage.setItem(key, JSON.stringify({
+                            data: payload.data,
+                            timezone: timezone,
+                            savedAt: Date.now()
+                        }));
+                    }
+                } finally {
+                    clearTimeout(timeout);
+                }
+            }
+        } catch (_) {
+            // The daily schedule and last-good cache remain available if prefetch fails.
+        }
+    }
+
     async _fetchTimes() {
         if (!this.loc) return;
         clearTimeout(this._retryTimer);
@@ -247,6 +379,26 @@ class IslamTimes {
             ? `${base}/timings/${ts}?latitude=${this.loc.lat}&longitude=${this.loc.lng}&method=${this.s.method}&school=${this.s.school}`
             : `${base}/timingsByCity?city=${encodeURIComponent(this.loc.city)}&country=${encodeURIComponent(this.loc.country)}&method=${this.s.method}&school=${this.s.school}`;
         const cacheKey = 'it_last_times';
+
+        // Restore a locally cached calendar day immediately. The app preloads
+        // this month and next month whenever it has a network connection.
+        const restoredCalendar = this._restoreCachedCalendar();
+
+        // Retain a same-day single-response fallback for older installations.
+        try {
+            const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+            if (!restoredCalendar && this._isMatchingPrayerCache(cached)) {
+                this.times = cached.times;
+                this.prayerTimezone = cached.timezone || this.prayerTimezone;
+                this._setEl('countdown-location', this.loc?.city || 'Local time');
+                this._updateDates(cached.date);
+                this._renderTimes();
+                this._calcNext();
+                this._startCountdown();
+                if (this.s.notifs) this._scheduleNotifications();
+            }
+        } catch (_) {}
+
         let lastErr = null;
         for (let attempt = 0; attempt < 2; attempt++) {
             const ctrl = new AbortController();
@@ -269,6 +421,7 @@ class IslamTimes {
                 this._calcNext();
                 this._startCountdown();
                 if (this.s.notifs) this._scheduleNotifications();
+                this._prefetchPrayerCalendar();
                 return;
             } catch (e) {
                 lastErr = e;
@@ -281,7 +434,7 @@ class IslamTimes {
         let shown = false;
         try {
             const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-            if (c && c.times && c.method === this.s.method && String(c.school ?? '0') === String(this.s.school) && c.city === this.loc.city && c.country === this.loc.country && c.lat === this.loc.lat && c.lng === this.loc.lng) {
+            if (this._isMatchingPrayerCache(c)) {
                 this.times = c.times;
                 this.prayerTimezone = c.timezone || this.prayerTimezone;
                 this._setEl('countdown-location', this.loc?.city || 'Local time');
@@ -292,8 +445,8 @@ class IslamTimes {
                 shown = true;
             }
         } catch (_) {}
-        this._showErr(shown
-            ? 'No connection. Showing your last saved prayer times. Retrying...'
+        this._showErr(shown || restoredCalendar
+            ? 'No connection. Showing your saved prayer times. Retrying...'
             : 'Failed to load prayer times. Check your connection. Retrying...');
         this._retryTimer = setTimeout(() => this._fetchTimes(), 30000);
     }
@@ -324,6 +477,23 @@ class IslamTimes {
             if (raw) this._setEl(elId, this._fmt(raw));
         }
         this._highlightCurrent();
+        this._syncAndroidWidget();
+    }
+
+    _syncAndroidWidget() {
+        if (!this._isAndroidApp() || !this.times) return;
+        try {
+            const payload = {
+                Fajr: this.times.Fajr,
+                Dhuhr: this.times.Dhuhr,
+                Asr: this.times.Asr,
+                Maghrib: this.times.Maghrib,
+                Isha: this.times.Isha,
+                city: this.loc?.city || '',
+                timezone: this.prayerTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+            };
+            window.AndroidApp.savePrayerWidgetData(JSON.stringify(payload));
+        } catch (_) {}
     }
 
     // ─────────────────────────────────────────────
@@ -653,6 +823,32 @@ class IslamTimes {
     // NOTIFICATIONS
     // ─────────────────────────────────────────────
     async _requestNotifPermission() {
+        if (this._isAndroidApp()) {
+            const bridge = window.AndroidApp;
+            if (!bridge?.areNotificationsAllowed) return false;
+            if (bridge.areNotificationsAllowed()) return true;
+
+            return await new Promise(resolve => {
+                let settled = false;
+                const finish = granted => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    if (window.onPrayerTimesAndroidNotificationPermissionResult === finish) {
+                        delete window.onPrayerTimesAndroidNotificationPermissionResult;
+                    }
+                    resolve(Boolean(granted));
+                };
+                const timer = setTimeout(() => finish(bridge.areNotificationsAllowed()), 60000);
+                window.onPrayerTimesAndroidNotificationPermissionResult = finish;
+                try {
+                    if (!bridge.requestNotifications()) finish(false);
+                } catch (_) {
+                    finish(false);
+                }
+            });
+        }
+
         if (!('Notification' in window)) {
             this._showErr('Your browser does not support notifications.'); return false;
         }
@@ -682,6 +878,16 @@ class IslamTimes {
         if (!ok) {
             if (typeof window.updateAlertsBadge === 'function') window.updateAlertsBadge();
             this._showErr('Please allow notifications in your browser settings.');
+            return;
+        }
+
+        if (this._isAndroidApp()) {
+            try {
+                window.AndroidApp.showTestNotification();
+                this._showToast('Test notification sent.');
+            } catch (_) {
+                this._showErr('Could not send the test notification.');
+            }
             return;
         }
 
@@ -754,7 +960,7 @@ class IslamTimes {
             const raw = this.times[name];
             if (!raw) continue;
 
-            const [h, m] = raw.split(':').map(Number);
+            const [h, m] = raw.replace(/\s+\(.*\)/, '').split(':').map(Number);
             const reminderDate = new Date(now);
             reminderDate.setHours(h, m, 0, 0);
             reminderDate.setTime(reminderDate.getTime() - offsetMs);
@@ -816,6 +1022,41 @@ class IslamTimes {
         const now = new Date();
         const offsetMs = this.s.notifOffset * 60000;
 
+        if (this._isAndroidApp()) {
+            const reminders = [];
+            for (const name of MAIN_PRAYERS) {
+                const raw = this.times[name];
+                if (!raw) continue;
+                const parts = raw.replace(/\s+\(.*\)/, '').split(':').map(Number);
+                const h = parts[0], m = parts[1];
+                if (!Number.isFinite(h) || !Number.isFinite(m)) continue;
+                const localNow = this._zonedParts(now);
+                let prayerTarget = this._zonedTimeToDate(localNow.year, localNow.month, localNow.day, h, m);
+                let triggerAt = prayerTarget.getTime() - offsetMs;
+                if (triggerAt <= now.getTime()) {
+                    const nextDay = new Date(Date.UTC(localNow.year, localNow.month - 1, localNow.day + 1));
+                    prayerTarget = this._zonedTimeToDate(
+                        nextDay.getUTCFullYear(), nextDay.getUTCMonth() + 1, nextDay.getUTCDate(), h, m
+                    );
+                    triggerAt = prayerTarget.getTime() - offsetMs;
+                }
+                reminders.push({
+                    name: name,
+                    time: this._fmt(raw),
+                    offset: this.s.notifOffset,
+                    sound: this.s.notifSound,
+                    timezone: this.prayerTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    triggerAt: triggerAt
+                });
+            }
+            try {
+                window.AndroidApp.schedulePrayerReminders(JSON.stringify(reminders));
+            } catch (_) {
+                this._showErr('Could not schedule Android prayer reminders.');
+            }
+            return;
+        }
+
         for (const name of MAIN_PRAYERS) {
             const raw = this.times[name];
             if (!raw) continue;
@@ -854,6 +1095,9 @@ class IslamTimes {
     _clearNotifTimers() {
         this._notifTimers.forEach(t => clearTimeout(t));
         this._notifTimers = [];
+        if (this._isAndroidApp()) {
+            try { window.AndroidApp?.cancelPrayerReminders?.(); } catch (_) {}
+        }
     }
 
     async _playNotifSound() {
@@ -1018,7 +1262,7 @@ class IslamTimes {
     // ─────────────────────────────────────────────
     _showInstallBtn() {
         const btn = this._getEl('install-btn');
-        if (!btn || this._isStandalone()) return;
+        if (!btn || this._isAndroidApp() || this._isStandalone()) return;
         this._updateInstallButtonLabel();
         btn.classList.remove('hidden');
         btn.classList.add('flex');
@@ -1034,7 +1278,7 @@ class IslamTimes {
     }
 
     _syncInstallButtonVisibility() {
-        if (this._isStandalone()) {
+        if (this._isAndroidApp() || this._isStandalone()) {
             this._hideInstallBtn();
             return;
         }
@@ -1333,6 +1577,10 @@ class IslamTimes {
 
     _shortestAngleDelta(from, to) {
         return ((to - from + 540) % 360) - 180;
+    }
+
+    _isAndroidApp() {
+        try { return Boolean(window.AndroidApp?.isAndroidApp?.()); } catch (_) { return false; }
     }
 
     _isStandalone() {

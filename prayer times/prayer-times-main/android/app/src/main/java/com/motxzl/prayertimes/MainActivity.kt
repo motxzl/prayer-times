@@ -41,7 +41,10 @@ class MainActivity : AppCompatActivity() {
             if (!granted) {
                 Toast.makeText(this, R.string.notification_permission_denied, Toast.LENGTH_LONG).show()
             }
-            webView.evaluateJavascript("if (window.updateAlertsBadge) window.updateAlertsBadge();", null)
+            webView.evaluateJavascript(
+                "window.onPrayerTimesAndroidNotificationPermissionResult?.($granted); if (window.updateAlertsBadge) window.updateAlertsBadge();",
+                null
+            )
         }
 
     private val locationPermissionLauncher =
@@ -115,7 +118,7 @@ class MainActivity : AppCompatActivity() {
         webView.apply {
             stopLoading()
             webChromeClient = null
-            webViewClient = null
+            webViewClient = WebViewClient()
             removeJavascriptInterface("AndroidApp")
             destroy()
         }
@@ -131,7 +134,7 @@ class MainActivity : AppCompatActivity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             databaseEnabled = true
-            geolocationEnabled = true
+            setGeolocationEnabled(true)
             loadsImagesAutomatically = true
             cacheMode = WebSettings.LOAD_DEFAULT
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
@@ -244,67 +247,44 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
+            // The JavaScript bridge waits for the permission-result callback.
             return true
         }
 
+        // On older Android versions notifications are controlled from app settings.
         return false
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 
-        val channel = NotificationChannel(
+        val manager = getSystemService(NotificationManager::class.java)
+        val soundChannel = NotificationChannel(
             PrayerReminderReceiver.CHANNEL_ID,
             getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = getString(R.string.notification_channel_description)
         }
+        val silentChannel = NotificationChannel(
+            PrayerReminderReceiver.SILENT_CHANNEL_ID,
+            getString(R.string.notification_channel_name) + " (Silent)",
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = getString(R.string.notification_channel_description)
+            setSound(null, null)
+        }
 
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        manager.createNotificationChannel(soundChannel)
+        manager.createNotificationChannel(silentChannel)
     }
 
     private fun schedulePrayerReminders(remindersJson: String) {
-        cancelPrayerReminders()
-
-        val reminders = runCatching { JSONArray(remindersJson) }.getOrNull() ?: return
-        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-
-        for (index in 0 until reminders.length()) {
-            val reminder = reminders.optJSONObject(index) ?: continue
-            val triggerAt = reminder.optLong("triggerAt", 0L)
-            if (triggerAt <= System.currentTimeMillis()) continue
-
-            val intent = Intent(this, PrayerReminderReceiver::class.java).apply {
-                putExtra(PrayerReminderReceiver.EXTRA_PRAYER_NAME, reminder.optString("name"))
-                putExtra(PrayerReminderReceiver.EXTRA_PRAYER_TIME, reminder.optString("time"))
-                putExtra(PrayerReminderReceiver.EXTRA_OFFSET, reminder.optInt("offset", 10))
-                putExtra(PrayerReminderReceiver.EXTRA_SOUND, reminder.optBoolean("sound", true))
-            }
-
-            val pendingIntent = PendingIntent.getBroadcast(
-                this,
-                REMINDER_REQUEST_CODE_BASE + index,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
-        }
+        PrayerAlarmScheduler.schedule(this, remindersJson)
     }
 
     private fun cancelPrayerReminders() {
-        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        for (index in 0 until MAX_REMINDER_ALARMS) {
-            val pendingIntent = PendingIntent.getBroadcast(
-                this,
-                REMINDER_REQUEST_CODE_BASE + index,
-                Intent(this, PrayerReminderReceiver::class.java),
-                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-            ) ?: continue
-            alarmManager.cancel(pendingIntent)
-            pendingIntent.cancel()
-        }
+        PrayerAlarmScheduler.cancel(this)
     }
 
     private fun showTestNotification() {
@@ -340,12 +320,26 @@ class MainActivity : AppCompatActivity() {
         fun showTestNotification() {
             this@MainActivity.showTestNotification()
         }
+
+        @JavascriptInterface
+        fun savePrayerWidgetData(dataJson: String) {
+            val data = runCatching { org.json.JSONObject(dataJson) }.getOrNull() ?: return
+            this@MainActivity.getSharedPreferences("prayer_schedule", Context.MODE_PRIVATE).edit()
+                .putString("fajr", data.optString("Fajr"))
+                .putString("dhuhr", data.optString("Dhuhr"))
+                .putString("asr", data.optString("Asr"))
+                .putString("maghrib", data.optString("Maghrib"))
+                .putString("isha", data.optString("Isha"))
+                .putString("city", data.optString("city"))
+                .putString("timezone", data.optString("timezone"))
+                .putLong("updated_at", System.currentTimeMillis())
+                .apply()
+            runOnUiThread { PrayerWidgetProvider.updateAllWidgets(this@MainActivity) }
+        }
     }
 
     companion object {
         private const val APP_ASSET_HOST = "appassets.androidplatform.net"
         private const val APP_URL = "https://$APP_ASSET_HOST/assets/index.html"
-        private const val REMINDER_REQUEST_CODE_BASE = 7100
-        private const val MAX_REMINDER_ALARMS = 8
     }
 }
