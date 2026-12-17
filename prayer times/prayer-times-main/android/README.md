@@ -33,4 +33,4 @@ The repository workflow `.github/workflows/android-apk.yml` builds a debug APK o
 
 ## Offline limitation
 
-The device must successfully sync the selected location and calculation method at least once while online. The app then keeps the current and next month cached. A newly selected location or calculation method needs an initial sync before its offline calendar is available.
+The device must successfully sync the selected location and calculation method at least once while online. The app then keeps the current and next month cached. A newly selected location or calculation method needs an initial sync before its offline calendar is available. Android can defer inexact alarms because of battery optimization, and scheduled reminders are not yet restored automatically after a device reboot.
