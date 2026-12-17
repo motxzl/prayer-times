@@ -16,6 +16,7 @@ function mount(){
  <div class="wird-audio-bar"><div><span class="wird-kicker">RECITATION</span><strong id="wird-audio-title">Choose a Surah to listen</strong></div><audio id="wird-audio" controls preload="none"></audio></div>
  <p class="wird-source-note">Quran text and recitation are loaded from AlQuran Cloud. Internet is required for first load; offline availability is not claimed in this web preview.</p>`;
  main.appendChild(page);
+ const home=$('app-page-home');if(home&&!$('wird-home-quran-link')){const entry=document.createElement('button');entry.id='wird-home-quran-link';entry.type='button';entry.className='wird-home-quran-link';entry.innerHTML='<span>۞</span><span><b>Open the Holy Quran</b><small>Read and listen · القرآن الكريم</small></span><span aria-hidden="true">→</span>';entry.addEventListener('click',()=>showQuran());home.insertBefore(entry,home.firstChild);}
  const shell=$('bottom-nav-shell');
  if(shell&&!$('wird-quran-tab')){const b=document.createElement('button');b.id='wird-quran-tab';b.type='button';b.className='nav-tab group relative flex h-12 min-w-0 flex-1 items-center justify-center rounded-2xl px-1 text-slate-400';b.innerHTML='<span class="flex flex-col items-center gap-0.5"><span aria-hidden="true">۞</span><span class="text-[11px]">Quran</span></span>';b.addEventListener('click',()=>showQuran());shell.appendChild(b)}
  $('wird-quran-back').addEventListener('click',()=>showHome());
