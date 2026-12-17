@@ -30,6 +30,10 @@ android {
     namespace = "com.motxzl.prayertimes"
     compileSdk = 34
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.motxzl.prayertimes"
         minSdk = 26
