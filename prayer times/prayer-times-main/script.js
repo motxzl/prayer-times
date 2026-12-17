@@ -477,6 +477,22 @@ class IslamTimes {
             if (raw) this._setEl(elId, this._fmt(raw));
         }
         this._highlightCurrent();
+        this._syncAndroidWidget();
+    }
+
+    _syncAndroidWidget() {
+        if (!this._isAndroidApp() || !this.times) return;
+        try {
+            const payload = {
+                Fajr: this.times.Fajr,
+                Dhuhr: this.times.Dhuhr,
+                Asr: this.times.Asr,
+                Maghrib: this.times.Maghrib,
+                Isha: this.times.Isha,
+                city: this.loc?.city || ''
+            };
+            window.AndroidApp.savePrayerWidgetData(JSON.stringify(payload));
+        } catch (_) {}
     }
 
     // ─────────────────────────────────────────────
