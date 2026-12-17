@@ -5,9 +5,10 @@ The Android app packages the web experience inside a native Android shell. The c
 ## Offline and online behavior
 
 - The interface, styles, fonts, scripts, icons, and feature pages are bundled as local Android assets.
-- Today's last successfully synced prayer schedule is restored immediately from local storage when offline.
-- The live countdown continues locally using the saved schedule.
-- When connectivity returns, the app refreshes prayer times from Aladhan.
+- The app restores the saved prayer schedule immediately when offline.
+- When online, it preloads the current and following month's prayer calendars for the selected location and calculation settings.
+- The live countdown continues locally from the cached calendar, including across a month boundary when the next month was synced.
+- When connectivity returns, the app refreshes today's schedule and renews the calendar cache.
 - GPS and Qibla location use Android/browser location and device orientation permissions.
 - Prayer reminders use Android AlarmManager and native notifications, so they can fire after the app is closed. Android may defer inexact alarms under battery restrictions.
 - Web/PWA install prompts and browser service-worker registration are disabled inside the APK.
@@ -30,6 +31,6 @@ The APK is generated at:
 
 The repository workflow `.github/workflows/android-apk.yml` builds a debug APK on pushes to the Android offline-first feature branch and uploads it as a downloadable workflow artifact.
 
-## Current offline limitation
+## Offline limitation
 
-Offline prayer times require at least one successful sync for the current date and selected location/calculation settings. If the date changes while the device remains offline, connect once to refresh the new day's schedule. The next reliability improvement is a preloaded monthly calendar for longer offline periods.
+The device must successfully sync the selected location and calculation method at least once while online. The app then keeps the current and next month cached. A newly selected location or calculation method needs an initial sync before its offline calendar is available.
