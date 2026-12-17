@@ -23,11 +23,25 @@ object PrayerAlarmScheduler {
 
         val reminders = runCatching { JSONArray(remindersJson) }.getOrNull() ?: return
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val now = System.currentTimeMillis()
+        var adjustedPastReminders = false
 
         for (index in 0 until minOf(reminders.length(), MAX_REMINDERS)) {
             val reminder = reminders.optJSONObject(index) ?: continue
-            val triggerAt = reminder.optLong("triggerAt", 0L)
-            if (triggerAt <= System.currentTimeMillis()) continue
+            var triggerAt = reminder.optLong("triggerAt", 0L)
+            if (triggerAt <= 0L) continue
+            if (triggerAt <= now) {
+                val zone = runCatching {
+                    java.time.ZoneId.of(reminder.optString("timezone").ifBlank {
+                        java.time.ZoneId.systemDefault().id
+                    })
+                }.getOrDefault(java.time.ZoneId.systemDefault())
+                var next = java.time.Instant.ofEpochMilli(triggerAt).atZone(zone).plusDays(1)
+                while (next.toInstant().toEpochMilli() <= now) next = next.plusDays(1)
+                triggerAt = next.toInstant().toEpochMilli()
+                reminder.put("triggerAt", triggerAt)
+                adjustedPastReminders = true
+            }
 
             val intent = Intent(context, PrayerReminderReceiver::class.java).apply {
                 putExtra(PrayerReminderReceiver.EXTRA_PRAYER_NAME, reminder.optString("name"))
@@ -45,6 +59,10 @@ object PrayerAlarmScheduler {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+        }
+        if (adjustedPastReminders) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().putString(KEY_REMINDERS, reminders.toString()).apply()
         }
     }
 
