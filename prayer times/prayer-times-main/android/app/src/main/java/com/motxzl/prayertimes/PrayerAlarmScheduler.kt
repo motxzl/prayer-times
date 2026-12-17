@@ -101,5 +101,16 @@ object PrayerAlarmScheduler {
         )
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTrigger, pendingIntent)
+
+        // Keep the persisted schedule in sync so a later reboot restores the
+        // next occurrence rather than the already-fired original alarm.
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val saved = runCatching { JSONArray(prefs.getString(KEY_REMINDERS, "[]")) }.getOrNull()
+        val index = requestCode - REQUEST_CODE_BASE
+        val reminder = saved?.optJSONObject(index)
+        if (reminder != null) {
+            reminder.put("triggerAt", nextTrigger)
+            prefs.edit().putString(KEY_REMINDERS, saved.toString()).apply()
+        }
     }
 }
