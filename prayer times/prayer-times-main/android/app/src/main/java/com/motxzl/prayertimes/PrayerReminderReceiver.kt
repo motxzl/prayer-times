@@ -73,5 +73,6 @@ class PrayerReminderReceiver : BroadcastReceiver() {
         const val EXTRA_BODY = "body"
         const val EXTRA_REQUEST_CODE = "request_code"
         const val EXTRA_TRIGGER_AT = "trigger_at"
+        const val EXTRA_TIMEZONE = "timezone"
     }
 }
