@@ -489,7 +489,8 @@ class IslamTimes {
                 Asr: this.times.Asr,
                 Maghrib: this.times.Maghrib,
                 Isha: this.times.Isha,
-                city: this.loc?.city || ''
+                city: this.loc?.city || '',
+                timezone: this.prayerTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone
             };
             window.AndroidApp.savePrayerWidgetData(JSON.stringify(payload));
         } catch (_) {}
