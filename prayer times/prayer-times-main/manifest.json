@@ -1,11 +1,11 @@
 {
-  "name": "PrayerTimes — أوقات الصلاة",
-  "short_name": "PrayerTimes",
-  "description": "Prayer times, Hijri calendar, Qibla, and prayer reminders in one calm, accessible experience.",
+  "name": "WIRD — ورد",
+  "short_name": "WIRD",
+  "description": "Prayer times, Quran, recitations, Qibla and daily worship in one calm companion.",
   "id": "./",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080f1b",
+  "background_color": "#08131f",
   "theme_color": "#101b2c",
   "orientation": "any",
   "scope": "./",
@@ -16,7 +16,12 @@
     "religion"
   ],
   "icons": [
-    { "src": "favicon-v2.svg?v=1", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "icons/app-icon.svg?v=7",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ],
   "screenshots": [
     {
@@ -24,7 +29,7 @@
       "sizes": "390x844",
       "type": "image/svg+xml",
       "form_factor": "narrow",
-      "label": "PrayerTimes app home"
+      "label": "WIRD home"
     }
   ]
 }
