@@ -267,6 +267,104 @@ class IslamTimes {
         }
     }
 
+    _calendarCacheKey(year, month) {
+        const place = this.loc?.lat != null && this.loc?.lng != null
+            ? Number(this.loc.lat).toFixed(4) + ',' + Number(this.loc.lng).toFixed(4)
+            : (this.loc?.city || '') + ',' + (this.loc?.country || '');
+        return 'it_calendar_v1_' + encodeURIComponent(place) + '_' +
+            this.s.method + '_' + this.s.school + '_' + year + '-' + String(month).padStart(2, '0');
+    }
+
+    _restoreCachedCalendar() {
+        if (!this.loc) return false;
+        try {
+            let timezone = this.prayerTimezone;
+            const last = JSON.parse(localStorage.getItem('it_last_times') || 'null');
+            if (last?.timezone) timezone = last.timezone;
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: timezone,
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).formatToParts(new Date());
+            const part = type => parts.find(item => item.type === type)?.value || '';
+            const day = part('day'), month = part('month'), year = part('year');
+            const key = this._calendarCacheKey(Number(year), Number(month));
+            const cache = JSON.parse(localStorage.getItem(key) || 'null');
+            if (!Array.isArray(cache?.data)) return false;
+            const dateKey = day + '-' + month + '-' + year;
+            const entry = cache.data.find(item => item?.date?.gregorian?.date === dateKey);
+            if (!entry?.timings || !entry?.date) return false;
+
+            this.times = entry.timings;
+            this.prayerTimezone = cache.timezone || entry.meta?.timezone || timezone;
+            this._setEl('countdown-location', this.loc?.city || 'Local time');
+            this._updateDates(entry.date);
+            this._renderTimes();
+            this._calcNext();
+            this._startCountdown();
+            if (this.s.notifs) this._scheduleNotifications();
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    async _prefetchPrayerCalendar() {
+        if (!this.loc || !navigator.onLine) return;
+        try {
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: this.prayerTimezone,
+                month: '2-digit',
+                year: 'numeric'
+            }).formatToParts(new Date());
+            const get = type => Number(parts.find(item => item.type === type)?.value || 0);
+            const baseYear = get('year'), baseMonth = get('month');
+            if (!baseYear || !baseMonth) return;
+
+            // Keep this month and next month available for extended offline use.
+            for (let offset = 0; offset <= 1; offset++) {
+                const date = new Date(Date.UTC(baseYear, baseMonth - 1 + offset, 1));
+                const year = date.getUTCFullYear(), month = date.getUTCMonth() + 1;
+                const key = this._calendarCacheKey(year, month);
+                let existing = null;
+                try { existing = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) {}
+                if (Array.isArray(existing?.data) && Date.now() - Number(existing.savedAt || 0) < 24 * 60 * 60 * 1000) continue;
+
+                const base = 'https://api.aladhan.com/v1';
+                const url = this.loc.lat != null && this.loc.lng != null
+                    ? base + '/calendar/' + year + '/' + month +
+                      '?latitude=' + encodeURIComponent(this.loc.lat) +
+                      '&longitude=' + encodeURIComponent(this.loc.lng) +
+                      '&method=' + encodeURIComponent(this.s.method) +
+                      '&school=' + encodeURIComponent(this.s.school)
+                    : base + '/calendarByCity/' + year + '/' + month +
+                      '?city=' + encodeURIComponent(this.loc.city) +
+                      '&country=' + encodeURIComponent(this.loc.country) +
+                      '&method=' + encodeURIComponent(this.s.method) +
+                      '&school=' + encodeURIComponent(this.s.school);
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 12000);
+                try {
+                    const response = await fetch(url, { signal: controller.signal });
+                    const payload = await response.json();
+                    if (response.ok && payload.code === 200 && Array.isArray(payload.data)) {
+                        const timezone = payload.data[0]?.meta?.timezone || this.prayerTimezone;
+                        localStorage.setItem(key, JSON.stringify({
+                            data: payload.data,
+                            timezone: timezone,
+                            savedAt: Date.now()
+                        }));
+                    }
+                } finally {
+                    clearTimeout(timeout);
+                }
+            }
+        } catch (_) {
+            // The daily schedule and last-good cache remain available if prefetch fails.
+        }
+    }
+
     async _fetchTimes() {
         if (!this.loc) return;
         clearTimeout(this._retryTimer);
@@ -277,11 +375,14 @@ class IslamTimes {
             : `${base}/timingsByCity?city=${encodeURIComponent(this.loc.city)}&country=${encodeURIComponent(this.loc.country)}&method=${this.s.method}&school=${this.s.school}`;
         const cacheKey = 'it_last_times';
 
-        // Restore today's saved schedule immediately so the countdown remains
-        // usable offline while a background refresh is attempted.
+        // Restore a locally cached calendar day immediately. The app preloads
+        // this month and next month whenever it has a network connection.
+        const restoredCalendar = this._restoreCachedCalendar();
+
+        // Retain a same-day single-response fallback for older installations.
         try {
             const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-            if (this._isMatchingPrayerCache(cached)) {
+            if (!restoredCalendar && this._isMatchingPrayerCache(cached)) {
                 this.times = cached.times;
                 this.prayerTimezone = cached.timezone || this.prayerTimezone;
                 this._setEl('countdown-location', this.loc?.city || 'Local time');
@@ -315,6 +416,7 @@ class IslamTimes {
                 this._calcNext();
                 this._startCountdown();
                 if (this.s.notifs) this._scheduleNotifications();
+                this._prefetchPrayerCalendar();
                 return;
             } catch (e) {
                 lastErr = e;
@@ -338,8 +440,8 @@ class IslamTimes {
                 shown = true;
             }
         } catch (_) {}
-        this._showErr(shown
-            ? 'No connection. Showing your last saved prayer times. Retrying...'
+        this._showErr(shown || restoredCalendar
+            ? 'No connection. Showing your saved prayer times. Retrying...'
             : 'Failed to load prayer times. Check your connection. Retrying...');
         this._retryTimer = setTimeout(() => this._fetchTimes(), 30000);
     }
