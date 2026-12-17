@@ -15,7 +15,7 @@ object PrayerAlarmScheduler {
     private const val MAX_REMINDERS = 8
 
     fun schedule(context: Context, remindersJson: String, persist: Boolean = true) {
-        cancel(context)
+        cancel(context, clearSaved = false)
         if (persist) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putString(KEY_REMINDERS, remindersJson).apply()
@@ -47,7 +47,11 @@ object PrayerAlarmScheduler {
         }
     }
 
-    fun cancel(context: Context) {
+    fun cancel(context: Context, clearSaved: Boolean = true) {
+        if (clearSaved) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().remove(KEY_REMINDERS).apply()
+        }
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         for (index in 0 until MAX_REMINDERS) {
             val pendingIntent = PendingIntent.getBroadcast(
