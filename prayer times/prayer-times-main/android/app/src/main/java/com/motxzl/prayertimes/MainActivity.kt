@@ -331,6 +331,7 @@ class MainActivity : AppCompatActivity() {
                 .putString("maghrib", data.optString("Maghrib"))
                 .putString("isha", data.optString("Isha"))
                 .putString("city", data.optString("city"))
+                .putString("timezone", data.optString("timezone"))
                 .putLong("updated_at", System.currentTimeMillis())
                 .apply()
             runOnUiThread { PrayerWidgetProvider.updateAllWidgets(this@MainActivity) }
