@@ -36,6 +36,7 @@ object PrayerAlarmScheduler {
                 putExtra(PrayerReminderReceiver.EXTRA_SOUND, reminder.optBoolean("sound", true))
                 putExtra(PrayerReminderReceiver.EXTRA_REQUEST_CODE, REQUEST_CODE_BASE + index)
                 putExtra(PrayerReminderReceiver.EXTRA_TRIGGER_AT, triggerAt)
+                putExtra(PrayerReminderReceiver.EXTRA_TIMEZONE, reminder.optString("timezone"))
             }
             val pendingIntent = PendingIntent.getBroadcast(
                 context,
@@ -77,14 +78,17 @@ object PrayerAlarmScheduler {
         if (requestCode < REQUEST_CODE_BASE || requestCode >= REQUEST_CODE_BASE + MAX_REMINDERS ||
             previousTrigger <= 0L) return
 
-        val next = Calendar.getInstance().apply {
-            timeInMillis = previousTrigger
-            add(Calendar.DAY_OF_YEAR, 1)
-            while (timeInMillis <= System.currentTimeMillis()) {
-                add(Calendar.DAY_OF_YEAR, 1)
+        val zone = runCatching {
+            java.time.ZoneId.of(source.getStringExtra(PrayerReminderReceiver.EXTRA_TIMEZONE)
+                ?.takeIf { it.isNotBlank() } ?: java.time.ZoneId.systemDefault().id)
+        }.getOrDefault(java.time.ZoneId.systemDefault())
+        val nextTrigger = runCatching {
+            var next = java.time.Instant.ofEpochMilli(previousTrigger).atZone(zone).plusDays(1)
+            while (next.toInstant().toEpochMilli() <= System.currentTimeMillis()) {
+                next = next.plusDays(1)
             }
-        }
-        val nextTrigger = next.timeInMillis
+            next.toInstant().toEpochMilli()
+        }.getOrElse { previousTrigger + 86_400_000L }
         val nextIntent = Intent(context, PrayerReminderReceiver::class.java).apply {
             putExtras(source)
             putExtra(PrayerReminderReceiver.EXTRA_TRIGGER_AT, nextTrigger)
