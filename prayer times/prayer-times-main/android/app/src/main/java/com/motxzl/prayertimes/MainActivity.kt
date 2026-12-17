@@ -258,15 +258,25 @@ class MainActivity : AppCompatActivity() {
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 
-        val channel = NotificationChannel(
+        val manager = getSystemService(NotificationManager::class.java)
+        val soundChannel = NotificationChannel(
             PrayerReminderReceiver.CHANNEL_ID,
             getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = getString(R.string.notification_channel_description)
         }
+        val silentChannel = NotificationChannel(
+            PrayerReminderReceiver.SILENT_CHANNEL_ID,
+            getString(R.string.notification_channel_name) + " (Silent)",
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = getString(R.string.notification_channel_description)
+            setSound(null, null)
+        }
 
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        manager.createNotificationChannel(soundChannel)
+        manager.createNotificationChannel(silentChannel)
     }
 
     private fun schedulePrayerReminders(remindersJson: String) {
