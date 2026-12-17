@@ -140,7 +140,8 @@ data class PrayerTimesSchedule(
     val dhuhr: String,
     val asr: String,
     val maghrib: String,
-    val isha: String
+    val isha: String,
+    val timezone: String
 ) {
     fun getCurrentPrayer(): String {
         val entries = listOf(
@@ -158,9 +159,10 @@ data class PrayerTimesSchedule(
         }
 
         if (entries.isEmpty()) return "—"
-        val now = java.util.Calendar.getInstance()
-        val currentMinute = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 +
-            now.get(java.util.Calendar.MINUTE)
+        val zone = runCatching { java.time.ZoneId.of(timezone) }
+            .getOrDefault(java.time.ZoneId.systemDefault())
+        val now = java.time.ZonedDateTime.now(zone)
+        val currentMinute = now.hour * 60 + now.minute
         return entries.lastOrNull { it.second <= currentMinute }?.first ?: entries.last().first
     }
 }
@@ -174,7 +176,8 @@ object PrayerScheduleManager {
             dhuhr = prefs.getString("dhuhr", null) ?: "—",
             asr = prefs.getString("asr", null) ?: "—",
             maghrib = prefs.getString("maghrib", null) ?: "—",
-            isha = prefs.getString("isha", null) ?: "—"
+            isha = prefs.getString("isha", null) ?: "—",
+            timezone = prefs.getString("timezone", null) ?: java.time.ZoneId.systemDefault().id
         )
     }
 }
