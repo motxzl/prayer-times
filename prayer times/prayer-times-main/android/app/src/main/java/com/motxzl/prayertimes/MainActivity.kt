@@ -345,6 +345,21 @@ class MainActivity : AppCompatActivity() {
         fun showTestNotification() {
             this@MainActivity.showTestNotification()
         }
+
+        @JavascriptInterface
+        fun savePrayerWidgetData(dataJson: String) {
+            val data = runCatching { org.json.JSONObject(dataJson) }.getOrNull() ?: return
+            getSharedPreferences("prayer_schedule", Context.MODE_PRIVATE).edit()
+                .putString("fajr", data.optString("Fajr"))
+                .putString("dhuhr", data.optString("Dhuhr"))
+                .putString("asr", data.optString("Asr"))
+                .putString("maghrib", data.optString("Maghrib"))
+                .putString("isha", data.optString("Isha"))
+                .putString("city", data.optString("city"))
+                .putLong("updated_at", System.currentTimeMillis())
+                .apply()
+            runOnUiThread { PrayerWidgetProvider.updateAllWidgets(this@MainActivity) }
+        }
     }
 
     companion object {
