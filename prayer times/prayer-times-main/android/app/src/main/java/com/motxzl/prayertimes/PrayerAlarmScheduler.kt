@@ -1,0 +1,97 @@
+package com.motxzl.prayertimes
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import org.json.JSONArray
+import java.util.Calendar
+
+/** Schedules the next occurrence of each daily prayer reminder. */
+object PrayerAlarmScheduler {
+    private const val PREFS = "prayer_schedule"
+    private const val KEY_REMINDERS = "reminders_json"
+    private const val REQUEST_CODE_BASE = 7100
+    private const val MAX_REMINDERS = 8
+
+    fun schedule(context: Context, remindersJson: String, persist: Boolean = true) {
+        cancel(context)
+        if (persist) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().putString(KEY_REMINDERS, remindersJson).apply()
+        }
+
+        val reminders = runCatching { JSONArray(remindersJson) }.getOrNull() ?: return
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+
+        for (index in 0 until minOf(reminders.length(), MAX_REMINDERS)) {
+            val reminder = reminders.optJSONObject(index) ?: continue
+            val triggerAt = reminder.optLong("triggerAt", 0L)
+            if (triggerAt <= System.currentTimeMillis()) continue
+
+            val intent = Intent(context, PrayerReminderReceiver::class.java).apply {
+                putExtra(PrayerReminderReceiver.EXTRA_PRAYER_NAME, reminder.optString("name"))
+                putExtra(PrayerReminderReceiver.EXTRA_PRAYER_TIME, reminder.optString("time"))
+                putExtra(PrayerReminderReceiver.EXTRA_OFFSET, reminder.optInt("offset", 10))
+                putExtra(PrayerReminderReceiver.EXTRA_SOUND, reminder.optBoolean("sound", true))
+                putExtra(PrayerReminderReceiver.EXTRA_REQUEST_CODE, REQUEST_CODE_BASE + index)
+                putExtra(PrayerReminderReceiver.EXTRA_TRIGGER_AT, triggerAt)
+            }
+            val pendingIntent = PendingIntent.getBroadcast(
+                context,
+                REQUEST_CODE_BASE + index,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+        }
+    }
+
+    fun cancel(context: Context) {
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        for (index in 0 until MAX_REMINDERS) {
+            val pendingIntent = PendingIntent.getBroadcast(
+                context,
+                REQUEST_CODE_BASE + index,
+                Intent(context, PrayerReminderReceiver::class.java),
+                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            ) ?: continue
+            alarmManager.cancel(pendingIntent)
+            pendingIntent.cancel()
+        }
+    }
+
+    fun restoreAfterReboot(context: Context) {
+        val json = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_REMINDERS, null) ?: return
+        schedule(context, json, persist = false)
+    }
+
+    fun scheduleNextDay(context: Context, source: Intent) {
+        val requestCode = source.getIntExtra(PrayerReminderReceiver.EXTRA_REQUEST_CODE, -1)
+        val previousTrigger = source.getLongExtra(PrayerReminderReceiver.EXTRA_TRIGGER_AT, 0L)
+        if (requestCode < REQUEST_CODE_BASE || requestCode >= REQUEST_CODE_BASE + MAX_REMINDERS ||
+            previousTrigger <= 0L) return
+
+        val next = Calendar.getInstance().apply {
+            timeInMillis = previousTrigger
+            add(Calendar.DAY_OF_YEAR, 1)
+            while (timeInMillis <= System.currentTimeMillis()) {
+                add(Calendar.DAY_OF_YEAR, 1)
+            }
+        }
+        val nextTrigger = next.timeInMillis
+        val nextIntent = Intent(context, PrayerReminderReceiver::class.java).apply {
+            putExtras(source)
+            putExtra(PrayerReminderReceiver.EXTRA_TRIGGER_AT, nextTrigger)
+        }
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            requestCode,
+            nextIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTrigger, pendingIntent)
+    }
+}
