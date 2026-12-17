@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="PrayerTimes - Islamic Prayer Times">
-    <meta name="description" content="PrayerTimes — accurate prayer times, Qibla direction, prayer reminders, Hijri calendar and daily worship tools.">
+    <meta name="title" content="WIRD — Your Daily Islamic Companion">
+    <meta name="description" content="WIRD — accurate prayer times, Qibla direction, prayer reminders, Hijri calendar and daily worship tools.">
     <meta name="theme-color" content="#101b2c">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="author" content="motxzl">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="PrayerTimes">
-    <meta property="og:title" content="PrayerTimes | Prayer times, beautifully clear">
+    <meta name="apple-mobile-web-app-title" content="WIRD">
+    <meta property="og:title" content="WIRD | Prayer, Quran & Daily Worship">
     <meta property="og:description" content="Accurate prayer times, live countdowns, Qibla direction and thoughtful daily worship tools — all in one place.">
     <meta property="og:url" content="https://prayertimes-public.vercel.app/?share=20261215">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PrayerTimes">
+    <meta property="og:site_name" content="WIRD">
     <meta property="og:image" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
     <meta property="og:image:secure_url" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="256">
     <meta property="og:image:height" content="256">
-    <meta property="og:image:alt" content="PrayerTimes — accurate prayer times and daily worship tools">
+    <meta property="og:image:alt" content="WIRD — accurate prayer times and daily worship tools">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PrayerTimes | Prayer times, beautifully clear">
+    <meta name="twitter:title" content="WIRD | Prayer, Quran & Daily Worship">
     <meta name="twitter:description" content="Accurate prayer times, live countdowns, Qibla direction and thoughtful daily worship tools.">
     <meta name="twitter:image" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
     <link rel="manifest" href="manifest.json?v=5">
     <link rel="icon" type="image/svg+xml" href="favicon-v2.svg?v=1">
     <link rel="shortcut icon" type="image/svg+xml" href="favicon-v2.svg?v=1">
-    <link rel="apple-touch-icon" href="icons/app-icon.svg?v=6">
+    <link rel="apple-touch-icon" href="icons/app-icon.svg?v=7">
 
     <!-- Custom Styles (all local, no external hosts) -->
 <link rel="stylesheet" href="style.css">
@@ -156,10 +156,10 @@ body[data-theme]{
             <div class="home-brand-bar">
                 <div class="home-brand-identity">
                     <div class="logo-mark home-logo-mark">
-                        <img src="icons/app-icon.svg" alt="PrayerTimes logo" class="app-logo-image h-10 w-10 object-contain">
+                        <img src="icons/app-icon.svg" alt="WIRD logo" class="app-logo-image h-10 w-10 object-contain">
                     </div>
                     <div class="hero-brand-copy">
-                        <h1 class="home-brand-title">PrayerTimes</h1>
+                        <h1 class="home-brand-title">WIRD</h1>
                         <p class="home-brand-subtitle font-arabic">أوقات الصلاة</p>
                     </div>
                 </div>
@@ -723,7 +723,7 @@ body[data-theme]{
         <div class="side-menu-heading">
             <div class="side-menu-brand">
                 <span class="side-menu-brand-icon"><img src="icons/app-icon.svg" alt="" class="side-menu-app-logo"></span>
-                <span><strong>PrayerTimes</strong><small>Your daily companion</small></span>
+                <span><strong>WIRD</strong><small>Your daily companion</small></span>
             </div>
             <button type="button" id="side-menu-close" class="side-menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
@@ -918,7 +918,7 @@ body[data-theme]{
                 if (spec.key !== 'home') {
                     const bar = document.createElement('div');
                     bar.className = 'app-page-heading';
-                    bar.innerHTML = '<button type="button" class="page-menu-open" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button><div><p>PrayerTimes</p><h1>' + spec.title + '</h1></div>';
+                    bar.innerHTML = '<button type="button" class="page-menu-open" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button><div><p>WIRD</p><h1>' + spec.title + '</h1></div>';
                     page.insertBefore(bar, page.firstChild);
                 }
                 fragment.appendChild(page);
@@ -1092,5 +1092,6 @@ body[data-theme]{
     <script src="script.js?v=5"></script>
     <script src="motion.js"></script>
     <script src="features.js?v=2"></script>
+<script src="wird-quran.js?v=1" defer></script>
 </body>
 </html>
