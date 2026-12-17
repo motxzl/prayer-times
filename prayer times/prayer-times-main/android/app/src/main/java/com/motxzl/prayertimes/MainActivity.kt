@@ -349,7 +349,7 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun savePrayerWidgetData(dataJson: String) {
             val data = runCatching { org.json.JSONObject(dataJson) }.getOrNull() ?: return
-            getSharedPreferences("prayer_schedule", Context.MODE_PRIVATE).edit()
+            this@MainActivity.getSharedPreferences("prayer_schedule", Context.MODE_PRIVATE).edit()
                 .putString("fajr", data.optString("Fajr"))
                 .putString("dhuhr", data.optString("Dhuhr"))
                 .putString("asr", data.optString("Asr"))
