@@ -35,174 +35,165 @@
             android:tint="@color/widget_text_primary" />
     </LinearLayout>
 
-    <!-- Prayer Times List -->
-    <ScrollView
+    <!-- Prayer Times List: plain LinearLayout rows, no ScrollView.
+         RemoteViews (and therefore app widgets) only support
+         FrameLayout, LinearLayout, RelativeLayout, GridLayout, GridView,
+         ListView, StackView, ViewFlipper and AdapterViewFlipper. -->
+
+    <!-- Fajr -->
+    <LinearLayout
+        android:id="@+id/prayer_fajr_item"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_chip_background"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_weight="1"
+            android:text="@string/prayer_fajr"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <!-- Fajr -->
-            <LinearLayout
-                android:id="@+id/prayer_fajr_item"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/widget_chip_background"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/prayer_fajr_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--:--"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/prayer_fajr"
-                    android:textColor="@color/widget_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+    <!-- Dhuhr -->
+    <LinearLayout
+        android:id="@+id/prayer_dhuhr_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_chip_background"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/prayer_fajr_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="04:35"
-                    android:textColor="@color/widget_text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/prayer_dhuhr"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <!-- Dhuhr -->
-            <LinearLayout
-                android:id="@+id/prayer_dhuhr_item"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/widget_chip_background"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/prayer_dhuhr_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--:--"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/prayer_dhuhr"
-                    android:textColor="@color/widget_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+    <!-- Asr -->
+    <LinearLayout
+        android:id="@+id/prayer_asr_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_chip_background"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/prayer_dhuhr_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="11:56"
-                    android:textColor="@color/widget_text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/prayer_asr"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <!-- Asr -->
-            <LinearLayout
-                android:id="@+id/prayer_asr_item"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/widget_chip_background"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/prayer_asr_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--:--"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/prayer_asr"
-                    android:textColor="@color/widget_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+    <!-- Maghrib -->
+    <LinearLayout
+        android:id="@+id/prayer_maghrib_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_chip_background"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/prayer_asr_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="15:29"
-                    android:textColor="@color/widget_text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/prayer_maghrib"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <!-- Maghrib -->
-            <LinearLayout
-                android:id="@+id/prayer_maghrib_item"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/widget_chip_background"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/prayer_maghrib_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--:--"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/prayer_maghrib"
-                    android:textColor="@color/widget_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+    <!-- Isha -->
+    <LinearLayout
+        android:id="@+id/prayer_isha_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_chip_background"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/prayer_maghrib_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="18:18"
-                    android:textColor="@color/widget_text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/prayer_isha"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <!-- Isha -->
-            <LinearLayout
-                android:id="@+id/prayer_isha_item"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/widget_chip_background"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/prayer_isha"
-                    android:textColor="@color/widget_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/prayer_isha_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="19:38"
-                    android:textColor="@color/widget_text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
+        <TextView
+            android:id="@+id/prayer_isha_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--:--"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <!-- Footer with Last Update -->
     <TextView
         android:id="@+id/widget_last_update"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Updated: 14:30"
+        android:text=""
         android:textColor="@color/widget_text_secondary"
         android:textSize="11sp"
         android:gravity="center"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="6dp" />
 
 </LinearLayout>
