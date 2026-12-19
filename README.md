@@ -136,3 +136,7 @@ Made with ❤️ for the Ummah. Free to use and modify.
 ---
 
 **Note**: This is a client-side only application. No server or database required. All data is fetched from public APIs and stored locally in the browser.
+
+## Preview baseline
+
+This branch is reserved for reviewing the classic dark-green PrayerTimes interface before any restoration work is merged.
