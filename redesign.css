@@ -225,3 +225,108 @@ button:disabled {
     .reveal { opacity: 1 !important; transform: none !important; }
     .prayer-card, #next-prayer-card, button, a { transform: none !important; }
 }
+
+
+/* Wird visual system — strict motion, surface and shadow tokens.
+   Intentionally changes paint and compositor effects only; no layout values. */
+:root {
+    --motion-ease: cubic-bezier(.2,.75,.25,1);
+    --motion-press: 110ms;
+    --motion-state: 190ms;
+    --motion-enter: 300ms;
+    --motion-slow: 520ms;
+
+    --surface-material: linear-gradient(158deg, rgba(246,242,233,.09), rgba(246,242,233,.03));
+    --shadow-low: inset 0 1px 0 rgba(255,255,255,.055), 0 2px 8px rgba(0,0,0,.10);
+    --shadow-mid: inset 0 1px 0 rgba(255,255,255,.055), 0 8px 24px rgba(0,0,0,.16);
+    --shadow-high: inset 0 1px 0 rgba(255,255,255,.055), 0 20px 56px rgba(0,0,0,.22);
+}
+body:not(.dark) {
+    --surface-material: linear-gradient(158deg, rgba(23,32,51,.03), rgba(23,32,51,.01));
+    --shadow-low: inset 0 1px 0 rgba(255,255,255,.055), 0 2px 8px rgba(23,32,51,.035);
+    --shadow-mid: inset 0 1px 0 rgba(255,255,255,.055), 0 8px 24px rgba(23,32,51,.055);
+    --shadow-high: inset 0 1px 0 rgba(255,255,255,.055), 0 20px 56px rgba(23,32,51,.075);
+}
+
+/* One easing curve and four durations. No animated layout or paint properties. */
+*, *::before, *::after {
+    transition-property: none !important;
+    animation-timing-function: var(--motion-ease) !important;
+    scroll-behavior: auto !important;
+}
+html { scroll-behavior: auto !important; }
+body { transition: none !important; }
+:where(a, button, .prayer-card, #next-prayer-card, #location-toggle, #install-button) {
+    transition-property: transform, opacity !important;
+    transition-timing-function: var(--motion-ease) !important;
+    transition-duration: var(--motion-state) !important;
+}
+:where(button, a, #location-toggle, #install-button):active {
+    transition-duration: var(--motion-press) !important;
+}
+:where(.reveal, #main-content, .animate-fade-in) {
+    transition-property: transform, opacity !important;
+    transition-duration: var(--motion-enter) !important;
+    transition-timing-function: var(--motion-ease) !important;
+}
+#loading { transition: opacity var(--motion-state) var(--motion-ease) !important; }
+.prayer-card, #next-prayer-card { transition-duration: var(--motion-state) !important; }
+
+/* Disable legacy effects that animate background, border, width or position. */
+.loading::after, .loading-pulse, .countdown-active { animation: none !important; }
+.animate-fade-in {
+    animation-duration: var(--motion-enter) !important;
+    animation-timing-function: var(--motion-ease) !important;
+}
+#next-prayer-card::after {
+    animation: hero-glow var(--motion-slow) var(--motion-ease) infinite alternate !important;
+}
+@keyframes hero-glow {
+    from { opacity: .55; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1.08); }
+}
+
+/* Shared ink material across surfaces; retain all existing box dimensions. */
+.glass,
+#main-content > .bg-white\/5,
+#main-content .bg-slate-800\/30,
+.prayer-card,
+.prayer-card.bg-white\/5,
+#next-prayer-card,
+#location-toggle,
+#theme-toggle,
+#detect-location,
+#manual-location,
+footer a {
+    background-image: var(--surface-material) !important;
+}
+.prayer-card { box-shadow: var(--shadow-low) !important; }
+.prayer-card:hover { box-shadow: var(--shadow-mid) !important; }
+#next-prayer-card { box-shadow: var(--shadow-high) !important; }
+#main-content > .bg-white\/5,
+#main-content .bg-slate-800\/30,
+.glass { box-shadow: var(--shadow-low) !important; }
+
+/* Stable numerals and fixed brand-mark dimensions. */
+#countdown, #current-time, .prayer-card [id$="-time"] {
+    font-variant-numeric: tabular-nums lining-nums !important;
+    font-feature-settings: "tnum" 1, "lnum" 1 !important;
+}
+.pt-monogram {
+    display: inline-flex;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+}
+.pt-monogram svg { display: block; width: 100%; height: 100%; }
+@media (min-width: 769px) {
+    .pt-monogram { flex-basis: 58px; width: 58px; height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
