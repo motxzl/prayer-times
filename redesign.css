@@ -330,3 +330,22 @@ footer a {
         transition: none !important;
     }
 }
+
+
+/* Apply the shared material after legacy utility selectors with higher specificity. */
+#next-prayer-card.bg-gradient-to-r,
+.prayer-card.bg-white\/5,
+body:not(.dark) #next-prayer-card,
+body:not(.dark) .prayer-card,
+body:not(.dark) #main-content > .bg-white\/5,
+body:not(.dark) #main-content .bg-slate-800\/30 {
+    background-image: var(--surface-material) !important;
+}
+.prayer-card.current { box-shadow: var(--shadow-mid) !important; }
+#install-button, #location-toggle, #theme-toggle, #detect-location,
+#manual-location, footer a {
+    box-shadow: var(--shadow-low) !important;
+}
+#next-prayer-card::before, #next-prayer-card::after {
+    box-shadow: none !important;
+}
