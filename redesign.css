@@ -85,3 +85,143 @@ header .bg-white\\/5.backdrop-blur-xl.rounded-3xl{background:transparent!importa
 #next-prayer-card .text-2xl{color:#d5dbe1!important}
 .prayer-card.bg-white\\/5{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important}
 .prayer-card .text-islamic-green,.prayer-card .text-emerald-300{color:#e6b66c!important}
+
+
+/* Motion and finish pass — preserves the existing midnight/amber visual identity. */
+:root {
+    --motion-ease: cubic-bezier(.22, .72, .18, 1);
+    --motion-fast: 160ms;
+    --motion-base: 240ms;
+    --motion-slow: 420ms;
+    --surface-line: rgba(255,255,255,.11);
+    --surface-soft: rgba(255,255,255,.045);
+    --surface-hover: rgba(255,255,255,.075);
+}
+
+/* Avoid expensive global colour/background transitions. Only compositor-friendly
+   properties are animated; static material changes remain immediate. */
+*, *::before, *::after {
+    transition-property: none !important;
+    scroll-behavior: auto;
+}
+
+html { scroll-behavior: smooth; }
+body { transition: none !important; }
+
+#main-content,
+#loading,
+.reveal,
+a,
+button,
+.prayer-card,
+#next-prayer-card,
+#location-toggle,
+#install-button {
+    transition-property: transform, opacity !important;
+    transition-timing-function: var(--motion-ease) !important;
+}
+
+#main-content { transition-duration: var(--motion-slow) !important; }
+#loading { transition-duration: var(--motion-base) !important; }
+.reveal { transition-duration: var(--motion-slow) !important; }
+a, button, #location-toggle, #install-button {
+    transition-duration: var(--motion-fast) !important;
+}
+.prayer-card, #next-prayer-card {
+    transition-duration: var(--motion-base) !important;
+}
+
+/* Keep cards composed and responsive without animating blur, shadows or layout. */
+.prayer-card {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    border-color: var(--surface-line) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .prayer-card:hover {
+        transform: translate3d(0, -3px, 0) !important;
+    }
+    button:hover, a:hover, #location-toggle:hover, #install-button:hover {
+        transform: translate3d(0, -1px, 0);
+    }
+}
+button:active, a:active, #location-toggle:active, #install-button:active {
+    transform: scale(.975) !important;
+}
+button:disabled {
+    cursor: wait;
+    opacity: .62;
+    transform: none !important;
+}
+
+/* Clear keyboard focus without changing the resting appearance. */
+:where(button, a, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--amber-2, #f4d7a2);
+    outline-offset: 4px;
+}
+:where(button, a, input, select, [tabindex]):focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Sharper hierarchy: the countdown remains the visual anchor. */
+#next-prayer-card {
+    box-shadow:
+        0 26px 70px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.075) !important;
+}
+#next-prayer-card:before {
+    pointer-events: none;
+    opacity: .9;
+}
+#next-prayer-card:after {
+    pointer-events: none;
+    animation: hero-glow 5s ease-in-out infinite alternate;
+}
+@keyframes hero-glow {
+    from { opacity: .55; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1.08); }
+}
+.prayer-card {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.prayer-card.current {
+    box-shadow:
+        inset 3px 0 0 var(--amber),
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 12px 32px rgba(0,0,0,.12) !important;
+}
+
+/* Numerals stay stable as the countdown updates every second. */
+#countdown, #current-time, .prayer-card [id$="-time"] {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    text-rendering: geometricPrecision;
+}
+#countdown { letter-spacing: -.065em !important; }
+#next-prayer-name, #gregorian-date, #hijri-date {
+    line-height: 1.35;
+    text-wrap: balance;
+}
+.prayer-card .text-xl { letter-spacing: -.015em; }
+
+.pt-monogram {
+    filter: drop-shadow(0 5px 16px rgba(230,182,108,.12));
+}
+.pt-scene-label { pointer-events: none; }
+
+@media (max-width: 420px) {
+    #main-content { padding-left: 14px !important; padding-right: 14px !important; }
+    #next-prayer-card { border-radius: 20px !important; }
+    #countdown { letter-spacing: -.075em !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .prayer-card, #next-prayer-card, button, a { transform: none !important; }
+}
