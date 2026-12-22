@@ -1,0 +1,51 @@
+name: Import WIRD reciter update
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-wird-preview.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify updated website files
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://sb-16xu2yn6oetx.vercel.run"
+          DEST="prayer times/prayer-times-main"
+          mkdir -p "$DEST"
+          for file in index.html wird-quran.js reciter-catalog.json sw.js; do
+            curl --fail --location --silent --show-error "$BASE/$file" -o "$DEST/$file"
+          done
+          node --check "$DEST/wird-quran.js"
+          node --check "$DEST/sw.js"
+          python -m json.tool "$DEST/reciter-catalog.json" >/dev/null
+          node - "$DEST/wird-quran.js" <<'NODE'
+          const fs = require('fs');
+          const source = fs.readFileSync(process.argv[2], 'utf8');
+          const match = source.match(/const RECITER_CATALOG_DATA=(\[.*?\]);/s);
+          if (!match) throw new Error('Reciter catalog missing from runtime bundle');
+          const rows = JSON.parse(match[1]);
+          const ids = ['ar.alafasy-2','ar.husary-2','ar.mahermuaiqly-2','ar.hudhaify-2','ar.husarymujawwad-2','ar.muhammadayyoub-2','ar.muhammadjibreel-2','ar.minshawi-2'];
+          for (const id of ids) if (!rows.some(row => row.id === id && row.ayahBitrate === 128)) throw new Error('Missing reciter: ' + id);
+          console.log('Verified reciters:', rows.length, '| ayah-by-ayah:', rows.filter(row => row.ayahBitrate).length, '| full-surah:', rows.filter(row => row.surahBitrate).length);
+          NODE
+      - name: Commit updated website files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "prayer times/prayer-times-main/index.html" "prayer times/prayer-times-main/wird-quran.js" "prayer times/prayer-times-main/reciter-catalog.json" "prayer times/prayer-times-main/sw.js"
+          if git diff --cached --quiet; then
+            echo "No website changes to commit."
+            exit 0
+          fi
+          git commit -m "Add eight verified Quran reciters"
+          git push
