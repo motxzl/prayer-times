@@ -1,1 +1,1088 @@
-[{"id":"ar.abdulazizazzahrani","name":"عبد العزيز الزهراني","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulbariaththubaity","name":"عبد الباري الثبيتي","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulbarimohammed","name":"عبد الباري محمد","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulbasitmujawwad","name":"عبد الباسط عبد الصمد (مجوَّد)","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulbasitmurattal","name":"عبد الباسط عبد الصمد المرتل","ayahBitrate":192,"surahBitrate":128},{"id":"ar.abdulkareemalhazmi","name":"عبد الكريم الحازمي","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdullahalmatrood","name":"عبد الله المطرود","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdullahawadaljuhani","name":"عبد الله عواد الجهني","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdullahbasfar","name":"عبد الله بصفر","ayahBitrate":192,"surahBitrate":128},{"id":"ar.abdullahkhayat","name":"عبد الله خياط","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdullahkhulaifi","name":"عبد الله الخليفي","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulmohsenalharthy","name":"عبد المحسن الحارثي","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulmuhsinalqasim","name":"Abdulmuhsinalqasim","ayahBitrate":0,"surahBitrate":128},{"id":"ar.abdulmunimabdulmubdi","name":"عبد المنعم عبد المبدئ","a���q�^
+[
+  {
+    "id": "ar.abdulmuhsinalqasim",
+    "name": "Abdulmuhsinalqasim",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdurrazaqbinabtanaldulaimi",
+    "name": "Abdurrazaqbinabtanaldulaimi",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmadalnufais",
+    "name": "Ahmadalnufais",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.bandarbalila",
+    "name": "Bandarbalila",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.eidhassanabuaachra",
+    "name": "Eidhassanabuaachra",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hudhaify.2",
+    "name": "Hudhaify 2",
+    "ayahBitrate": 64,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.jaberabdulhameed",
+    "name": "Jaberabdulhameed",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.karimmansouri",
+    "name": "Karimmansouri",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.oimaoqataris",
+    "name": "ar.oimaoqataris",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abubakraldhabi",
+    "name": "أبو بكر الذهبي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.shaatree",
+    "name": "أبو بكر الشاطري",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.abuabdullahmuniraltounsi",
+    "name": "أبو عبد الله منير التونسي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedalhammad",
+    "name": "أحمد الحماد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmadalhawashy",
+    "name": "أحمد الحواشي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedalajmi",
+    "name": "أحمد العجمي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedalmisbahi",
+    "name": "أحمد المصباحي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedajamy",
+    "name": "أحمد بن علي العجمي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.ahmadkhaderaltarabulsi",
+    "name": "أحمد خضر الطرابلسي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmadsulaiman",
+    "name": "أحمد سليمان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedsaber",
+    "name": "أحمد صابر",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedamir",
+    "name": "أحمد عامر",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ahmedmohamedsalama",
+    "name": "أحمد محمد سلامة",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.osamabinalialghanim",
+    "name": "أسامة بن علي الغانم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.aymanswed",
+    "name": "أيمن سويد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.aymanswoaid",
+    "name": "أيمن سويد",
+    "ayahBitrate": 64,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.ibrahimakhbar",
+    "name": "إبراهيم الأخضر",
+    "ayahBitrate": 32,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.ibrahimalakhdar",
+    "name": "إبراهيم الأخضر",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ibrahimaljormy",
+    "name": "إبراهيم الجرمي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ibrahimaldossari",
+    "name": "إبراهيم الدوسري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.ilhantok",
+    "name": "إلهان توك",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alhusaynialazazi",
+    "name": "الحسيني العزازي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alhusaynialazazichildren",
+    "name": "الحسيني العزازي (مع الأطفال)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alzainmohamedahmed",
+    "name": "الزين محمد أحمد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.sudaisshuraymnaeemsultan",
+    "name": "السديس والشريم (مع ترجمة نعيم سلطان)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.obeikan",
+    "name": "العبيكان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alashryomran",
+    "name": "العشري عمران",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.laayounelkouchi",
+    "name": "العيون الكوشي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alfatehmuhammadzubair",
+    "name": "الفاتح محمد الزبير",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.lesaintcorantraduitenfrancais",
+    "name": "القرآن الكريم مترجمًا بالفرنسية",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.basselabdulrahmanraoui",
+    "name": "باسل عبد الرحمن الراوي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.benkirane",
+    "name": "بنكيران",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.tamerislam",
+    "name": "تامر إسلام",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.turkiebeidalmarri",
+    "name": "تركي عبيد المري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.tawfeeqassayegh",
+    "name": "توفيق الصايغ",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.jazzaalswaileh",
+    "name": "جزاع الصويلح",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.jamalshakerabdullah",
+    "name": "جمال شاكر عبد الله",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.jamaanalosaimi",
+    "name": "جمعان العصيمي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hatemfarid",
+    "name": "حاتم فريد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hassansaleh",
+    "name": "حسن صالح",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hasanhashem",
+    "name": "حسن هاشم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hamadsinan",
+    "name": "حمد سنان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hamdyalsayedtolbasaad",
+    "name": "حمدي السيد طلبة سعد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.khalidaljalil",
+    "name": "خالد الجليل",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.khaledalqahtani",
+    "name": "خالد القحطاني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.khalidalmohanna",
+    "name": "خالد المهنا",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.khaledbarakat",
+    "name": "خالد بركات",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.khalidabdulkafi",
+    "name": "خالد عبد الكافي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.khalifaaltunaiji",
+    "name": "خليفة الطنيجي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.darwishfarajdarwishalattar",
+    "name": "درويش فرج درويش العطار",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.rachidbelalia",
+    "name": "رشيد بلعالية",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.saoodshuraym",
+    "name": "سعود الشريم",
+    "ayahBitrate": 64,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.saudalshuraim",
+    "name": "سعود الشريم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.saidalshaalan",
+    "name": "سعيد الشعلان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.samirbelaachya",
+    "name": "سمير بلعشية",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.sahlyasin",
+    "name": "سهل ياسين",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.sayedramadan",
+    "name": "سيد رمضان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.shahriarparhizgar",
+    "name": "شهريار پرهيزگار",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.parhizgar",
+    "name": "شهریار پرهیزگار",
+    "ayahBitrate": 48,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.saberabdulhakam",
+    "name": "صابر عبد الحكم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.sadaqatali",
+    "name": "صداقت علي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.salahalbudair",
+    "name": "صلاح البدير",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.salahalhashem",
+    "name": "صلاح الهاشم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.salahbaothman",
+    "name": "صلاح باعثمان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.tareqabdulganidaawob",
+    "name": "طارق عبد الغني دعوب",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.adilkalbani",
+    "name": "عادل الكلباني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulbariaththubaity",
+    "name": "عبد الباري الثبيتي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulbarimohammed",
+    "name": "عبد الباري محمد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulbasitmujawwad",
+    "name": "عبد الباسط عبد الصمد (مجوَّد)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulbasitmurattal",
+    "name": "عبد الباسط عبد الصمد المرتل",
+    "ayahBitrate": 192,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdurrasheedsufiabialhaarithanalkasaaee",
+    "name": "عبد الرشيد صوفي (أبو الحارث عن الكسائي)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdurrasheedsufiaddoorianabiamr",
+    "name": "عبد الرشيد صوفي (الدوري عن أبي عمرو)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdurrasheedsufisoosi",
+    "name": "عبد الرشيد صوفي (السوسي)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdurrasheedsufishubahanasim",
+    "name": "عبد الرشيد صوفي (شعبة عن عاصم)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulazizazzahrani",
+    "name": "عبد العزيز الزهراني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulkareemalhazmi",
+    "name": "عبد الكريم الحازمي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdullahkhulaifi",
+    "name": "عبد الله الخليفي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdullahalmatrood",
+    "name": "عبد الله المطرود",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdullahbasfar",
+    "name": "عبد الله بصفر",
+    "ayahBitrate": 192,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdullahkhayat",
+    "name": "عبد الله خياط",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdullahawadaljuhani",
+    "name": "عبد الله عواد الجهني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulmohsenalharthy",
+    "name": "عبد المحسن الحارثي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulmunimabdulmubdi",
+    "name": "عبد المنعم عبد المبدئ",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulwadoodhaneef",
+    "name": "عبد الودود حنيف",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.abdulsamad",
+    "name": "عبدالباسط عبدالصمد",
+    "ayahBitrate": 64,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.abdurrahmaansudais",
+    "name": "عبدالرحمن السديس",
+    "ayahBitrate": 192,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.ezzatsabri",
+    "name": "عزت صبري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.azizalili",
+    "name": "عزيز عليلي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hudhaify",
+    "name": "علي بن عبدالرحمن الحذيفي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.hudhaify-2",
+    "name": "علي بن عبدالرحمن الحذيفي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.alihajjajsouissi",
+    "name": "علي حجاج السويسي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.aliabdurrahmanalhuthaify",
+    "name": "علي عبد الرحمن الحذيفي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.aliabdurrahmanalhuthaifyqaloon",
+    "name": "علي عبد الرحمن الحذيفي (قالون)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.emadalmansary",
+    "name": "عماد المنصري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.imadzuhairhafez",
+    "name": "عماد زهير حافظ",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.omaralkazabri",
+    "name": "عمر القزابري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.fouadalkhamiri",
+    "name": "فؤاد الخامري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.faresabbad",
+    "name": "فارس عباد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.kamel",
+    "name": "كامل",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mahermuaiqly",
+    "name": "ماهر المعيقلي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.mahermuaiqly-2",
+    "name": "ماهر المعيقلي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.mahershakhashiro",
+    "name": "ماهر شخاشيرو",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadanwarshahat",
+    "name": "محمد أنور شحات",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadayyoub",
+    "name": "محمد أيوب",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.muhammadayyoub-2",
+    "name": "محمد أيوب",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.muhammadayyub",
+    "name": "محمد أيوب",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohammadismaeelalmuqaddim",
+    "name": "محمد إسماعيل المقدم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedaljaberyalheyani",
+    "name": "محمد الجابري الحياني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadalsubayyil",
+    "name": "محمد السبيل",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedtablawi",
+    "name": "محمد الطبلاوي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadalaalimaldokali",
+    "name": "محمد العالم الدوكالي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedelkantaoui",
+    "name": "محمد القنطاوي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadalluhaidan",
+    "name": "محمد اللحيدان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedalmohisni",
+    "name": "محمد المحيسني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadalmehysni",
+    "name": "محمد المحيسني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohammedbinsalehabuzaid",
+    "name": "محمد بن صالح أبو زيد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadjibreel",
+    "name": "محمد جبريل",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.muhammadjibreel-2",
+    "name": "محمد جبريل",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.mohamedhassan",
+    "name": "محمد حسان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohammadrachadalshareef",
+    "name": "محمد رشاد الشريف",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadsulaimanpatel",
+    "name": "محمد سليمان باتل",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedshaabanabuqarn",
+    "name": "محمد شعبان أبو قرن",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadsalehalimshah",
+    "name": "محمد صالح عالم شاه",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.minshawi",
+    "name": "محمد صديق المنشاوي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.minshawi-2",
+    "name": "محمد صديق المنشاوي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.minshawimujawwad",
+    "name": "محمد صديق المنشاوي (المجود)",
+    "ayahBitrate": 64,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.muhammadsiddiqalminshawimujawwad",
+    "name": "محمد صديق المنشاوي (مجوَّد)",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedabdelhakimsaadalabdullah",
+    "name": "محمد عبد الحكيم سعد العبد الله",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedabdelaziz",
+    "name": "محمد عبد العزيز",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muhammadabdulkareem",
+    "name": "محمد عبد الكريم",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedosmankhan",
+    "name": "محمد عثمان خان",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mohamedmaabad",
+    "name": "محمد معبد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mahmoodalrifai",
+    "name": "محمود الرفاعي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mahmoudelsheimy",
+    "name": "محمود الشيمي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.husary",
+    "name": "محمود خليل الحصري",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.husary-2",
+    "name": "محمود خليل الحصري",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.husarymujawwad",
+    "name": "محمود خليل الحصري (المجود)",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.husarymujawwad-2",
+    "name": "محمود خليل الحصري (المجود)",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.mahmoudsaaddarouich",
+    "name": "محمود سعد درويش",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mahmoudsayedeltayeb",
+    "name": "محمود سيد الطيب",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mahmoudalialbanna",
+    "name": "محمود علي البنا",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alafasy",
+    "name": "مشاري العفاسي",
+    "ayahBitrate": 128,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.alafasy-2",
+    "name": "مشاري العفاسي",
+    "ayahBitrate": 128,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.misharyrashidalafasy",
+    "name": "مشاري راشد العفاسي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mustafaismail",
+    "name": "مصطفى إسماعيل",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mustafaallahouni",
+    "name": "مصطفى اللاهوني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mustafaraadalazzawi",
+    "name": "مصطفى رعد العزاوي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.mustaphagharbi",
+    "name": "مصطفى غربي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.moeedhalharthi",
+    "name": "معيض الحارثي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.muftahalsaltany",
+    "name": "مفتاح السلطني",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.musabilal",
+    "name": "موسى بلال",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.nasseralqatami",
+    "name": "ناصر القطامي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.nabilarrifai",
+    "name": "نبيل الرفاعي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.neamahalhassan",
+    "name": "نعمة الحسن",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.haniarrifai",
+    "name": "هاني الرفاعي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.hanirifai",
+    "name": "هاني الرفاعي",
+    "ayahBitrate": 192,
+    "surahBitrate": 0
+  },
+  {
+    "id": "ar.waeldesouky",
+    "name": "وائل الدسوقي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.waelradwanqureshi",
+    "name": "وائل رضوان قريشي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.waleedidreesalmaneese",
+    "name": "وليد إدريس المنيسي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.walidalshatti",
+    "name": "وليد الشطي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.waleednaehi",
+    "name": "وليد الناهي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.waleedsamiraliabdulmajidsorour",
+    "name": "وليد سمير علي عبد المجيد سرور",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.walidfathibashta",
+    "name": "وليد فتحي بشتة",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yasseraldossari",
+    "name": "ياسر الدوسري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yasseralmazroyee",
+    "name": "ياسر المزروعي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yassersarhaneldeeb",
+    "name": "ياسر سرحان الديب",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yassersalama",
+    "name": "ياسر سلامة",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yasserqureshi",
+    "name": "ياسر قريشي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yassenaljazairi",
+    "name": "ياسين الجزائري",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yahyahawwa",
+    "name": "يحيى حوى",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yousufalshoaey",
+    "name": "يوسف الشويعي",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  },
+  {
+    "id": "ar.yousufbinnoahahmad",
+    "name": "يوسف بن نوح أحمد",
+    "ayahBitrate": 0,
+    "surahBitrate": 128
+  }
+]
