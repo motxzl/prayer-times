@@ -1,51 +1,13 @@
-/**
- * Islam Times - Service Worker
- * Network-first for the app shell so a new deploy is never pinned behind an old cache.
- * The cache is only an offline fallback. API calls are never cached here.
- */
-const CACHE = 'islamtimes-v5';
-const SHELL = ['./', './index.html', './style.css', './script.js', './manifest.json',
-    './icons/app-icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
-
-self.addEventListener('install', e => {
-    e.waitUntil((async () => {
-        const cache = await caches.open(CACHE);
-        // One missing file must not fail the whole install.
-        await Promise.all(SHELL.map(async u => {
-            try { const r = await fetch(u, { cache: 'reload' }); if (r.ok) await cache.put(u, r); } catch (_) {}
-        }));
-        await self.skipWaiting();
-    })());
-});
-
-self.addEventListener('activate', e => {
-    e.waitUntil((async () => {
-        const keys = await caches.keys();
-        await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
-        await self.clients.claim();
-    })());
-});
-
-self.addEventListener('fetch', e => {
-    const req = e.request;
-    if (req.method !== 'GET') return;
-    const url = new URL(req.url);
-    // Prayer/geocoding APIs: straight to the network.
-    if (/aladhan\.com|bigdatacloud\.net|open-meteo\.com/.test(url.hostname)) return;
-    e.respondWith((async () => {
-        const cache = await caches.open(CACHE);
-        try {
-            const res = await fetch(req);
-            if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
-            return res;
-        } catch (err) {
-            const hit = await cache.match(req, { ignoreSearch: true });
-            if (hit) return hit;
-            if (req.mode === 'navigate') {
-                const idx = await cache.match('./index.html');
-                if (idx) return idx;
-            }
-            return Response.error();
-        }
-    })());
-});
+const CACHE_VERSION = 'wird-shell-v7';
+const APP_SHELL = ['./','./index.html','./style.css','./app.css','./redesign.css?v=15','./features.css','./wird-quran.css?v=4','./fonts.css','./polish.css?v=4','./script.js?v=6','./motion.js','./features.js?v=3','./wird-quran.js?v=4','./manifest.json?v=6','./favicon-v2.svg?v=1','./icons/app-icon.svg?v=5','./icons/app-icon.svg?v=7','./icons/notification-badge.svg?v=1'];
+const APP_SHELL_PATHS = APP_SHELL.map(path => new URL(path, self.location).pathname);
+const API_HOSTS = new Set(['api.aladhan.com','api.alquran.cloud','fonts.googleapis.com','fonts.gstatic.com']);
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_VERSION).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('wird-')&&key!==CACHE_VERSION).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+async function networkFirst(request,fallback){
+ try{const response=await fetch(request);if(response&&response.ok){const cache=await caches.open(CACHE_VERSION);await cache.put(fallback||request,response.clone());}return response;}
+ catch(error){const cached=await caches.match(fallback||request);if(cached)return cached;throw error;}
+}
+async function staleWhileRevalidate(request){
+ const cache=await caches.open(CACHE_VERSION),cached=await cache.match(request);
+ const update=fetch(request).then(response=>{if(response&&¶»§q«^

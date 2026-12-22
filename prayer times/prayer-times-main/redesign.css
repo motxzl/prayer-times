@@ -1,0 +1,36 @@
+/* PrayerTimes â€” cinematic editorial identity */
+:root{
+  --pt-ink:#080e19;
+  --pt-ink-2:#101a2a;
+  --pt-panel:rgba(21,32,48,.72);
+  --pt-panel-strong:#152236;
+  --pt-paper:#edf1f5;
+  --pt-muted:#9aa9ba;
+  --pt-line:rgba(202,216,232,.13);
+  --pt-silver:#c7d4e2;
+  --pt-ice:#9fb9d2;
+  --pt-blue:#7195b7;
+  --pt-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth;background:var(--pt-ink)}
+body{
+  background:var(--pt-ink)!important;
+  color:var(--pt-paper)!important;
+  font-family:"Sora","Alexandria",system-ui,sans-serif!important;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 82% 4%,rgba(94,132,171,.2),transparent 32%),
+    radial-gradient(ellipse at 8% 48%,rgba(116,145,174,.09),transparent 38%),
+    linear-gradient(145deg,#070d17 0%,#101a2a 56%,#080e19 100%);
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+#main-content{max-width:1120px!important;padding:30px 34px 76px!important}
+#bottom-nav-shell{display:none!important}
+.home-brand-bar{min-height:70px!important;margin:0 0 25px!important}
+.home-bran¶»§q«^

@@ -1,0 +1,32 @@
+/* ============================================================================
+   WIRD â€” polish layer
+   Loaded last. Adds no structure: every rule here changes paint, motion or
+   type only, so nothing in the layout moves.
+
+   Rules of the layer:
+     1. one easing curve        --pt-ease
+     2. one duration scale      --pt-dur-1 .. --pt-dur-4
+     3. animate transform + opacity only (never width/height/top/left)
+     4. one material            --pt-tint / --pt-sheen / --pt-elev
+   ========================================================================== */
+
+:root{
+  /* motion */
+  --pt-ease:cubic-bezier(.2,.75,.25,1);
+  --pt-dur-1:110ms;   /* press feedback â€” must feel instant */
+  --pt-dur-2:190ms;   /* hover / state change */
+  --pt-dur-3:300ms;   /* enter, switch, reveal */
+  --pt-dur-4:520ms;   /* ambient, phase change */
+
+  /* one material: the tint is the theme ink at a fixed strength, so the same
+     recipe reads as glass on dark palettes and as paper on light ones */
+  --pt-tint-a1:9%;--pt-tint-a2:3%;--pt-tint-a3:14%;
+  --pt-tint-1:color-mix(in srgb,var(--pt-ink) var(--pt-tint-a1),transparent);
+  --pt-tint-2:color-mix(in srgb,var(--pt-ink) var(--pt-tint-a2),transparent);
+  --pt-tint-3:color-mix(in srgb,var(--pt-ink) var(--pt-tint-a3),transparent);
+  --pt-surface:linear-gradient(158deg,var(--pt-tint-1),var(--pt-tint-2));
+
+  /* one depth ramp */
+  --pt-contact:.14;
+  --pt-sheen:inset 0 1px 0 rgba(255,255,255,.055);
+  --pt-sheen-strong:inset 0 1px 0 rgba(255,255¶»§q«^
